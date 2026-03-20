@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mon Portefeuille</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; }
+  .app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; }
+  .header { padding: 20px 16px 12px; border-bottom: 1px solid #e8e8e4; background: #fff; }
+  .header h1 { font-size: 20px; font-weight: 600; color: #111; }
+  .header p { font-size: 12px; color: #888; margin-top: 3px; }
+  .tabs { display: flex; border-bottom: 1px solid #e8e8e4; background: #fff; position: sticky; top: 0; z-index: 10; }
+  .tab { flex: 1; padding: 12px 0; font-size: 13px; text-align: center; cursor: pointer; color: #888; background: none; border: none; border-bottom: 2px solid transparent; font-family: inherit; }
+  .tab.active { color: #111; font-weight: 600; border-bottom: 2px solid #1D9E75; }
+  .section { display: none; padding: 16px; }
+  .section.active { display: block; }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .metric-card { background: #f5f5f0; border-radius: 10px; padding: 14px; }
+  .metric-card.wide { grid-column: span 2; }
+  .metric-label { font-size: 11px; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric-value { font-size: 22px; font-weight: 600; color: #111; }
+  .metric-sub { font-size: 12px; color: #888; margin-top: 3px; }
+  .price-tag { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #888; margin-top: 6px; }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; animation: pulse 2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .chart-block { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .chart-title { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #555; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .platform-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .platform-row { display: flex; align-items: center; gap: 12px; padding: 12px; background: #f9f9f7; border-radius: 10px; }
+  .platform-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .platform-name { font-size: 13px; font-weight: 600; color: #111; }
+  .platform-type { font-size: 11px; color: #888; }
+  .platform-val { font-size: 13px; font-weight: 600; color: #111; text-align: right; }
+  .platform-pct { font-size: 11px; color: #888; text-align: right; }
+  .bar-fill { height: 3px; border-radius: 2px; margin-top: 5px; opacity: 0.6; }
+  .section-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; color: #555; margin-bottom: 5px; display: block; font-weight: 500; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  select, input[type="text"], input[type="number"] {
+    width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #ddd;
+    border-radius: 8px; background: #fff; color: #111; font-family: inherit;
+    appearance: none; -webkit-appearance: none; outline: none;
+  }
+  select:focus, input:focus { border-color: #1D9E75; }
+  .btn-primary { width: 100%; padding: 13px; background: #1D9E75; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn-primary:hover { background: #0F6E56; }
+  .btn-secondary { width: 100%; padding: 11px; background: #f0f0ec; color: #444; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .btn-secondary:hover { background: #e4e4e0; }
+  .btn-danger { padding: 4px 10px; background: none; border: 1px solid #eee; border-radius: 6px; color: #bbb; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .btn-danger:hover { border-color: #f09595; color: #E24B4A; }
+  .asset-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0ec; gap: 10px; }
+  .asset-ticker { font-size: 13px; font-weight: 700; color: #111; width: 55px; }
+  .asset-platform { font-size: 11px; color: #888; }
+  .asset-val { font-size: 13px; font-weight: 600; color: #111; text-align: right; min-width: 70px; }
+  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  .badge-crypto { background: #E1F5EE; color: #085041; }
+  .badge-bourse { background: #E6F1FB; color: #0C447C; }
+  .empty-state { text-align: center; padding: 40px 16px; color: #aaa; font-size: 14px; line-height: 1.7; }
+  .strat-card { background: #f5f5f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .strat-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .strat-val { font-size: 18px; font-weight: 600; color: #111; }
+  .progress-bar { height: 6px; background: #e8e8e4; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  .conseil-box { padding: 14px; background: #E1F5EE; border-radius: 10px; margin-top: 4px; }
+  .conseil-label { font-size: 11px; font-weight: 700; color: #0F6E56; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .conseil-text { font-size: 13px; color: #085041; line-height: 1.6; }
+  .demo-box { margin-top: 24px; padding: 14px; background: #f5f5f0; border-radius: 10px; }
+  .demo-box .strat-label { margin-bottom: 8px; }
+  .notif { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.3s; z-index: 100; pointer-events: none; white-space: nowrap; }
+  .notif.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>Mon portefeuille</h1>
+    <p id="last-update">Aucune mise à jour encore</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="tab" onclick="showTab('ajouter')">Ajouter</button>
+    <button class="tab" onclick="showTab('assets')">Assets</button>
+    <button class="tab" onclick="showTab('strategie')">Stratégie</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="tab-dashboard" class="section active">
+    <div class="metric-grid">
+      <div class="metric-card wide">
+        <div class="metric-label">Valeur totale</div>
+        <div class="metric-value" id="total-val">0 €</div>
+        <div class="price-tag"><span class="live-dot"></span><span id="prix-status">En attente de données...</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Crypto</div>
+        <div class="metric-value" id="total-crypto">0 €</div>
+        <div class="metric-sub" id="pct-crypto">0%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Bourse / ETF</div>
+        <div class="metric-value" id="total-bourse">0 €</div>
+        <div class="metric-sub" id="pct-bourse">0%</div>
+      </div>
+    </div>
+
+    <div class="chart-block">
+      <div class="chart-title">Répartition par plateforme</div>
+      <div class="legend" id="legend-platform"></div>
+      <div style="position:relative;width:100%;height:200px;">
+        <canvas id="chartPlatform"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-block">
+      <div class="chart-title">Crypto vs Bourse</div>
+      <div class="legend" id="legend-type"></div>
+      <div style="position:relative;width:100%;height:160px;">
+        <canvas id="chartType"></canvas>
+      </div>
+    </div>
+
+    <div class="platform-list" id="platform-list"></div>
+  </div>
+
+  <!-- AJOUTER -->
+  <div id="tab-ajouter" class="section">
+    <div class="section-title">Ajouter un asset</div>
+    <div class="form-group">
+      <label class="form-label">Plateforme</label>
+      <select id="input-platform">
+        <option value="Binance">Binance</option>
+        <option value="BingX">BingX</option>
+        <option value="Nexo">Nexo</option>
+        <option value="Keplr">Keplr (wallet)</option>
+        <option value="Taostat">Taostat</option>
+        <option value="Rabby">Rabby Wallet</option>
+        <option value="Degiro">Degiro</option>
+        <option value="TradeRepublic">Trade Republic</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ticker (symbole de l'asset)</label>
+      <input type="text" id="input-ticker" placeholder="ex : BTC, ETH, AAPL, MSFT" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Quantité</label>
+        <input type="number" id="input-qty" placeholder="0.5" step="any" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prix moyen d'achat (€)</label>
+        <input type="number" id="input-pmp" placeholder="30000" step="any" min="0" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Type d'asset</label>
+      <select id="input-type">
+        <option value="crypto">Crypto-monnaie</option>
+        <option value="bourse">Bourse / ETF / Action</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="addAsset()">+ Ajouter au portefeuille</button>
+
+    <div class="demo-box">
+      <div class="strat-label">Données de démonstration</div>
+      <p style="font-size:12px;color:#888;margin-bottom:8px;">Charge un portefeuille exemple pour voir l'app en action.</p>
+      <button class="btn-secondary" onclick="loadDemo()">Charger les données exemple</button>
+      <button class="btn-secondary" style="margin-top:6px;color:#E24B4A;" onclick="clearAll()">Effacer toutes les données</button>
+    </div>
+  </div>
+
+  <!-- ASSETS -->
+  <div id="tab-assets" class="section">
+    <div class="section-title">Tous les assets</div>
+    <div id="asset-list-container">
+      <div class="empty-state">Aucun asset enregistré.<br>Va dans "Ajouter" pour commencer.</div>
+    </div>
+  </div>
+
+  <!-- STRATEGIE -->
+  <div id="tab-strategie" class="section">
+    <div class="section-title">Analyse & stratégie</div>
+    <div id="strat-content">
+      <div class="empty-state">Ajoute des assets pour voir l'analyse de ton portefeuille.</div>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ─── DONNÉES EN MÉMOIRE (pas de localStorage) ───────────────────────────────
+let assets = [];
+let prices = {};
+let chartPlatform = null;
+let chartType = null;
+
+// ─── CONFIG PLATEFORMES ──────────────────────────────────────────────────────
+const PLATFORM_COLORS = {
+  Binance: '#EF9F27', BingX: '#378ADD', Nexo: '#7F77DD',
+  Keplr: '#1D9E75', Taostat: '#D85A30', Rabby: '#D4537E',
+  Degiro: '#639922', TradeRepublic: '#185FA5'
+};
+const PLATFORM_TYPE = {
+  Binance:'crypto', BingX:'crypto', Nexo:'crypto',
+  Keplr:'crypto', Taostat:'crypto', Rabby:'crypto',
+  Degiro:'bourse', TradeRepublic:'bourse'
+};
+
+// ─── MAPPING COINGECKO ───────────────────────────────────────────────────────
+const CRYPTO_IDS = {
+  BTC:'bitcoin', ETH:'ethereum', BNB:'binancecoin', TAO:'bittensor',
+  ATOM:'cosmos', OSMO:'osmosis', AXL:'axelar', NEXO:'nexo',
+  SOL:'solana', MATIC:'matic-network', LINK:'chainlink', ADA:'cardano',
+  DOT:'polkadot', AVAX:'avalanche-2', OP:'optimism', ARB:'arbitrum',
+  USDT:'tether', USDC:'usd-coin', XRP:'ripple', LTC:'litecoin',
+  DOGE:'dogecoin', SHIB:'shiba-inu', UNI:'uniswap', AAVE:'aave'
+};
+
+// ─── NAVIGATION ONGLETS ──────────────────────────────────────────────────────
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  const order = ['dashboard', 'ajouter', 'assets', 'strategie'];
+  document.querySelectorAll('.tab')[order.indexOf(tab)].classList.add('active');
+  if (tab === 'dashboard') refreshDashboard();
+  if (tab === 'assets') renderAssets();
+  if (tab === 'strategie') renderStrategie();
+}
+
+// ─── FORMATAGE ───────────────────────────────────────────────────────────────
+function formatEur(v) {
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
+}
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ─── VALEUR D'UN ASSET ───────────────────────────────────────────────────────
+function getAssetValue(a) {
+  const p = prices[a.ticker.toUpperCase()];
+  return (p !== undefined ? p : a.pmp) * a.qty;
+}
+
+// ─── FETCH PRIX COINGECKO ────────────────────────────────────────────────────
+async function fetchPrices(tickers) {
+  const cryptos = tickers.filter(t => CRYPTO_IDS[t.toUpperCase()]);
+  if (!cryptos.length) return;
+  const ids = cryptos.map(t => CRYPTO_IDS[t.toUpperCase()]).join(',');
+  try {
+    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + ids + '&vs_currencies=eur');
+    if (!res.ok) throw new Error('API non disponible');
+    const data = await res.json();
+    cryptos.forEach(t => {
+      const id = CRYPTO_IDS[t.toUpperCase()];
+      if (data[id]) prices[t.toUpperCase()] = data[id].eur;
+    });
+    const now = new Date();
+    document.getElementById('prix-status').textContent =
+      'Prix mis à jour à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    document.getElementById('prix-status').textContent = 'Prix non disponibles (hors ligne ?)';
+  }
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+async function refreshDashboard() {
+  if (!assets.length) {
+    document.getElementById('total-val').textContent = '0 €';
+    document.getElementById('total-crypto').textContent = '0 €';
+    document.getElementById('total-bourse').textContent = '0 €';
+    document.getElementById('pct-crypto').textContent = '— %';
+    document.getElementById('pct-bourse').textContent = '— %';
+    document.getElementById('platform-list').innerHTML = '';
+    renderCharts({}, {});
+    return;
+  }
+
+  const tickers = [...new Set(assets.map(a => a.ticker))];
+  await fetchPrices(tickers);
+
+  let totalCrypto = 0, totalBourse = 0;
+  const byPlatform = {};
+  assets.forEach(a => {
+    const val = getAssetValue(a);
+    if (a.type === 'crypto') totalCrypto += val; else totalBourse += val;
+    byPlatform[a.platform] = (byPlatform[a.platform] || 0) + val;
+  });
+  const total = totalCrypto + totalBourse;
+
+  document.getElementById('total-val').textContent = formatEur(total);
+  document.getElementById('total-crypto').textContent = formatEur(totalCrypto);
+  document.getElementById('total-bourse').textContent = formatEur(totalBourse);
+  document.getElementById('pct-crypto').textContent = total ? ((totalCrypto / total) * 100).toFixed(1) + ' %' : '0 %';
+  document.getElementById('pct-bourse').textContent = total ? ((totalBourse / total) * 100).toFixed(1) + ' %' : '0 %';
+
+  const now = new Date();
+  document.getElementById('last-update').textContent =
+    'Mis à jour le ' + now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+  renderCharts(byPlatform, { crypto: totalCrypto, bourse: totalBourse });
+  renderPlatformList(byPlatform, total);
+}
+
+// ─── GRAPHIQUES ──────────────────────────────────────────────────────────────
+function renderCharts(byPlatform, byType) {
+  const pLabels = Object.keys(byPlatform);
+  const pData = pLabels.map(k => Math.round(byPlatform[k]));
+  const pColors = pLabels.map(k => PLATFORM_COLORS[k] || '#888780');
+
+  if (chartPlatform) { chartPlatform.destroy(); chartPlatform = null; }
+  if (pLabels.length) {
+    document.getElementById('legend-platform').innerHTML = pLabels.map((l, i) =>
+      `<div class="legend-item"><span class="legend-dot" style="background:${pColors[i]}"></span>${l}</div>`
+    ).join('');
+    chartPlatform = new Chart(document.getElementById('chartPlatform'), {
+      type: 'doughnut',
+      data: { labels: pLabels, datasets: [{ data: pData, backgroundColor: pColors, borderWidth: 3, borderColor: '#fff' }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '65%',
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + formatEur(c.raw) } } }
+      }
+    });
+  }
+
+  if (chartType) { chartType.destroy(); chartType = null; }
+  const tData = [Math.round(byType.crypto || 0), Math.round(byType.bourse || 0)];
+  document.getElementById('legend-type').innerHTML =
+    `<div class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Crypto</div>
+     <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Bourse / ETF</div>`;
+  chartType = new Chart(document.getElementById('chartType'), {
+    type: 'doughnut',
+    data: { labels: ['Crypto', 'Bourse / ETF'], datasets: [{ data: tData, backgroundColor: ['#1D9E75', '#378ADD'], borderWidth: 3, borderColor: '#fff' }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '60%',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + formatEur(c.raw) } } }
+    }
+  });
+}
+
+// ─── LISTE PLATEFORMES ───────────────────────────────────────────────────────
+function renderPlatformList(byPlatform, total) {
+  const sorted = Object.entries(byPlatform).sort((a, b) => b[1] - a[1]);
+  document.getElementById('platform-list').innerHTML = sorted.map(([p, v]) => {
+    const pct = total ? ((v / total) * 100).toFixed(1) : 0;
+    const col = PLATFORM_COLORS[p] || '#888';
+    const type = PLATFORM_TYPE[p] === 'crypto' ? 'Crypto' : 'Bourse';
+    const badge = PLATFORM_TYPE[p] === 'crypto'
+      ? '<span class="badge badge-crypto">Crypto</span>'
+      : '<span class="badge badge-bourse">Bourse</span>';
+    return `<div class="platform-row">
+      <div class="platform-icon" style="background:${col}22;color:${col}">${p.substring(0, 2).toUpperCase()}</div>
+      <div style="flex:1">
+        <div class="platform-name">${p}</div>
+        <div class="platform-type">${badge}</div>
+        <div class="bar-fill" style="background:${col};width:${Math.min(parseFloat(pct), 100)}%"></div>
+      </div>
+      <div>
+        <div class="platform-val">${formatEur(v)}</div>
+        <div class="platform-pct">${pct} %</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── AJOUTER UN ASSET ────────────────────────────────────────────────────────
+function addAsset() {
+  const platform = document.getElementById('input-platform').value;
+  const ticker = document.getElementById('input-ticker').value.trim().toUpperCase();
+  const qty = parseFloat(document.getElementById('input-qty').value);
+  const pmp = parseFloat(document.getElementById('input-pmp').value) || 0;
+  const type = document.getElementById('input-type').value;
+
+  if (!ticker) { showNotif('Saisis un ticker (ex: BTC)'); return; }
+  if (!qty || isNaN(qty) || qty <= 0) { showNotif('Quantité invalide'); return; }
+
+  assets.push({ platform, ticker, qty, pmp, type, added: new Date().toISOString() });
+  document.getElementById('input-ticker').value = '';
+  document.getElementById('input-qty').value = '';
+  document.getElementById('input-pmp').value = '';
+  showNotif(ticker + ' ajouté !');
+  showTab('dashboard');
+}
+
+// ─── LISTE ASSETS ────────────────────────────────────────────────────────────
+function renderAssets() {
+  const el = document.getElementById('asset-list-container');
+  if (!assets.length) {
+    el.innerHTML = '<div class="empty-state">Aucun asset enregistré.<br>Va dans "Ajouter" pour commencer.</div>';
+    return;
+  }
+  el.innerHTML = assets.map((a, i) => {
+    const val = getAssetValue(a);
+    const badge = a.type === 'crypto'
+      ? '<span class="badge badge-crypto">Crypto</span>'
+      : '<span class="badge badge-bourse">Bourse</span>';
+    return `<div class="asset-row">
+      <div class="asset-ticker">${a.ticker}</div>
+      <div style="flex:1">
+        <div class="asset-platform">${a.platform}</div>
+        <div style="margin-top:2px">${badge}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="asset-val">${formatEur(val)}</div>
+        <div style="font-size:11px;color:#aaa">${a.qty} × ${formatEur(prices[a.ticker] || a.pmp)}</div>
+      </div>
+      <button class="btn-danger" onclick="removeAsset(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function removeAsset(i) {
+  const ticker = assets[i].ticker;
+  assets.splice(i, 1);
+  renderAssets();
+  showNotif(ticker + ' supprimé');
+}
+
+// ─── STRATÉGIE ───────────────────────────────────────────────────────────────
+function renderStrategie() {
+  const el = document.getElementById('strat-content');
+  if (!assets.length) {
+    el.innerHTML = '<div class="empty-state">Ajoute des assets pour voir l\'analyse.</div>';
+    return;
+  }
+
+  const total = assets.reduce((s, a) => s + getAssetValue(a), 0);
+  const totalCrypto = assets.filter(a => a.type === 'crypto').reduce((s, a) => s + getAssetValue(a), 0);
+  const totalBourse = total - totalCrypto;
+  const pctCrypto = total ? (totalCrypto / total * 100) : 0;
+  const pctBourse = total ? (totalBourse / total * 100) : 0;
+  const nbPlatform = new Set(assets.map(a => a.platform)).size;
+  const nbAssets = assets.length;
+  const nbTickers = new Set(assets.map(a => a.ticker)).size;
+
+  let conseil = '';
+  if (pctCrypto > 80) conseil = 'Exposition crypto très élevée (' + pctCrypto.toFixed(0) + '%). Envisage d\'augmenter la part bourse/ETF pour mieux équilibrer le risque global.';
+  else if (pctBourse > 80) conseil = 'Exposition bourse très élevée (' + pctBourse.toFixed(0) + '%). Une part crypto mesurée peut apporter de la diversification et du potentiel de croissance.';
+  else if (nbTickers < 3) conseil = 'Peu d\'assets différents (' + nbTickers + '). Diversifier sur d\'autres actifs réduirait le risque de concentration.';
+  else conseil = 'Bonne répartition générale. Continue à surveiller l\'évolution de tes positions et à rééquilibrer si une classe dépasse 80 % du total.';
+
+  el.innerHTML = `
+    <div class="strat-card">
+      <div class="strat-label">Exposition crypto</div>
+      <div class="strat-val">${pctCrypto.toFixed(1)} %</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(pctCrypto,100)}%;background:#1D9E75"></div></div>
+    </div>
+    <div class="strat-card">
+      <div class="strat-label">Exposition bourse / ETF</div>
+      <div class="strat-val">${pctBourse.toFixed(1)} %</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(pctBourse,100)}%;background:#378ADD"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div class="strat-card">
+        <div class="strat-label">Plateformes</div>
+        <div class="strat-val">${nbPlatform}</div>
+      </div>
+      <div class="strat-card">
+        <div class="strat-label">Assets distincts</div>
+        <div class="strat-val">${nbTickers}</div>
+      </div>
+    </div>
+    <div class="conseil-box">
+      <div class="conseil-label">Analyse automatique</div>
+      <div class="conseil-text">${conseil}</div>
+    </div>
+  `;
+}
+
+// ─── DÉMO ────────────────────────────────────────────────────────────────────
+function loadDemo() {
+  assets = [
+    { platform:'Binance', ticker:'BTC', qty:0.05, pmp:35000, type:'crypto', added:'2024-01-01' },
+    { platform:'Binance', ticker:'ETH', qty:0.8,  pmp:1800,  type:'crypto', added:'2024-01-01' },
+    { platform:'BingX',   ticker:'BNB', qty:2,    pmp:250,   type:'crypto', added:'2024-01-01' },
+    { platform:'Nexo',    ticker:'USDT',qty:500,  pmp:1,     type:'crypto', added:'2024-01-01' },
+    { platform:'Keplr',   ticker:'ATOM',qty:30,   pmp:12,    type:'crypto', added:'2024-01-01' },
+    { platform:'Degiro',  ticker:'AAPL',qty:5,    pmp:170,   type:'bourse', added:'2024-01-01' },
+    { platform:'TradeRepublic', ticker:'MSFT', qty:3, pmp:380, type:'bourse', added:'2024-01-01' },
+  ];
+  prices = { AAPL: 195, MSFT: 410 };
+  showNotif('Données exemple chargées !');
+  showTab('dashboard');
+}
+
+function clearAll() {
+  if (!confirm('Effacer toutes les données ?')) return;
+  assets = [];
+  prices = {};
+  showNotif('Données effacées');
+  showTab('dashboard');
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+refreshDashboard();
+</script>
+</body>
+</html>

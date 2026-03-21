@@ -11,7 +11,7 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg2);color:var(--text);}
 .app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;}
 .header{padding:16px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
-.header-left h1{font-size:19px;font-weight:700;color:var(--text);}
+.header-left h1{font-size:19px;font-weight:700;}
 .header-left p{font-size:11px;color:var(--text3);margin-top:2px;}
 .icon-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;cursor:pointer;color:var(--text2);font-family:inherit;}
 .icon-btn:hover{background:var(--bg3);}
@@ -20,6 +20,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .tab.active{color:var(--text);font-weight:700;border-bottom:2px solid var(--green);}
 .section{display:none;padding:16px;}
 .section.active{display:block;}
+/* METRIC CARDS */
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
 .mc{background:var(--bg2);border-radius:10px;padding:12px 14px;}
 .mc.wide{grid-column:span 2;}
@@ -32,30 +33,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .ms{font-size:11px;color:var(--text3);margin-top:2px;}
 .ms.pos{color:var(--green);}
 .ms.neg{color:var(--red);}
+/* REFRESH */
+.refresh-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
 .price-tag{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0;}
 .offline-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.refresh-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.refresh-btn{font-size:12px;padding:5px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--text2);font-family:inherit;transition:background .15s;}
+.refresh-btn{font-size:12px;padding:5px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--text2);font-family:inherit;}
 .refresh-btn:hover{background:var(--bg3);}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spinning{display:inline-block;animation:spin .7s linear infinite;}
+/* CHART SECTION */
 .chart-block{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;}
 .chart-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
+/* PILL SELECTOR */
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.pill{font-size:11px;padding:5px 11px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);color:var(--text3);cursor:pointer;font-family:inherit;font-weight:500;white-space:nowrap;}
+.pill.active{background:var(--green);border-color:var(--green);color:#fff;}
+.pill:hover:not(.active){background:var(--bg3);}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
 .legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2);}
 .legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+/* PLATFORM LIST */
 .platform-list{display:flex;flex-direction:column;gap:7px;margin-top:4px;}
 .prow{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg4);border-radius:9px;}
 .picon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
 .bar-fill{height:3px;border-radius:2px;margin-top:4px;opacity:.7;}
-.section-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;}
+/* FORM */
+.section-title{font-size:15px;font-weight:700;margin-bottom:12px;}
 .fg{margin-bottom:12px;position:relative;}
 .fl{font-size:12px;color:var(--text2);margin-bottom:4px;display:block;font-weight:500;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 select,input[type="text"],input[type="number"]{width:100%;padding:9px 12px;font-size:14px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;-webkit-appearance:none;outline:none;transition:border-color .15s;}
 select:focus,input:focus{border-color:var(--green);}
+/* SEARCH */
 .sw{position:relative;}
 .si{padding-left:34px !important;}
 .sicon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none;}
@@ -67,18 +78,22 @@ select:focus,input:focus{border-color:var(--green);}
 .ai{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;}
 .sh{padding:5px 12px 3px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;background:var(--bg2);}
 .sempty{padding:12px;text-align:center;font-size:13px;color:var(--text3);}
+/* SELECTED */
 .sel-box{display:none;align-items:center;gap:9px;padding:10px 12px;background:var(--green-bg);border-radius:8px;margin-bottom:12px;}
 .sel-box.visible{display:flex;}
 .sel-name{font-size:13px;font-weight:600;color:var(--green-text);flex:1;}
 .sel-sub{font-size:11px;color:var(--green);}
+/* CUSTOM TICKER */
 .ctbox{margin-top:8px;padding:12px;background:var(--orange-bg);border-radius:8px;border:1px solid #EF9F2740;}
 .ctlabel{font-size:11px;color:var(--orange-text);font-weight:700;margin-bottom:4px;}
 .cthint{font-size:11px;color:var(--orange-text);margin-bottom:8px;line-height:1.6;}
 .cthint code{background:rgba(0,0,0,.08);padding:1px 4px;border-radius:3px;font-family:monospace;font-size:11px;}
+/* PRICE BADGE */
 .price-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600;}
 .price-badge.live{background:var(--green-bg);color:var(--green-text);}
-.price-badge.offline{background:var(--orange-bg);color:var(--orange-text);}
+.price-badge.partial{background:var(--orange-bg);color:var(--orange-text);}
 .price-badge.estimated{background:var(--bg3);color:var(--text3);}
+/* BTNS */
 .btn-p{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;}
 .btn-p:hover{opacity:.9;}
 .btn-s{width:100%;padding:10px;background:var(--bg2);color:var(--text2);border:1px solid var(--border);border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;margin-top:7px;}
@@ -86,19 +101,22 @@ select:focus,input:focus{border-color:var(--green);}
 .btn-d{padding:4px 8px;background:none;border:1px solid var(--border);border-radius:5px;color:var(--text3);font-size:11px;cursor:pointer;font-family:inherit;}
 .btn-d:hover{border-color:var(--red);color:var(--red);}
 .btn-clr{background:none;border:none;color:var(--green);font-size:15px;cursor:pointer;padding:0 3px;}
+/* ASSETS */
 .asset-row{display:flex;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);gap:9px;}
 .ai-lg{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px;}
 .badge{display:inline-block;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;}
 .badge-c{background:var(--green-bg);color:var(--green-text);}
 .badge-b{background:var(--blue-bg);color:var(--blue-text);}
+/* STRAT */
 .sc{background:var(--bg2);border-radius:10px;padding:13px;margin-bottom:9px;}
 .sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
-.sv{font-size:17px;font-weight:700;color:var(--text);}
+.sv{font-size:17px;font-weight:700;}
 .pb{height:6px;background:var(--bg3);border-radius:3px;margin-top:8px;overflow:hidden;}
 .pf{height:100%;border-radius:3px;}
 .conseil{padding:12px;background:var(--green-bg);border-radius:9px;margin-top:2px;}
 .cl{font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
 .ct{font-size:13px;color:var(--green-text);line-height:1.6;}
+/* MISC */
 .dbox{margin-top:12px;padding:13px;background:var(--bg2);border-radius:9px;border:1px solid var(--border);}
 .dlabel{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;}
 .divider{height:1px;background:var(--border);margin:14px 0;}
@@ -106,6 +124,10 @@ select:focus,input:focus{border-color:var(--green);}
 .empty{text-align:center;padding:36px 16px;color:var(--text3);font-size:14px;line-height:1.7;}
 .notif{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:18px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;z-index:200;pointer-events:none;white-space:nowrap;}
 .notif.show{opacity:1;}
+/* TWELVE DATA KEY */
+.api-box{padding:12px;background:var(--blue-bg);border-radius:8px;border:1px solid var(--blue-text)30;margin-top:12px;}
+.api-label{font-size:11px;font-weight:700;color:var(--blue-text);margin-bottom:4px;}
+.api-hint{font-size:11px;color:var(--blue-text);margin-bottom:8px;line-height:1.5;}
 </style>
 </head>
 <body>
@@ -126,10 +148,10 @@ select:focus,input:focus{border-color:var(--green);}
 
   <!-- DASHBOARD -->
   <div id="tab-dashboard" class="section active">
-    <div id="offline-banner" style="display:none" class="info-banner">⚠️ Prix marché indisponibles en local. Valeurs sur prix d'achat. Ouvre via GitHub Pages pour les prix en temps réel.</div>
+    <div id="offline-banner" style="display:none" class="info-banner">⚠️ Prix marché indisponibles en local. Ouvre via GitHub Pages pour les prix en temps réel.</div>
     <div class="refresh-row">
       <div class="price-tag"><span id="prix-dot" class="live-dot"></span><span id="prix-status">En attente...</span></div>
-      <button class="refresh-btn" id="refresh-btn-dash" onclick="manualRefresh('dash')"><span id="refresh-icon-dash">↻</span> Actualiser</button>
+      <button class="refresh-btn" onclick="manualRefresh('dash')"><span id="ri-dash">↻</span> Actualiser</button>
     </div>
     <div class="metric-grid">
       <div class="mc wide">
@@ -158,16 +180,20 @@ select:focus,input:focus{border-color:var(--green);}
         <div class="ms" id="pct-bourse">—</div>
       </div>
     </div>
+
+    <!-- GRAPHIQUES MULTI-VUES -->
     <div class="chart-block">
-      <div class="chart-title">Répartition par plateforme</div>
-      <div class="legend" id="legend-platform"></div>
-      <div style="position:relative;width:100%;height:190px;"><canvas id="chartPlatform"></canvas></div>
+      <div class="pill-row" id="chart-pills">
+        <button class="pill active" onclick="switchChart('platforms')">Plateformes</button>
+        <button class="pill" onclick="switchChart('assets')">Par actif</button>
+        <button class="pill" onclick="switchChart('type')">Crypto vs Bourse</button>
+        <button class="pill" onclick="switchChart('sectors')">Secteurs</button>
+      </div>
+      <div class="chart-title" id="chart-label">Répartition par plateforme</div>
+      <div class="legend" id="chart-legend"></div>
+      <div style="position:relative;width:100%;height:200px;"><canvas id="mainChart"></canvas></div>
     </div>
-    <div class="chart-block">
-      <div class="chart-title">Crypto vs Bourse</div>
-      <div class="legend" id="legend-type"></div>
-      <div style="position:relative;width:100%;height:140px;"><canvas id="chartType"></canvas></div>
-    </div>
+
     <div class="platform-list" id="platform-list"></div>
   </div>
 
@@ -185,19 +211,31 @@ select:focus,input:focus{border-color:var(--green);}
     <div id="custom-ticker-section" style="display:none" class="ctbox">
       <div class="ctlabel">Asset introuvable ? Ajoute-le manuellement</div>
       <div class="cthint">
-        Trouve le ticker exact sur <strong>finance.yahoo.com</strong> (colonne "Symbol")<br>
-        Actions US : <code>RIOT</code> <code>MARA</code> <code>NVDA</code> <code>TSLA</code><br>
+        Trouve le ticker exact sur <strong>finance.yahoo.com</strong><br>
+        Actions US : <code>RIOT</code> <code>MARA</code> <code>NVDA</code><br>
         Actions FR : <code>AXA.PA</code> <code>DSY.PA</code> <code>SAF.PA</code><br>
         ETF PEA : <code>WPEA.PA</code> <code>CW8.PA</code><br>
-        <strong>Le nom affiché est libre</strong> — seul le ticker compte pour les prix.
+        <strong>Le nom est libre</strong> — seul le ticker compte pour les prix.
       </div>
       <div class="form-row" style="margin-bottom:7px;">
         <input type="text" id="custom-ticker" placeholder="ex: RIOT" style="font-family:monospace;font-size:13px;text-transform:uppercase;"/>
-        <input type="text" id="custom-name" placeholder="Nom affiché (libre)"/>
+        <input type="text" id="custom-name" placeholder="Nom affiché"/>
       </div>
       <select id="custom-type" style="margin-bottom:7px;">
         <option value="bourse">Bourse / ETF</option>
         <option value="crypto">Crypto</option>
+      </select>
+      <select id="custom-sector" style="margin-bottom:7px;">
+        <option value="Tech">Tech</option>
+        <option value="Finance">Finance</option>
+        <option value="Crypto-liée">Crypto-liée</option>
+        <option value="Énergie">Énergie</option>
+        <option value="Santé">Santé</option>
+        <option value="Industrie">Industrie</option>
+        <option value="Luxe">Luxe</option>
+        <option value="Consommation">Consommation</option>
+        <option value="ETF">ETF</option>
+        <option value="Autre">Autre</option>
       </select>
       <button class="btn-p" style="font-size:13px;padding:9px;" onclick="addCustomToDb()">Ajouter à ma base &amp; sélectionner</button>
     </div>
@@ -238,6 +276,17 @@ select:focus,input:focus{border-color:var(--green);}
       <button class="btn-p" onclick="addAsset()">+ Ajouter au portefeuille</button>
     </div>
     <div class="divider"></div>
+
+    <!-- CLÉ TWELVE DATA -->
+    <div class="api-box">
+      <div class="api-label">Clé API Twelve Data (actions US)</div>
+      <div class="api-hint">Gratuit sur twelvedata.com — améliore la fiabilité des prix RIOT, MARA, etc.</div>
+      <div style="display:flex;gap:7px;">
+        <input type="text" id="twelve-key" placeholder="ta_clé_ici" style="font-family:monospace;font-size:12px;flex:1;"/>
+        <button class="btn-p" style="width:auto;padding:9px 14px;font-size:12px;" onclick="saveTwelveKey()">Sauver</button>
+      </div>
+    </div>
+
     <div class="dbox">
       <div class="dlabel">Démonstration</div>
       <button class="btn-s" onclick="loadDemo()">Charger données exemple</button>
@@ -256,17 +305,15 @@ select:focus,input:focus{border-color:var(--green);}
 
   <!-- ASSETS -->
   <div id="tab-assets" class="section">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div class="section-title" style="margin-bottom:0">Tous les assets</div>
-      <button class="refresh-btn" id="refresh-btn-assets" onclick="manualRefresh('assets')"><span id="refresh-icon-assets">↻</span> Actualiser</button>
+      <button class="refresh-btn" onclick="manualRefresh('assets')"><span id="ri-assets">↻</span> Actualiser</button>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div style="font-size:12px;color:var(--text3)" id="assets-summary"></div>
-      <div class="price-tag" id="assets-price-tag" style="display:none;"><span id="assets-prix-dot" class="live-dot"></span><span id="assets-prix-status"></span></div>
+      <div class="price-tag" id="assets-price-tag" style="display:none;"><span id="assets-dot" class="live-dot"></span><span id="assets-status"></span></div>
     </div>
-    <div id="asset-list-container">
-      <div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>
-    </div>
+    <div id="asset-list-container"><div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div></div>
   </div>
 
   <!-- STRATEGIE -->
@@ -279,15 +326,95 @@ select:focus,input:focus{border-color:var(--green);}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-// ── THEME ─────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// THEME
+// ─────────────────────────────────────────────────────────────────────────────
 let darkMode=false;
 function toggleTheme(){
   darkMode=!darkMode;
   document.documentElement.setAttribute('data-theme',darkMode?'dark':'light');
   document.getElementById('theme-btn').textContent=darkMode?'☀️':'🌙';
+  if(mainChart) renderCurrentChart();
 }
 
-// ── BASE CRYPTO ───────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// SECTEURS — mapping ticker → secteur
+// ─────────────────────────────────────────────────────────────────────────────
+const SECTORS={
+  // Tech
+  'AAPL':'Tech','MSFT':'Tech','GOOGL':'Tech','AMZN':'Tech','NVDA':'Tech',
+  'TSLA':'Tech','META':'Tech','AMD':'Tech','INTC':'Tech','AVGO':'Tech',
+  'QCOM':'Tech','TXN':'Tech','CRM':'Tech','ORCL':'Tech','ADBE':'Tech',
+  'PLTR':'Tech','SNOW':'Tech','SHOP':'Tech','SMCI':'Tech','ARM':'Tech',
+  'DELL':'Tech','IBM':'Tech','UBER':'Tech','SPOT':'Tech',
+  'CAP.PA':'Tech','DSY.PA':'Tech','STM.PA':'Tech','WLN.PA':'Tech',
+  'SAP.DE':'Tech','ASML.AS':'Tech',
+  // Finance
+  'JPM':'Finance','V':'Finance','MA':'Finance','BAC':'Finance','PYPL':'Finance',
+  'SQ':'Finance','SOFI':'Finance','HOOD':'Finance',
+  'BNP.PA':'Finance','GLE.PA':'Finance','ACA.PA':'Finance','CS.PA':'Finance',
+  // Crypto-liée
+  'COIN':'Crypto-liée','MARA':'Crypto-liée','RIOT':'Crypto-liée',
+  'MSTR':'Crypto-liée','CLSK':'Crypto-liée','HUT':'Crypto-liée',
+  'BITF':'Crypto-liée','CIFR':'Crypto-liée','IRIS':'Crypto-liée',
+  'BTBT':'Crypto-liée','CORZ':'Crypto-liée',
+  // Énergie
+  'TTE.PA':'Énergie','FP.PA':'Énergie','EDF.PA':'Énergie','VIE.PA':'Énergie',
+  'ENE.PA':'Énergie',
+  // Santé
+  'SAN.PA':'Santé','ERF.PA':'Santé','NOVN.SW':'Santé','JNJ':'Santé',
+  // Industrie
+  'AIR.PA':'Industrie','SAF.PA':'Industrie','DG.PA':'Industrie',
+  'SGO.PA':'Industrie','SU.PA':'Industrie','LR.PA':'Industrie',
+  'HO.PA':'Industrie','ALO.PA':'Industrie','EN.PA':'Industrie',
+  'SIE.DE':'Industrie','MT.AS':'Industrie','STLAM.MI':'Industrie',
+  // Luxe / Consommation
+  'MC.PA':'Luxe','RMS.PA':'Luxe','KER.PA':'Luxe','OR.PA':'Luxe',
+  'NFLX':'Consommation','DIS':'Consommation','CA.PA':'Consommation',
+  'BN.PA':'Consommation','RI.PA':'Consommation','ML.PA':'Industrie',
+  'RNO.PA':'Industrie','EDEN.PA':'Finance','EL.PA':'Santé',
+  'ORA.PA':'Tech','VIV.PA':'Tech','PUB.PA':'Tech','TEP.PA':'Tech',
+  'NESN.SW':'Consommation',
+  // ETF
+  'WPEA.PA':'ETF','CW8.PA':'ETF','ESE.PA':'ETF','C40.PA':'ETF',
+  'PAEEM.PA':'ETF','LCWD.PA':'ETF','EWLD.PA':'ETF','PUST.PA':'ETF',
+  'IWDA.AS':'ETF','VWCE.DE':'ETF','GLD':'ETF','SGLD.PA':'ETF',
+};
+// Secteurs crypto
+const CRYPTO_SECTORS={
+  'bitcoin':'Layer 1','ethereum':'Layer 1','solana':'Layer 1','cardano':'Layer 1',
+  'avalanche-2':'Layer 1','polkadot':'Layer 1','near':'Layer 1','cosmos':'Layer 1',
+  'fantom':'Layer 1','algorand':'Layer 1','hedera-hashgraph':'Layer 1',
+  'aptos':'Layer 1','sui':'Layer 1','flow':'Layer 1',
+  'tether':'Stablecoin','usd-coin':'Stablecoin',
+  'uniswap':'DeFi','aave':'DeFi','curve-dao-token':'DeFi','maker':'DeFi',
+  'the-graph':'DeFi','pancakeswap-token':'DeFi','optimism':'DeFi','arbitrum':'DeFi',
+  'pepe':'Meme','shiba-inu':'Meme','dogecoin':'Meme','bonk':'Meme','dogwifcoin':'Meme','floki':'Meme','apecoin':'Meme',
+  'binancecoin':'Exchange','ripple':'Exchange','chainlink':'Oracle','pyth-network':'Oracle',
+  'bittensor':'IA','render-token':'IA','fetch-ai':'IA',
+  'nexo':'CeFi','blockstack':'Layer 2','immutable-x':'Layer 2',
+  'matic-network':'Layer 2','polygon-ecosystem-token':'Layer 2',
+  'the-sandbox':'Gaming','decentraland':'Gaming','axie-infinity':'Gaming',
+  'chiliz':'Gaming','the-sandbox':'Gaming',
+};
+const SECTOR_COLORS={
+  'Tech':'#378ADD','Finance':'#1D9E75','Crypto-liée':'#F7931A',
+  'Énergie':'#E2001A','Santé':'#7B68EE','Industrie':'#555',
+  'Luxe':'#C8A96E','Consommation':'#FF6600','ETF':'#006F51',
+  'Layer 1':'#627EEA','Stablecoin':'#26A17B','DeFi':'#FF007A',
+  'Meme':'#FFA409','Exchange':'#F3BA2F','Oracle':'#2A5ADA',
+  'IA':'#9945FF','CeFi':'#1A4E9F','Layer 2':'#8247E5',
+  'Gaming':'#00C0FC','Autre':'#888',
+};
+
+function getSector(a){
+  if(a.type==='crypto') return CRYPTO_SECTORS[a.cgId]||'Autre';
+  return SECTORS[a.ticker]||a.sector||'Autre';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BASE CRYPTO
+// ─────────────────────────────────────────────────────────────────────────────
 const CRYPTO_DB=[
   {ticker:'BTC',name:'Bitcoin',cgId:'bitcoin',color:'#F7931A'},
   {ticker:'ETH',name:'Ethereum',cgId:'ethereum',color:'#627EEA'},
@@ -351,132 +478,91 @@ const CRYPTO_DB=[
   {ticker:'AXS',name:'Axie Infinity',cgId:'axie-infinity',color:'#0055D5'},
 ];
 
-// ── BASE BOURSE ───────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// BASE BOURSE
+// ─────────────────────────────────────────────────────────────────────────────
 const STOCKS_DB=[
   // CAC 40
-  {ticker:'AI.PA',name:'Air Liquide',color:'#00A0DC'},
-  {ticker:'AIR.PA',name:'Airbus SE',color:'#00205B'},
-  {ticker:'ALO.PA',name:'Alstom',color:'#E2001A'},
-  {ticker:'CS.PA',name:'AXA',color:'#FF6200'},
-  {ticker:'BNP.PA',name:'BNP Paribas',color:'#00965E'},
-  {ticker:'EN.PA',name:'Bouygues',color:'#005CA9'},
-  {ticker:'CAP.PA',name:'Capgemini',color:'#0070AD'},
-  {ticker:'CA.PA',name:'Carrefour',color:'#007DC5'},
-  {ticker:'ACA.PA',name:'Crédit Agricole',color:'#008A00'},
-  {ticker:'BN.PA',name:'Danone',color:'#009FDB'},
-  {ticker:'DSY.PA',name:'Dassault Systèmes',color:'#005386'},
-  {ticker:'EDEN.PA',name:'Edenred',color:'#F07D00'},
-  {ticker:'EL.PA',name:'EssilorLuxottica',color:'#00234B'},
-  {ticker:'RMS.PA',name:'Hermès International',color:'#F6A500'},
-  {ticker:'KER.PA',name:'Kering',color:'#C8A96E'},
-  {ticker:'LR.PA',name:'Legrand',color:'#E2001A'},
-  {ticker:'MC.PA',name:'LVMH',color:'#8B734A'},
-  {ticker:'ML.PA',name:'Michelin',color:'#C8AA00'},
-  {ticker:'OR.PA',name:"L'Oréal",color:'#AA8866'},
-  {ticker:'ORA.PA',name:'Orange',color:'#FF6600'},
-  {ticker:'RI.PA',name:'Pernod Ricard',color:'#C8102E'},
-  {ticker:'PUB.PA',name:'Publicis Groupe',color:'#009FDB'},
-  {ticker:'RNO.PA',name:'Renault',color:'#EFDF00'},
-  {ticker:'SAF.PA',name:'Safran',color:'#003087'},
-  {ticker:'SGO.PA',name:'Saint-Gobain',color:'#003087'},
-  {ticker:'SAN.PA',name:'Sanofi',color:'#7B68EE'},
-  {ticker:'SU.PA',name:'Schneider Electric',color:'#3DCD58'},
-  {ticker:'GLE.PA',name:'Société Générale',color:'#E2001A'},
-  {ticker:'STM.PA',name:'STMicroelectronics',color:'#003087'},
-  {ticker:'TEP.PA',name:'Teleperformance',color:'#004B87'},
-  {ticker:'HO.PA',name:'Thales',color:'#003087'},
-  {ticker:'TTE.PA',name:'TotalEnergies',color:'#E2001A'},
-  {ticker:'VIE.PA',name:'Veolia',color:'#007DC5'},
-  {ticker:'DG.PA',name:'Vinci',color:'#F6A500'},
-  {ticker:'VIV.PA',name:'Vivendi',color:'#00A0E3'},
-  {ticker:'WLN.PA',name:'Worldline',color:'#009FDB'},
-  {ticker:'ERF.PA',name:'Eurofins Scientific',color:'#003087'},
-  {ticker:'MT.AS',name:'ArcelorMittal',color:'#555'},
-  {ticker:'STLAM.MI',name:'Stellantis',color:'#C8102E'},
-  {ticker:'URW.AS',name:'Unibail-Rodamco',color:'#555'},
-  // FR supplémentaires
+  {ticker:'AI.PA',name:'Air Liquide',color:'#00A0DC'},{ticker:'AIR.PA',name:'Airbus SE',color:'#00205B'},
+  {ticker:'ALO.PA',name:'Alstom',color:'#E2001A'},{ticker:'CS.PA',name:'AXA',color:'#FF6200'},
+  {ticker:'BNP.PA',name:'BNP Paribas',color:'#00965E'},{ticker:'EN.PA',name:'Bouygues',color:'#005CA9'},
+  {ticker:'CAP.PA',name:'Capgemini',color:'#0070AD'},{ticker:'CA.PA',name:'Carrefour',color:'#007DC5'},
+  {ticker:'ACA.PA',name:'Crédit Agricole',color:'#008A00'},{ticker:'BN.PA',name:'Danone',color:'#009FDB'},
+  {ticker:'DSY.PA',name:'Dassault Systèmes',color:'#005386'},{ticker:'EDEN.PA',name:'Edenred',color:'#F07D00'},
+  {ticker:'EL.PA',name:'EssilorLuxottica',color:'#00234B'},{ticker:'RMS.PA',name:'Hermès',color:'#F6A500'},
+  {ticker:'KER.PA',name:'Kering',color:'#C8A96E'},{ticker:'LR.PA',name:'Legrand',color:'#E2001A'},
+  {ticker:'MC.PA',name:'LVMH',color:'#8B734A'},{ticker:'ML.PA',name:'Michelin',color:'#C8AA00'},
+  {ticker:'OR.PA',name:"L'Oréal",color:'#AA8866'},{ticker:'ORA.PA',name:'Orange',color:'#FF6600'},
+  {ticker:'RI.PA',name:'Pernod Ricard',color:'#C8102E'},{ticker:'PUB.PA',name:'Publicis',color:'#009FDB'},
+  {ticker:'RNO.PA',name:'Renault',color:'#EFDF00'},{ticker:'SAF.PA',name:'Safran',color:'#003087'},
+  {ticker:'SGO.PA',name:'Saint-Gobain',color:'#003087'},{ticker:'SAN.PA',name:'Sanofi',color:'#7B68EE'},
+  {ticker:'SU.PA',name:'Schneider Electric',color:'#3DCD58'},{ticker:'GLE.PA',name:'Société Générale',color:'#E2001A'},
+  {ticker:'STM.PA',name:'STMicroelectronics',color:'#003087'},{ticker:'TEP.PA',name:'Teleperformance',color:'#004B87'},
+  {ticker:'HO.PA',name:'Thales',color:'#003087'},{ticker:'TTE.PA',name:'TotalEnergies',color:'#E2001A'},
+  {ticker:'VIE.PA',name:'Veolia',color:'#007DC5'},{ticker:'DG.PA',name:'Vinci',color:'#F6A500'},
+  {ticker:'VIV.PA',name:'Vivendi',color:'#00A0E3'},{ticker:'WLN.PA',name:'Worldline',color:'#009FDB'},
+  {ticker:'ERF.PA',name:'Eurofins Scientific',color:'#003087'},{ticker:'MT.AS',name:'ArcelorMittal',color:'#555'},
+  {ticker:'STLAM.MI',name:'Stellantis',color:'#C8102E'},{ticker:'URW.AS',name:'Unibail-Rodamco',color:'#555'},
   {ticker:'EDF.PA',name:'EDF',color:'#009FDB'},
-  // ── CRYPTO-LIÉES US (mineurs, exchanges, treasury) ──
-  {ticker:'MARA',name:'MARA Holdings, Inc.',color:'#E53935'},
-  {ticker:'RIOT',name:'Riot Platforms, Inc.',color:'#FF4500'},
-  {ticker:'MSTR',name:'MicroStrategy Inc.',color:'#FF6B00'},
-  {ticker:'CLSK',name:'CleanSpark Inc.',color:'#00A86B'},
-  {ticker:'HUT',name:'Hut 8 Corp.',color:'#6B48FF'},
-  {ticker:'BITF',name:'Bitfarms Ltd.',color:'#1DA1F2'},
-  {ticker:'CIFR',name:'Cipher Mining Inc.',color:'#5C6BC0'},
-  {ticker:'IRIS',name:'Iris Energy Ltd.',color:'#00BCD4'},
-  {ticker:'BTBT',name:'Bit Digital Inc.',color:'#FF9800'},
-  {ticker:'CORZ',name:'Core Scientific Inc.',color:'#4A4A8A'},
-  {ticker:'COIN',name:'Coinbase Global',color:'#0052FF'},
-  {ticker:'HOOD',name:'Robinhood Markets',color:'#00C805'},
-  // ── TECH US ──
-  {ticker:'AAPL',name:'Apple Inc.',color:'#555'},
-  {ticker:'MSFT',name:'Microsoft',color:'#00A4EF'},
-  {ticker:'GOOGL',name:'Alphabet (Google)',color:'#4285F4'},
-  {ticker:'AMZN',name:'Amazon',color:'#FF9900'},
-  {ticker:'NVDA',name:'NVIDIA',color:'#76B900'},
-  {ticker:'TSLA',name:'Tesla',color:'#CC0000'},
-  {ticker:'META',name:'Meta Platforms',color:'#0866FF'},
-  {ticker:'JPM',name:'JPMorgan Chase',color:'#003087'},
-  {ticker:'V',name:'Visa',color:'#1A1F71'},
-  {ticker:'MA',name:'Mastercard',color:'#EB001B'},
-  {ticker:'NFLX',name:'Netflix',color:'#E50914'},
-  {ticker:'AMD',name:'Advanced Micro Devices',color:'#ED1C24'},
-  {ticker:'INTC',name:'Intel',color:'#0071C5'},
-  {ticker:'AVGO',name:'Broadcom Inc.',color:'#CC0000'},
-  {ticker:'QCOM',name:'Qualcomm',color:'#3253DC'},
-  {ticker:'TXN',name:'Texas Instruments',color:'#C8102E'},
-  {ticker:'CRM',name:'Salesforce',color:'#00A1E0'},
-  {ticker:'ORCL',name:'Oracle',color:'#F80000'},
-  {ticker:'ADBE',name:'Adobe',color:'#FF0000'},
-  {ticker:'PLTR',name:'Palantir Technologies',color:'#1B1B2F'},
-  {ticker:'SNOW',name:'Snowflake',color:'#29B5E8'},
-  {ticker:'SHOP',name:'Shopify',color:'#96BF48'},
-  {ticker:'SQ',name:'Block Inc. (Square)',color:'#006AFF'},
-  {ticker:'SOFI',name:'SoFi Technologies',color:'#B45CFF'},
-  {ticker:'SMCI',name:'Super Micro Computer',color:'#FF6F00'},
-  {ticker:'ARM',name:'Arm Holdings',color:'#00B4D8'},
-  {ticker:'DELL',name:'Dell Technologies',color:'#007DB8'},
-  {ticker:'IBM',name:'IBM Corp.',color:'#006699'},
-  {ticker:'PYPL',name:'PayPal',color:'#003087'},
-  {ticker:'UBER',name:'Uber Technologies',color:'#000'},
-  {ticker:'SPOT',name:'Spotify',color:'#1DB954'},
-  // ── EUROPE ──
-  {ticker:'ASML.AS',name:'ASML Holding',color:'#009FDF'},
-  {ticker:'SAP.DE',name:'SAP SE',color:'#0FAAFF'},
-  {ticker:'SIE.DE',name:'Siemens AG',color:'#009999'},
-  {ticker:'NOVN.SW',name:'Novartis AG',color:'#0460A9'},
-  {ticker:'NESN.SW',name:'Nestlé SA',color:'#8B0000'},
-  // ── ETF PEA ──
-  {ticker:'WPEA.PA',name:'Lyxor MSCI World PEA',color:'#006F51'},
-  {ticker:'CW8.PA',name:'Amundi MSCI World ETF',color:'#006F51'},
-  {ticker:'ESE.PA',name:'BNP Easy S&P 500',color:'#007A33'},
-  {ticker:'C40.PA',name:'Amundi CAC 40 ETF',color:'#003087'},
-  {ticker:'PAEEM.PA',name:'Amundi Emerging Markets',color:'#006F51'},
-  {ticker:'LCWD.PA',name:'Lyxor Core MSCI World',color:'#006F51'},
-  {ticker:'ENE.PA',name:'Lyxor Energy ETF',color:'#FF6600'},
-  {ticker:'EWLD.PA',name:'iShares MSCI World PEA',color:'#000'},
-  {ticker:'PUST.PA',name:'Lyxor MSCI USA ETF',color:'#007A33'},
-  // ── ETF MONDE ──
-  {ticker:'IWDA.AS',name:'iShares Core MSCI World',color:'#000'},
-  {ticker:'VWCE.DE',name:'Vanguard FTSE All-World',color:'#C8102E'},
-  {ticker:'GLD',name:'SPDR Gold Shares',color:'#D4AF37'},
-  {ticker:'SGLD.PA',name:'Invesco Physical Gold ETC',color:'#D4AF37'},
+  // Crypto-liées US
+  {ticker:'MARA',name:'MARA Holdings, Inc.',color:'#E53935'},{ticker:'RIOT',name:'Riot Platforms, Inc.',color:'#FF4500'},
+  {ticker:'MSTR',name:'MicroStrategy Inc.',color:'#FF6B00'},{ticker:'CLSK',name:'CleanSpark Inc.',color:'#00A86B'},
+  {ticker:'HUT',name:'Hut 8 Corp.',color:'#6B48FF'},{ticker:'BITF',name:'Bitfarms Ltd.',color:'#1DA1F2'},
+  {ticker:'CIFR',name:'Cipher Mining Inc.',color:'#5C6BC0'},{ticker:'IRIS',name:'Iris Energy Ltd.',color:'#00BCD4'},
+  {ticker:'BTBT',name:'Bit Digital Inc.',color:'#FF9800'},{ticker:'CORZ',name:'Core Scientific Inc.',color:'#4A4A8A'},
+  {ticker:'COIN',name:'Coinbase Global',color:'#0052FF'},{ticker:'HOOD',name:'Robinhood Markets',color:'#00C805'},
+  // Tech US
+  {ticker:'AAPL',name:'Apple Inc.',color:'#555'},{ticker:'MSFT',name:'Microsoft',color:'#00A4EF'},
+  {ticker:'GOOGL',name:'Alphabet',color:'#4285F4'},{ticker:'AMZN',name:'Amazon',color:'#FF9900'},
+  {ticker:'NVDA',name:'NVIDIA',color:'#76B900'},{ticker:'TSLA',name:'Tesla',color:'#CC0000'},
+  {ticker:'META',name:'Meta Platforms',color:'#0866FF'},{ticker:'AMD',name:'AMD',color:'#ED1C24'},
+  {ticker:'INTC',name:'Intel',color:'#0071C5'},{ticker:'AVGO',name:'Broadcom',color:'#CC0000'},
+  {ticker:'QCOM',name:'Qualcomm',color:'#3253DC'},{ticker:'CRM',name:'Salesforce',color:'#00A1E0'},
+  {ticker:'ORCL',name:'Oracle',color:'#F80000'},{ticker:'ADBE',name:'Adobe',color:'#FF0000'},
+  {ticker:'PLTR',name:'Palantir',color:'#1B1B2F'},{ticker:'SNOW',name:'Snowflake',color:'#29B5E8'},
+  {ticker:'SHOP',name:'Shopify',color:'#96BF48'},{ticker:'SQ',name:'Block Inc.',color:'#006AFF'},
+  {ticker:'SOFI',name:'SoFi',color:'#B45CFF'},{ticker:'SMCI',name:'Super Micro',color:'#FF6F00'},
+  {ticker:'ARM',name:'Arm Holdings',color:'#00B4D8'},{ticker:'DELL',name:'Dell',color:'#007DB8'},
+  {ticker:'IBM',name:'IBM',color:'#006699'},{ticker:'PYPL',name:'PayPal',color:'#003087'},
+  {ticker:'UBER',name:'Uber',color:'#000'},{ticker:'SPOT',name:'Spotify',color:'#1DB954'},
+  // Finance US
+  {ticker:'JPM',name:'JPMorgan Chase',color:'#003087'},{ticker:'V',name:'Visa',color:'#1A1F71'},
+  {ticker:'MA',name:'Mastercard',color:'#EB001B'},{ticker:'NFLX',name:'Netflix',color:'#E50914'},
+  // Europe
+  {ticker:'ASML.AS',name:'ASML Holding',color:'#009FDF'},{ticker:'SAP.DE',name:'SAP SE',color:'#0FAAFF'},
+  {ticker:'SIE.DE',name:'Siemens AG',color:'#009999'},{ticker:'NOVN.SW',name:'Novartis',color:'#0460A9'},
+  {ticker:'NESN.SW',name:'Nestlé',color:'#8B0000'},
+  // ETF PEA
+  {ticker:'WPEA.PA',name:'Lyxor MSCI World PEA',color:'#006F51'},{ticker:'CW8.PA',name:'Amundi MSCI World',color:'#006F51'},
+  {ticker:'ESE.PA',name:'BNP Easy S&P 500',color:'#007A33'},{ticker:'C40.PA',name:'Amundi CAC 40',color:'#003087'},
+  {ticker:'PAEEM.PA',name:'Amundi Emerging Markets',color:'#006F51'},{ticker:'LCWD.PA',name:'Lyxor Core MSCI World',color:'#006F51'},
+  {ticker:'ENE.PA',name:'Lyxor Energy ETF',color:'#FF6600'},{ticker:'EWLD.PA',name:'iShares MSCI World PEA',color:'#000'},
+  {ticker:'PUST.PA',name:'Lyxor MSCI USA',color:'#007A33'},
+  // ETF monde
+  {ticker:'IWDA.AS',name:'iShares Core MSCI World',color:'#000'},{ticker:'VWCE.DE',name:'Vanguard FTSE All-World',color:'#C8102E'},
+  {ticker:'GLD',name:'SPDR Gold',color:'#D4AF37'},{ticker:'SGLD.PA',name:'Invesco Physical Gold',color:'#D4AF37'},
 ];
 
-// ── ÉTAT ──────────────────────────────────────────────────────────────────────
-let assets=[], prices={}, usdEur=0.92, customDb=[], selectedAsset=null, searchTimeout=null;
-let chartPlatform=null, chartType=null, isRefreshing=false, currentTab='dashboard';
+// ─────────────────────────────────────────────────────────────────────────────
+// ÉTAT
+// ─────────────────────────────────────────────────────────────────────────────
+let assets=[],prices={},usdEur=0.92,customDb=[],selectedAsset=null,searchTimeout=null;
+let mainChart=null,currentChartView='platforms',isRefreshing=false;
+let twelveKey='';
 
 const PLATFORM_COLORS={Binance:'#EF9F27',BingX:'#378ADD',Nexo:'#7F77DD',Keplr:'#1D9E75',Taostat:'#D85A30',Rabby:'#D4537E',Degiro:'#639922',TradeRepublic:'#185FA5',PEA:'#8247E5',CompteTitre:'#555'};
 const PLATFORM_TYPE={Binance:'crypto',BingX:'crypto',Nexo:'crypto',Keplr:'crypto',Taostat:'crypto',Rabby:'crypto',Degiro:'bourse',TradeRepublic:'bourse',PEA:'bourse',CompteTitre:'bourse'};
 
-// ── UTILS ─────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────────────────────────────────────────────
 const fE=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
 const fE2=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 const fU=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
 const fU2=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 const ini=s=>(s||'??').substring(0,2).toUpperCase();
+const bd=darkMode?'#1a1a1f':'#fff';
+
 function showNotif(msg){const el=document.getElementById('notif');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
 function getMarketPrice(a){if(a.type==='crypto'&&a.cgId) return prices['cg_'+a.cgId];if(a.type==='bourse'&&a.yahooTicker) return prices['yh_'+a.yahooTicker];return undefined;}
 function getAssetValue(a){const p=getMarketPrice(a);return(p!==undefined?p:(a.pmp||0))*a.qty;}
@@ -484,9 +570,18 @@ function getInvested(a){return(a.pmp||0)*a.qty;}
 function getPnL(a){const p=getMarketPrice(a);if(p===undefined||!a.pmp) return null;return(p-a.pmp)*a.qty;}
 function eurToUsd(e){return e/usdEur;}
 
-// ── NAVIGATION ────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// TWELVE DATA KEY
+// ─────────────────────────────────────────────────────────────────────────────
+function saveTwelveKey(){
+  twelveKey=document.getElementById('twelve-key').value.trim();
+  showNotif(twelveKey?'Clé API sauvegardée !':'Clé supprimée');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────────────────────────────────────
 function showTab(tab){
-  currentTab=tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
@@ -496,7 +591,9 @@ function showTab(tab){
   if(tab==='strategie') renderStrategie();
 }
 
-// ── RECHERCHE ─────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// RECHERCHE
+// ─────────────────────────────────────────────────────────────────────────────
 function onSearchInput(val){
   clearTimeout(searchTimeout);
   const q=val.trim().toLowerCase();
@@ -504,7 +601,6 @@ function onSearchInput(val){
   if(q.length<1){closeResults();return;}
   searchTimeout=setTimeout(()=>doSearch(q),120);
 }
-
 function doSearch(q){
   const seen=new Set();
   const cryptos=CRYPTO_DB.filter(c=>{const m=c.ticker.toLowerCase().includes(q)||c.name.toLowerCase().includes(q);if(m&&!seen.has(c.ticker)){seen.add(c.ticker);return true;}return false;}).slice(0,5).map(c=>({...c,type:'crypto',yahooTicker:''}));
@@ -520,22 +616,15 @@ function doSearch(q){
   }
   renderResults(all);
 }
-
 function closeResults(){const el=document.getElementById('search-results');el.classList.remove('open');el._items=[];}
-
 function renderResults(items){
   const el=document.getElementById('search-results');el._items=items;
-  const cryptos=items.filter(i=>i.type==='crypto');
-  const stocks=items.filter(i=>i.type==='bourse');
+  const cryptos=items.filter(i=>i.type==='crypto'),stocks=items.filter(i=>i.type==='bourse');
   let html='';
   if(cryptos.length){html+='<div class="sh">Cryptos</div>';html+=cryptos.map((item,i)=>`<div class="sri" onclick="selectAsset(${i})"><div class="ai" style="background:${item.color||'#888'}">${ini(item.ticker)}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}</div></div><span class="badge badge-c">Crypto</span></div>`).join('');}
-  if(stocks.length){
-    html+='<div class="sh">Bourse &amp; ETF</div>';
-    stocks.forEach((item,j)=>{const i=cryptos.length+j;html+=`<div class="sri" onclick="selectAsset(${i})"><div class="ai" style="background:${item.color||'#888'}">${ini(item.name||item.ticker)}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}${item.isCustom?' · custom':''}</div></div><span class="badge badge-b">Bourse</span></div>`;});
-  }
+  if(stocks.length){html+='<div class="sh">Bourse &amp; ETF</div>';stocks.forEach((item,j)=>{const i=cryptos.length+j;html+=`<div class="sri" onclick="selectAsset(${i})"><div class="ai" style="background:${item.color||'#888'}">${ini(item.name||item.ticker)}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}${item.isCustom?' · custom':''}</div></div><span class="badge badge-b">Bourse</span></div>`;});}
   el.innerHTML=html;el.classList.add('open');
 }
-
 function selectAsset(i){
   const items=document.getElementById('search-results')._items||[];
   if(!items[i]) return;
@@ -549,23 +638,26 @@ function selectAsset(i){
   document.getElementById('form-details').style.display='block';
   document.getElementById('input-platform').value=selectedAsset.type==='bourse'?'Degiro':'Binance';
 }
-
 function clearSelection(){selectedAsset=null;document.getElementById('selected-asset').classList.remove('visible');document.getElementById('form-details').style.display='none';document.getElementById('search-input').value='';}
-
 document.addEventListener('click',e=>{if(!e.target.closest('.sw')) closeResults();});
 
-// ── TICKER CUSTOM ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// TICKER CUSTOM
+// ─────────────────────────────────────────────────────────────────────────────
 function addCustomToDb(){
   const ticker=document.getElementById('custom-ticker').value.trim().toUpperCase();
   const name=document.getElementById('custom-name').value.trim()||ticker;
   const type=document.getElementById('custom-type').value;
+  const sector=document.getElementById('custom-sector').value;
   if(!ticker){showNotif('Ticker requis');return;}
   if(customDb.find(c=>c.ticker===ticker)){showNotif('Déjà dans ta base');return;}
   const colors=['#E84142','#0054F9','#8247E5','#F7931A','#00C08B','#FF0420','#D4AF37','#FF6B00'];
   const color=colors[customDb.length%colors.length];
-  const entry={ticker,name,color,type,yahooTicker:type==='bourse'?ticker:'',cgId:type==='crypto'?ticker.toLowerCase():''};
+  const entry={ticker,name,color,type,sector,yahooTicker:type==='bourse'?ticker:'',cgId:type==='crypto'?ticker.toLowerCase():''};
   customDb.push(entry);
-  showNotif('✓ '+name+' ajouté à ta base !');
+  // Ajouter au mapping secteur
+  if(type==='bourse') SECTORS[ticker]=sector;
+  showNotif('✓ '+name+' ajouté !');
   document.getElementById('custom-ticker').value='';document.getElementById('custom-name').value='';
   document.getElementById('custom-ticker-section').style.display='none';
   selectedAsset={...entry};
@@ -578,21 +670,25 @@ function addCustomToDb(){
   document.getElementById('input-platform').value=type==='bourse'?'Degiro':'Binance';
 }
 
-// ── AJOUTER ASSET ─────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// AJOUTER ASSET
+// ─────────────────────────────────────────────────────────────────────────────
 function addAsset(){
   if(!selectedAsset){showNotif('Sélectionne un asset');return;}
   const qty=parseFloat(document.getElementById('input-qty').value);
   const pmp=parseFloat(document.getElementById('input-pmp').value)||0;
   const platform=document.getElementById('input-platform').value;
   if(!qty||isNaN(qty)||qty<=0){showNotif('Quantité invalide');return;}
-  assets.push({ticker:selectedAsset.ticker,name:selectedAsset.name,color:selectedAsset.color||'#888',cgId:selectedAsset.cgId||'',yahooTicker:selectedAsset.yahooTicker||selectedAsset.ticker,type:selectedAsset.type,platform,qty,pmp,added:new Date().toISOString()});
+  assets.push({ticker:selectedAsset.ticker,name:selectedAsset.name,color:selectedAsset.color||'#888',cgId:selectedAsset.cgId||'',yahooTicker:selectedAsset.yahooTicker||selectedAsset.ticker,type:selectedAsset.type,sector:selectedAsset.sector||'',platform,qty,pmp,added:new Date().toISOString()});
   showNotif('✓ '+selectedAsset.name+' ajouté !');
   clearSelection();
   document.getElementById('input-qty').value='';document.getElementById('input-pmp').value='';
   showTab('dashboard');
 }
 
-// ── FETCH CRYPTO ──────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// FETCH PRIX — CRYPTO (CoinGecko, batch)
+// ─────────────────────────────────────────────────────────────────────────────
 async function fetchCryptoPrices(){
   const ca=assets.filter(a=>a.type==='crypto'&&a.cgId);
   if(!ca.length) return false;
@@ -609,21 +705,47 @@ async function fetchCryptoPrices(){
   }catch(e){return false;}
 }
 
-// ── FETCH ACTIONS ─────────────────────────────────────────────────────────────
-async function fetchStockPrices(){
-  const sa=assets.filter(a=>a.type==='bourse'&&a.yahooTicker);
-  if(!sa.length) return false;
-  const tickers=[...new Set(sa.map(a=>a.yahooTicker))];
-  let got=false;
-  await Promise.all(tickers.map(async ticker=>{
+// ─────────────────────────────────────────────────────────────────────────────
+// FETCH PRIX — ACTIONS US (Twelve Data, batch)
+// ─────────────────────────────────────────────────────────────────────────────
+async function fetchTwelveData(tickers){
+  if(!twelveKey||!tickers.length) return false;
+  const symbols=tickers.join(',');
+  try{
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),10000);
+    const res=await fetch(`https://api.twelvedata.com/price?symbol=${encodeURIComponent(symbols)}&apikey=${twelveKey}`,{signal:ctrl.signal});
+    if(!res.ok) return false;
+    const data=await res.json();
+    let got=false;
+    // Réponse batch : {RIOT:{price:"7.5"}, MARA:{price:"8.2"}} ou direct si 1 ticker
+    if(tickers.length===1){
+      if(data.price){prices['yh_'+tickers[0]]=parseFloat(data.price)*usdEur;got=true;}
+    } else {
+      tickers.forEach(t=>{if(data[t]&&data[t].price){prices['yh_'+t]=parseFloat(data[t].price)*usdEur;got=true;}});
+    }
+    return got;
+  }catch(e){return false;}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FETCH PRIX — ACTIONS via Yahoo Finance + double proxy en cascade
+// proxy 1 : corsproxy.io  |  proxy 2 : allorigins.win (fallback)
+// ─────────────────────────────────────────────────────────────────────────────
+async function fetchViaProxy(ticker){
+  const yahooUrl=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=1d`;
+  const proxies=[
+    `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
+    `https://api.allorigins.win/get?url=${encodeURIComponent(yahooUrl)}`,
+  ];
+  for(const proxyUrl of proxies){
     try{
-      const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=1d`;
-      const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-      const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),10000);
-      const res=await fetch(proxy,{signal:ctrl.signal});
-      if(!res.ok) return;
+      const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),12000);
+      const res=await fetch(proxyUrl,{signal:ctrl.signal});
+      if(!res.ok) continue;
       const json=await res.json();
-      const meta=JSON.parse(json.contents)?.chart?.result?.[0]?.meta;
+      // allorigins encapsule dans .contents, corsproxy renvoie directement
+      const raw=json.contents?JSON.parse(json.contents):json;
+      const meta=raw?.chart?.result?.[0]?.meta;
       if(meta&&meta.regularMarketPrice){
         let price=meta.regularMarketPrice;
         const cur=(meta.currency||'EUR').toUpperCase();
@@ -631,70 +753,99 @@ async function fetchStockPrices(){
         else if(cur==='GBP') price=price*1.16;
         else if(cur==='GBX'||cur==='GBp') price=price*0.0116;
         else if(cur==='CHF') price=price*1.06;
-        prices['yh_'+ticker]=price;got=true;
+        return price;
       }
     }catch(e){}
-  }));
+  }
+  return null;
+}
+
+async function fetchStockPrices(){
+  const sa=assets.filter(a=>a.type==='bourse'&&a.yahooTicker);
+  if(!sa.length) return false;
+
+  // Séparer US (sans suffixe) et international (avec .PA, .DE, etc.)
+  const usTickers=[...new Set(sa.filter(a=>!a.yahooTicker.includes('.')).map(a=>a.yahooTicker))];
+  const intlTickers=[...new Set(sa.filter(a=>a.yahooTicker.includes('.')).map(a=>a.yahooTicker))];
+
+  let got=false;
+
+  // Tickers US → Twelve Data en priorité (batch), proxy en fallback
+  if(usTickers.length){
+    const tdOk=await fetchTwelveData(usTickers);
+    if(!tdOk){
+      // Fallback proxy pour chaque ticker US non récupéré
+      const missing=usTickers.filter(t=>prices['yh_'+t]===undefined);
+      await Promise.all(missing.map(async t=>{
+        const p=await fetchViaProxy(t);
+        if(p!==null){prices['yh_'+t]=p;got=true;}
+      }));
+    } else {got=true;}
+  }
+
+  // Tickers internationaux → double proxy en cascade
+  if(intlTickers.length){
+    await Promise.all(intlTickers.map(async ticker=>{
+      const p=await fetchViaProxy(ticker);
+      if(p!==null){prices['yh_'+ticker]=p;got=true;}
+    }));
+  }
+
   return got;
 }
 
-// ── REFRESH ───────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// FETCH GLOBAL + REFRESH
+// ─────────────────────────────────────────────────────────────────────────────
+async function fetchAllPrices(){
+  const[cOk,sOk]=await Promise.all([fetchCryptoPrices(),fetchStockPrices()]);
+  return cOk||sOk;
+}
+
 async function manualRefresh(target){
   if(isRefreshing) return;
   isRefreshing=true;
-  const iconId='refresh-icon-'+(target==='assets'?'assets':'dash');
-  const btnId='refresh-btn-'+(target==='assets'?'assets':'dash');
-  const iconEl=document.getElementById(iconId);
+  const iconEl=document.getElementById('ri-'+target);
   if(iconEl) iconEl.classList.add('spinning');
-  if(target==='assets'){
-    const[c,s]=await Promise.all([fetchCryptoPrices(),fetchStockPrices()]);
-    renderAssets();
-    // Mettre à jour le statut sur Assets
-    const tag=document.getElementById('assets-price-tag');
-    const dot=document.getElementById('assets-prix-dot');
-    const status=document.getElementById('assets-prix-status');
-    if(tag&&dot&&status){
-      tag.style.display='flex';
-      dot.className=(c||s)?'live-dot':'offline-dot';
-      const now=new Date();
-      status.textContent=(c||s)?'Mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Hors ligne';
-    }
+  const ok=await fetchAllPrices();
+  if(target==='dash'){
+    updateDashboardUI(ok);
+    renderCurrentChart();
+    renderPlatformList(buildByPlatform(),buildTotal());
   } else {
-    await refreshDashboard();
+    renderAssets();
+    const tag=document.getElementById('assets-price-tag');
+    const dot=document.getElementById('assets-dot');
+    const status=document.getElementById('assets-status');
+    if(tag){tag.style.display='flex';dot.className=ok?'live-dot':'offline-dot';const now=new Date();status.textContent=ok?'Mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Hors ligne';}
   }
   if(iconEl) iconEl.classList.remove('spinning');
   isRefreshing=false;
 }
 
-// ── DASHBOARD ─────────────────────────────────────────────────────────────────
-async function refreshDashboard(){
-  if(!assets.length){
-    ['total-val','total-bourse','total-crypto','pnl-eur','total-invested'].forEach(id=>{const el=document.getElementById(id);if(el) el.textContent='0 €';});
-    ['pct-crypto','pct-bourse','pnl-pct','total-val-usd','total-invested-usd'].forEach(id=>{const el=document.getElementById(id);if(el) el.textContent='—';});
-    document.getElementById('platform-list').innerHTML='';
-    document.getElementById('offline-banner').style.display='none';
-    document.getElementById('prix-status').textContent='Aucun asset';
-    renderCharts({},{});return;
-  }
-  document.getElementById('prix-status').textContent='Chargement...';
-  const[cOk,sOk]=await Promise.all([fetchCryptoPrices(),fetchStockPrices()]);
-  const ok=cOk||sOk;
+// ─────────────────────────────────────────────────────────────────────────────
+// DASHBOARD
+// ─────────────────────────────────────────────────────────────────────────────
+function buildByPlatform(){
+  const bp={};assets.forEach(a=>{bp[a.platform]=(bp[a.platform]||0)+getAssetValue(a);});return bp;
+}
+function buildTotal(){return assets.reduce((s,a)=>s+getAssetValue(a),0);}
+
+function updateDashboardUI(ok){
   document.getElementById('offline-banner').style.display=ok?'none':'block';
   document.getElementById('prix-dot').className=ok?'live-dot':'offline-dot';
   const now=new Date();
   document.getElementById('prix-status').textContent=ok?'Mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Hors ligne — valeurs sur prix d\'achat';
+  document.getElementById('last-update').textContent=now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 
   let totalCrypto=0,totalBourse=0,totalInvested=0,totalPnL=0,pnlKnown=true;
-  const byPlatform={};
   assets.forEach(a=>{
     const val=getAssetValue(a),inv=getInvested(a),pnl=getPnL(a);
     if(a.type==='crypto') totalCrypto+=val; else totalBourse+=val;
     totalInvested+=inv;
     if(pnl!==null) totalPnL+=pnl; else pnlKnown=false;
-    byPlatform[a.platform]=(byPlatform[a.platform]||0)+val;
   });
   const total=totalCrypto+totalBourse;
-  const pnlPct=totalInvested>0?(totalPnL/totalInvested*100):0;
 
   document.getElementById('total-val').textContent=fE(total);
   document.getElementById('total-val-usd').textContent=fU(eurToUsd(total));
@@ -705,36 +856,93 @@ async function refreshDashboard(){
   document.getElementById('pct-crypto').textContent=total?((totalCrypto/total)*100).toFixed(1)+' % du total':'—';
   document.getElementById('pct-bourse').textContent=total?((totalBourse/total)*100).toFixed(1)+' % du total':'—';
 
-  const pnlEl=document.getElementById('pnl-eur');
-  const pnlPctEl=document.getElementById('pnl-pct');
-  const mcPnl=document.getElementById('mc-pnl');
-  if(pnlKnown&&totalInvested>0){
-    const isPos=totalPnL>=0;
-    pnlEl.textContent=(isPos?'+':'')+fE(totalPnL);pnlEl.className='mv '+(isPos?'pos':'neg');
-    pnlPctEl.textContent=(isPos?'+':'')+pnlPct.toFixed(2)+' %';pnlPctEl.className='ms '+(isPos?'pos':'neg');
-    mcPnl.className='mc '+(isPos?'pos':'neg');
-  } else {
-    pnlEl.textContent='—';pnlEl.className='mv';
-    pnlPctEl.textContent='Renseigne les prix d\'achat';pnlPctEl.className='ms';
-    mcPnl.className='mc';
-  }
-
-  document.getElementById('last-update').textContent=now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  renderCharts(byPlatform,{crypto:totalCrypto,bourse:totalBourse});
-  renderPlatformList(byPlatform,total);
+  const isPos=totalPnL>=0;
+  const pnlKnownAndValid=pnlKnown&&totalInvested>0;
+  document.getElementById('pnl-eur').textContent=pnlKnownAndValid?(isPos?'+':'')+fE(totalPnL):'—';
+  document.getElementById('pnl-eur').className='mv '+(pnlKnownAndValid?(isPos?'pos':'neg'):'');
+  document.getElementById('pnl-pct').textContent=pnlKnownAndValid?(isPos?'+':'')+(totalPnL/totalInvested*100).toFixed(2)+' %':'Renseigne les prix d\'achat';
+  document.getElementById('pnl-pct').className='ms '+(pnlKnownAndValid?(isPos?'pos':'neg'):'');
+  document.getElementById('mc-pnl').className='mc '+(pnlKnownAndValid?(isPos?'pos':'neg'):'');
 }
 
-// ── GRAPHIQUES ────────────────────────────────────────────────────────────────
-function renderCharts(byPlatform,byType){
-  const pLabels=Object.keys(byPlatform),pData=pLabels.map(k=>Math.round(byPlatform[k])),pColors=pLabels.map(k=>PLATFORM_COLORS[k]||'#888');
-  if(chartPlatform){chartPlatform.destroy();chartPlatform=null;}
-  if(pLabels.length){
-    document.getElementById('legend-platform').innerHTML=pLabels.map((l,i)=>`<div class="legend-item"><span class="legend-dot" style="background:${pColors[i]}"></span>${l}</div>`).join('');
-    chartPlatform=new Chart(document.getElementById('chartPlatform'),{type:'doughnut',data:{labels:pLabels,datasets:[{data:pData,backgroundColor:pColors,borderWidth:3,borderColor:darkMode?'#1a1a1f':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)}}}}});
+async function refreshDashboard(){
+  if(!assets.length){
+    ['total-val','total-bourse','total-crypto','pnl-eur','total-invested'].forEach(id=>{const el=document.getElementById(id);if(el) el.textContent='0 €';});
+    document.getElementById('platform-list').innerHTML='';
+    document.getElementById('offline-banner').style.display='none';
+    document.getElementById('prix-status').textContent='Aucun asset';
+    renderCurrentChart();return;
   }
-  if(chartType){chartType.destroy();chartType=null;}
-  document.getElementById('legend-type').innerHTML=`<div class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Crypto</div><div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Bourse / ETF</div>`;
-  chartType=new Chart(document.getElementById('chartType'),{type:'doughnut',data:{labels:['Crypto','Bourse'],datasets:[{data:[Math.round(byType.crypto||0),Math.round(byType.bourse||0)],backgroundColor:['#1D9E75','#378ADD'],borderWidth:3,borderColor:darkMode?'#1a1a1f':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)}}}}});
+  document.getElementById('prix-status').textContent='Chargement...';
+  const ok=await fetchAllPrices();
+  updateDashboardUI(ok);
+  renderCurrentChart();
+  renderPlatformList(buildByPlatform(),buildTotal());
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GRAPHIQUES MULTI-VUES
+// ─────────────────────────────────────────────────────────────────────────────
+const CHART_VIEWS={
+  platforms:{label:'Répartition par plateforme',build:buildChartPlatforms},
+  assets:{label:'Répartition par actif',build:buildChartAssets},
+  type:{label:'Crypto vs Bourse',build:buildChartType},
+  sectors:{label:'Répartition par secteur',build:buildChartSectors},
+};
+
+function switchChart(view){
+  currentChartView=view;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  const pills=document.querySelectorAll('#chart-pills .pill');
+  const idx=['platforms','assets','type','sectors'].indexOf(view);
+  if(pills[idx]) pills[idx].classList.add('active');
+  renderCurrentChart();
+}
+
+function renderCurrentChart(){
+  const view=CHART_VIEWS[currentChartView];
+  document.getElementById('chart-label').textContent=view.label;
+  const {labels,data,colors}=view.build();
+  const border=darkMode?'#1a1a1f':'#fff';
+  if(mainChart){mainChart.destroy();mainChart=null;}
+  if(!data.length||data.every(v=>v===0)){
+    document.getElementById('chart-legend').innerHTML='';
+    return;
+  }
+  document.getElementById('chart-legend').innerHTML=labels.map((l,i)=>{
+    const total=data.reduce((a,b)=>a+b,0);
+    const pct=total?((data[i]/total)*100).toFixed(1):0;
+    return `<div class="legend-item"><span class="legend-dot" style="background:${colors[i]}"></span>${l} ${pct}%</div>`;
+  }).join('');
+  mainChart=new Chart(document.getElementById('mainChart'),{
+    type:'doughnut',
+    data:{labels,datasets:[{data,backgroundColor:colors,borderWidth:3,borderColor:border}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)+' ('+((c.raw/data.reduce((a,b)=>a+b,0))*100).toFixed(1)+'%)'}}}}
+  });
+}
+
+function buildChartPlatforms(){
+  const bp=buildByPlatform();
+  const labels=Object.keys(bp),data=labels.map(k=>Math.round(bp[k])),colors=labels.map(k=>PLATFORM_COLORS[k]||'#888');
+  return{labels,data,colors};
+}
+function buildChartAssets(){
+  const byTicker={};
+  assets.forEach(a=>{const v=getAssetValue(a);byTicker[a.ticker]=(byTicker[a.ticker]||{val:0,color:a.color||'#888',name:a.name});byTicker[a.ticker].val+=v;});
+  const sorted=Object.entries(byTicker).sort((a,b)=>b[1].val-a[1].val);
+  return{labels:sorted.map(([t])=>t),data:sorted.map(([,v])=>Math.round(v.val)),colors:sorted.map(([,v])=>v.color)};
+}
+function buildChartType(){
+  const totalCrypto=assets.filter(a=>a.type==='crypto').reduce((s,a)=>s+getAssetValue(a),0);
+  const totalBourse=assets.filter(a=>a.type==='bourse').reduce((s,a)=>s+getAssetValue(a),0);
+  return{labels:['Crypto','Bourse / ETF'],data:[Math.round(totalCrypto),Math.round(totalBourse)],colors:['#1D9E75','#378ADD']};
+}
+function buildChartSectors(){
+  const bySector={};
+  assets.forEach(a=>{const s=getSector(a),v=getAssetValue(a);bySector[s]=(bySector[s]||0)+v;});
+  const sorted=Object.entries(bySector).sort((a,b)=>b[1]-a[1]);
+  return{labels:sorted.map(([s])=>s),data:sorted.map(([,v])=>Math.round(v)),colors:sorted.map(([s])=>SECTOR_COLORS[s]||'#888')};
 }
 
 function renderPlatformList(byPlatform,total){
@@ -746,35 +954,28 @@ function renderPlatformList(byPlatform,total){
   }).join('');
 }
 
-// ── ASSETS ────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// ASSETS LIST
+// ─────────────────────────────────────────────────────────────────────────────
 function renderAssets(){
   const el=document.getElementById('asset-list-container');
   if(!assets.length){el.innerHTML='<div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>';document.getElementById('assets-summary').textContent='';return;}
   const totalVal=assets.reduce((s,a)=>s+getAssetValue(a),0);
   document.getElementById('assets-summary').textContent=assets.length+' position'+(assets.length>1?'s':'')+' · '+fE(totalVal);
   el.innerHTML=assets.map((a,i)=>{
-    const mp=getMarketPrice(a),val=getAssetValue(a),pnl=getPnL(a);
+    const mp=getMarketPrice(a),val=getAssetValue(a),pnl=getPnL(a),inv=getInvested(a);
     const badge=a.type==='crypto'?'<span class="badge badge-c">Crypto</span>':'<span class="badge badge-b">Bourse</span>';
-    // Badge prix avec source visible
+    const sector=getSector(a);
+    const src=mp!==undefined?(a.type==='crypto'?'CoinGecko':twelveKey&&!a.yahooTicker?.includes('.')?'Twelve Data':'Yahoo Finance'):'—';
     let priceBadge='';
-    if(mp!==undefined){
-      const src=a.type==='crypto'?'CoinGecko':'Yahoo Finance';
-      priceBadge=`<span class="price-badge live">● LIVE ${fE2(mp)} / ${fU2(eurToUsd(mp))} · ${src}</span>`;
-    } else if(a.pmp){
-      priceBadge=`<span class="price-badge estimated">estimé ${fE2(a.pmp)} — actualise pour le prix marché</span>`;
-    } else {
-      priceBadge=`<span class="price-badge offline">prix manquant — ajoute un prix d'achat</span>`;
-    }
-    const inv=getInvested(a);
-    const pnlStr=pnl!==null
-      ?`<span style="color:${pnl>=0?'var(--green)':'var(--red)'};font-weight:600;">${pnl>=0?'+':''}${fE(pnl)} (${inv>0?((pnl/inv)*100).toFixed(1):'—'}%)</span>`
-      :'<span style="color:var(--text3)">P/L — (renseigne prix achat)</span>';
+    if(mp!==undefined) priceBadge=`<span class="price-badge live">● LIVE ${fE2(mp)} / ${fU2(eurToUsd(mp))} · ${src}</span>`;
+    else if(a.pmp) priceBadge=`<span class="price-badge estimated">estimé ${fE2(a.pmp)} — actualise pour le prix marché</span>`;
+    else priceBadge=`<span class="price-badge estimated">prix manquant</span>`;
+    const pnlStr=pnl!==null?`<span style="color:${pnl>=0?'var(--green)':'var(--red)'};font-weight:600;">${pnl>=0?'+':''}${fE(pnl)} (${inv>0?((pnl/inv)*100).toFixed(1):'—'}%)</span>`:'<span style="color:var(--text3)">P/L — (renseigne prix achat)</span>';
     return `<div class="asset-row">
       <div class="ai-lg" style="background:${a.color||'#888'}">${ini(a.ticker)}</div>
       <div style="flex:1;min-width:0;">
-        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-          <span style="font-size:13px;font-weight:700;color:var(--text)">${a.ticker}</span>${badge}
-        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span style="font-size:13px;font-weight:700;color:var(--text)">${a.ticker}</span>${badge}<span style="font-size:10px;color:var(--text3);background:var(--bg2);padding:1px 5px;border-radius:3px;">${sector}</span></div>
         <div style="font-size:11px;color:var(--text3);margin-top:1px">${a.name}</div>
         <div style="font-size:11px;color:var(--text3)">${a.platform} · ${a.qty} unités</div>
         <div style="margin-top:4px">${priceBadge}</div>
@@ -788,10 +989,11 @@ function renderAssets(){
     </div>`;
   }).join('');
 }
-
 function removeAsset(i){const name=assets[i].name;assets.splice(i,1);renderAssets();showNotif(name+' supprimé');}
 
-// ── STRATÉGIE ─────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// STRATÉGIE
+// ─────────────────────────────────────────────────────────────────────────────
 function renderStrategie(){
   const el=document.getElementById('strat-content');
   if(!assets.length){el.innerHTML='<div class="empty">Ajoute des assets.</div>';return;}
@@ -801,11 +1003,14 @@ function renderStrategie(){
   const pctCrypto=total?totalCrypto/total*100:0,pctBourse=total?totalBourse/total*100:0;
   const nbPlatform=new Set(assets.map(a=>a.platform)).size,nbTickers=new Set(assets.map(a=>a.ticker)).size;
   const sorted=[...assets].sort((a,b)=>getAssetValue(b)-getAssetValue(a)).slice(0,5);
+  // Secteurs
+  const bySector={};assets.forEach(a=>{const s=getSector(a),v=getAssetValue(a);bySector[s]=(bySector[s]||0)+v;});
+  const topSectors=Object.entries(bySector).sort((a,b)=>b[1]-a[1]).slice(0,5);
   let conseil='';
   if(pctCrypto>80) conseil=`Exposition crypto très élevée (${pctCrypto.toFixed(0)}%). Envisage d'augmenter la part bourse/ETF.`;
   else if(pctBourse>80) conseil=`Exposition bourse élevée (${pctBourse.toFixed(0)}%). Une part crypto peut diversifier.`;
   else if(nbTickers<3) conseil=`Peu d'assets (${nbTickers}). Diversifier davantage réduirait le risque de concentration.`;
-  else conseil=`Bonne répartition. Surveille et rééquilibre si une classe dépasse 80 % du total.`;
+  else conseil=`Bonne répartition générale. Surveille et rééquilibre si une classe dépasse 80 % du total.`;
   el.innerHTML=`
     <div class="sc"><div class="sl">Exposition crypto</div><div class="sv">${pctCrypto.toFixed(1)} %</div><div class="pb"><div class="pf" style="width:${Math.min(pctCrypto,100)}%;background:var(--green)"></div></div></div>
     <div class="sc"><div class="sl">Exposition bourse / ETF</div><div class="sv">${pctBourse.toFixed(1)} %</div><div class="pb"><div class="pf" style="width:${Math.min(pctBourse,100)}%;background:var(--blue)"></div></div></div>
@@ -813,32 +1018,42 @@ function renderStrategie(){
       <div class="sc"><div class="sl">Plateformes</div><div class="sv">${nbPlatform}</div></div>
       <div class="sc"><div class="sl">Assets distincts</div><div class="sv">${nbTickers}</div></div>
     </div>
-    <div class="sc"><div class="sl" style="margin-bottom:8px">Top positions</div>
+    <div class="sc">
+      <div class="sl" style="margin-bottom:8px">Top positions</div>
       ${sorted.map(a=>{const v=getAssetValue(a),pct=total?(v/total*100).toFixed(1):0;return`<div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;"><div class="ai" style="background:${a.color||'#888'};width:22px;height:22px;font-size:8px;">${ini(a.ticker)}</div><div style="flex:1;font-size:13px;color:var(--text)">${a.ticker} <span style="font-size:11px;color:var(--text3)">${a.name}</span></div><div style="font-size:12px;color:var(--text2)">${fE(v)}</div><div style="font-size:11px;color:var(--text3);min-width:34px;text-align:right">${pct}%</div></div>`;}).join('')}
+    </div>
+    <div class="sc">
+      <div class="sl" style="margin-bottom:8px">Répartition par secteur</div>
+      ${topSectors.map(([s,v])=>{const pct=total?(v/total*100).toFixed(1):0,col=SECTOR_COLORS[s]||'#888';return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:10px;height:10px;border-radius:2px;background:${col};flex-shrink:0;"></div><div style="flex:1;font-size:13px;color:var(--text)">${s}</div><div style="font-size:12px;color:var(--text2)">${fE(v)}</div><div style="font-size:11px;color:var(--text3);min-width:34px;text-align:right">${pct}%</div></div><div class="pb" style="margin-top:-4px;margin-bottom:4px;"><div class="pf" style="width:${Math.min(parseFloat(pct),100)}%;background:${col}"></div></div>`;}).join('')}
     </div>
     <div class="conseil"><div class="cl">Analyse automatique</div><div class="ct">${conseil}</div></div>`;
 }
 
-// ── EXPORT / IMPORT ───────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// EXPORT / IMPORT
+// ─────────────────────────────────────────────────────────────────────────────
 function exportJSON(){
   if(!assets.length){showNotif('Aucune donnée');return;}
-  const blob=new Blob([JSON.stringify({assets,customDb,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({assets,customDb,twelveKey,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='portfolio_'+new Date().toISOString().slice(0,10)+'.json';a.click();showNotif('Export téléchargé !');
 }
 function importJSON(input){
   const file=input.files[0];if(!file) return;
   const reader=new FileReader();
-  reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(data.assets&&Array.isArray(data.assets)){assets=data.assets;if(data.customDb&&Array.isArray(data.customDb)) customDb=data.customDb;showNotif(assets.length+' assets importés !');showTab('dashboard');}else showNotif('Format invalide');}catch(err){showNotif('Erreur import');}};
+  reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(data.assets&&Array.isArray(data.assets)){assets=data.assets;if(data.customDb) customDb=data.customDb;if(data.twelveKey){twelveKey=data.twelveKey;document.getElementById('twelve-key').value=twelveKey;}showNotif(assets.length+' assets importés !');showTab('dashboard');}else showNotif('Format invalide');}catch(err){showNotif('Erreur import');}};
   reader.readAsText(file);input.value='';
 }
 
-// ── DEMO ──────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// DÉMO
+// ─────────────────────────────────────────────────────────────────────────────
 function loadDemo(){
   assets=[
     {ticker:'BTC',name:'Bitcoin',color:'#F7931A',cgId:'bitcoin',yahooTicker:'',type:'crypto',platform:'Binance',qty:0.05,pmp:35000,added:'2024-01-01'},
     {ticker:'ETH',name:'Ethereum',color:'#627EEA',cgId:'ethereum',yahooTicker:'',type:'crypto',platform:'Binance',qty:0.8,pmp:1800,added:'2024-01-01'},
     {ticker:'TAO',name:'Bittensor',color:'#666',cgId:'bittensor',yahooTicker:'',type:'crypto',platform:'Taostat',qty:4,pmp:200,added:'2024-01-01'},
     {ticker:'RIOT',name:'Riot Platforms',color:'#FF4500',cgId:'',yahooTicker:'RIOT',type:'bourse',platform:'Degiro',qty:10,pmp:12,added:'2024-01-01'},
+    {ticker:'MARA',name:'MARA Holdings',color:'#E53935',cgId:'',yahooTicker:'MARA',type:'bourse',platform:'Degiro',qty:10,pmp:15,added:'2024-01-01'},
     {ticker:'CS.PA',name:'AXA',color:'#FF6200',cgId:'',yahooTicker:'CS.PA',type:'bourse',platform:'PEA',qty:20,pmp:28,added:'2024-01-01'},
     {ticker:'DSY.PA',name:'Dassault Systèmes',color:'#005386',cgId:'',yahooTicker:'DSY.PA',type:'bourse',platform:'Degiro',qty:5,pmp:38,added:'2024-01-01'},
   ];
@@ -848,6 +1063,9 @@ function loadDemo(){
 }
 function clearAll(){if(!confirm('Effacer toutes les données ?')) return;assets=[];prices={};customDb=[];showNotif('Données effacées');showTab('dashboard');}
 
+// ─────────────────────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────────────────────
 refreshDashboard();
 </script>
 </body>

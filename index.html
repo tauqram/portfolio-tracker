@@ -5,75 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mon Portefeuille</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; }
-  .app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; }
-  .header { padding: 20px 16px 12px; border-bottom: 1px solid #e8e8e4; background: #fff; }
-  .header h1 { font-size: 20px; font-weight: 600; color: #111; }
-  .header p { font-size: 12px; color: #888; margin-top: 3px; }
-  .tabs { display: flex; border-bottom: 1px solid #e8e8e4; background: #fff; position: sticky; top: 0; z-index: 10; }
-  .tab { flex: 1; padding: 12px 0; font-size: 13px; text-align: center; cursor: pointer; color: #888; background: none; border: none; border-bottom: 2px solid transparent; font-family: inherit; }
-  .tab.active { color: #111; font-weight: 600; border-bottom: 2px solid #1D9E75; }
-  .section { display: none; padding: 16px; }
-  .section.active { display: block; }
-  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .metric-card { background: #f5f5f0; border-radius: 10px; padding: 14px; }
-  .metric-card.wide { grid-column: span 2; }
-  .metric-label { font-size: 11px; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .metric-value { font-size: 22px; font-weight: 600; color: #111; }
-  .metric-sub { font-size: 12px; color: #888; margin-top: 3px; }
-  .price-tag { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #888; margin-top: 6px; }
-  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; animation: pulse 2s infinite; flex-shrink: 0; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
-  .chart-block { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-  .chart-title { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 12px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
-  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #555; }
-  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-  .platform-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-  .platform-row { display: flex; align-items: center; gap: 12px; padding: 12px; background: #f9f9f7; border-radius: 10px; }
-  .platform-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-  .platform-name { font-size: 13px; font-weight: 600; color: #111; }
-  .platform-type { font-size: 11px; color: #888; }
-  .platform-val { font-size: 13px; font-weight: 600; color: #111; text-align: right; }
-  .platform-pct { font-size: 11px; color: #888; text-align: right; }
-  .bar-fill { height: 3px; border-radius: 2px; margin-top: 5px; opacity: 0.6; }
-  .section-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 14px; }
-  .form-group { margin-bottom: 14px; }
-  .form-label { font-size: 12px; color: #555; margin-bottom: 5px; display: block; font-weight: 500; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  select, input[type="text"], input[type="number"] {
-    width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #ddd;
-    border-radius: 8px; background: #fff; color: #111; font-family: inherit;
-    appearance: none; -webkit-appearance: none; outline: none;
-  }
-  select:focus, input:focus { border-color: #1D9E75; }
-  .btn-primary { width: 100%; padding: 13px; background: #1D9E75; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
-  .btn-primary:hover { background: #0F6E56; }
-  .btn-secondary { width: 100%; padding: 11px; background: #f0f0ec; color: #444; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; margin-top: 8px; }
-  .btn-secondary:hover { background: #e4e4e0; }
-  .btn-danger { padding: 4px 10px; background: none; border: 1px solid #eee; border-radius: 6px; color: #bbb; font-size: 12px; cursor: pointer; font-family: inherit; }
-  .btn-danger:hover { border-color: #f09595; color: #E24B4A; }
-  .asset-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0ec; gap: 10px; }
-  .asset-ticker { font-size: 13px; font-weight: 700; color: #111; width: 55px; }
-  .asset-platform { font-size: 11px; color: #888; }
-  .asset-val { font-size: 13px; font-weight: 600; color: #111; text-align: right; min-width: 70px; }
-  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
-  .badge-crypto { background: #E1F5EE; color: #085041; }
-  .badge-bourse { background: #E6F1FB; color: #0C447C; }
-  .empty-state { text-align: center; padding: 40px 16px; color: #aaa; font-size: 14px; line-height: 1.7; }
-  .strat-card { background: #f5f5f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
-  .strat-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
-  .strat-val { font-size: 18px; font-weight: 600; color: #111; }
-  .progress-bar { height: 6px; background: #e8e8e4; border-radius: 3px; margin-top: 10px; overflow: hidden; }
-  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
-  .conseil-box { padding: 14px; background: #E1F5EE; border-radius: 10px; margin-top: 4px; }
-  .conseil-label { font-size: 11px; font-weight: 700; color: #0F6E56; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .conseil-text { font-size: 13px; color: #085041; line-height: 1.6; }
-  .demo-box { margin-top: 24px; padding: 14px; background: #f5f5f0; border-radius: 10px; }
-  .demo-box .strat-label { margin-bottom: 8px; }
-  .notif { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.3s; z-index: 100; pointer-events: none; white-space: nowrap; }
-  .notif.show { opacity: 1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; }
+.app { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; }
+.header { padding: 20px 16px 12px; border-bottom: 1px solid #e8e8e4; }
+.header h1 { font-size: 20px; font-weight: 600; color: #111; }
+.header p { font-size: 12px; color: #888; margin-top: 3px; }
+.tabs { display: flex; border-bottom: 1px solid #e8e8e4; background: #fff; position: sticky; top: 0; z-index: 10; }
+.tab { flex: 1; padding: 12px 0; font-size: 13px; text-align: center; cursor: pointer; color: #888; background: none; border: none; border-bottom: 2px solid transparent; font-family: inherit; }
+.tab.active { color: #111; font-weight: 600; border-bottom: 2px solid #1D9E75; }
+.section { display: none; padding: 16px; }
+.section.active { display: block; }
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.metric-card { background: #f5f5f0; border-radius: 10px; padding: 14px; }
+.metric-card.wide { grid-column: span 2; }
+.metric-label { font-size: 11px; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-value { font-size: 22px; font-weight: 600; color: #111; }
+.metric-sub { font-size: 12px; color: #888; margin-top: 3px; }
+.price-tag { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #888; margin-top: 6px; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; animation: pulse 2s infinite; flex-shrink: 0; }
+.offline-dot { width: 6px; height: 6px; border-radius: 50%; background: #EF9F27; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.chart-block { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.chart-title { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #555; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.platform-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.platform-row { display: flex; align-items: center; gap: 12px; padding: 12px; background: #f9f9f7; border-radius: 10px; }
+.platform-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.bar-fill { height: 3px; border-radius: 2px; margin-top: 5px; opacity: 0.6; }
+.section-title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 14px; }
+.form-group { margin-bottom: 14px; position: relative; }
+.form-label { font-size: 12px; color: #555; margin-bottom: 5px; display: block; font-weight: 500; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+select, input[type="text"], input[type="number"] {
+  width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #ddd;
+  border-radius: 8px; background: #fff; color: #111; font-family: inherit;
+  -webkit-appearance: none; outline: none;
+}
+select:focus, input:focus { border-color: #1D9E75; }
+.search-wrapper { position: relative; }
+.search-input { padding-left: 36px !important; }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #aaa; font-size: 15px; pointer-events: none; }
+.search-results { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.10); z-index: 100; max-height: 280px; overflow-y: auto; display: none; }
+.search-results.open { display: block; }
+.search-result-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f5f5f0; }
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: #f5f5f0; }
+.result-logo-placeholder { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.result-name { font-size: 13px; font-weight: 600; color: #111; }
+.result-ticker-sub { font-size: 11px; color: #888; }
+.search-empty { padding: 14px; text-align: center; font-size: 13px; color: #aaa; }
+.selected-asset { display: none; align-items: center; gap: 10px; padding: 10px 12px; background: #E1F5EE; border-radius: 8px; margin-bottom: 14px; }
+.selected-asset.visible { display: flex; }
+.selected-asset-name { font-size: 13px; font-weight: 600; color: #085041; flex: 1; }
+.selected-asset-sub { font-size: 11px; color: #0F6E56; }
+.btn-clear { background: none; border: none; color: #0F6E56; font-size: 16px; cursor: pointer; padding: 0 4px; }
+.btn-primary { width: 100%; padding: 13px; background: #1D9E75; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.btn-primary:hover { background: #0F6E56; }
+.btn-secondary { width: 100%; padding: 11px; background: #f0f0ec; color: #444; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; margin-top: 8px; }
+.btn-secondary:hover { background: #e4e4e0; }
+.btn-danger { padding: 4px 10px; background: none; border: 1px solid #eee; border-radius: 6px; color: #bbb; font-size: 12px; cursor: pointer; font-family: inherit; }
+.btn-danger:hover { border-color: #f09595; color: #E24B4A; }
+.asset-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0ec; gap: 10px; }
+.asset-logo-placeholder { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.asset-val { font-size: 13px; font-weight: 600; color: #111; }
+.asset-price-line { font-size: 11px; color: #888; }
+.asset-pnl { font-size: 11px; font-weight: 500; }
+.asset-pnl.pos { color: #0F6E56; }
+.asset-pnl.neg { color: #993C1D; }
+.badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+.badge-crypto { background: #E1F5EE; color: #085041; }
+.badge-bourse { background: #E6F1FB; color: #0C447C; }
+.badge-offline { background: #FAEEDA; color: #633806; }
+.strat-card { background: #f5f5f0; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+.strat-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.strat-val { font-size: 18px; font-weight: 600; color: #111; }
+.progress-bar { height: 6px; background: #e8e8e4; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; }
+.conseil-box { padding: 14px; background: #E1F5EE; border-radius: 10px; margin-top: 4px; }
+.conseil-label { font-size: 11px; font-weight: 700; color: #0F6E56; margin-bottom: 5px; text-transform: uppercase; }
+.conseil-text { font-size: 13px; color: #085041; line-height: 1.6; }
+.demo-box { margin-top: 16px; padding: 14px; background: #f5f5f0; border-radius: 10px; }
+.demo-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+.divider { height: 1px; background: #f0f0ec; margin: 16px 0; }
+.info-banner { padding: 10px 12px; background: #FAEEDA; border-radius: 8px; font-size: 12px; color: #633806; margin-bottom: 14px; line-height: 1.5; }
+.empty-state { text-align: center; padding: 40px 16px; color: #aaa; font-size: 14px; line-height: 1.7; }
+.notif { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.3s; z-index: 200; pointer-events: none; white-space: nowrap; }
+.notif.show { opacity: 1; }
 </style>
 </head>
 <body>
@@ -82,132 +102,261 @@
     <h1>Mon portefeuille</h1>
     <p id="last-update">Aucune mise à jour encore</p>
   </div>
-
   <div class="tabs">
     <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
-    <button class="tab" onclick="showTab('ajouter')">Ajouter</button>
+    <button class="tab" onclick="showTab('ajouter')">+ Ajouter</button>
     <button class="tab" onclick="showTab('assets')">Assets</button>
     <button class="tab" onclick="showTab('strategie')">Stratégie</button>
   </div>
 
-  <!-- DASHBOARD -->
   <div id="tab-dashboard" class="section active">
+    <div id="offline-banner" style="display:none" class="info-banner">
+      &#9888; Prix marché indisponibles en local. Valeurs calculées sur ton prix d'achat. Ouvre l'app via GitHub Pages pour les prix en temps réel.
+    </div>
     <div class="metric-grid">
       <div class="metric-card wide">
-        <div class="metric-label">Valeur totale</div>
+        <div class="metric-label">Valeur totale (prix marché)</div>
         <div class="metric-value" id="total-val">0 €</div>
-        <div class="price-tag"><span class="live-dot"></span><span id="prix-status">En attente de données...</span></div>
+        <div class="price-tag"><span id="prix-dot" class="live-dot"></span><span id="prix-status">En attente...</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">Crypto</div>
         <div class="metric-value" id="total-crypto">0 €</div>
-        <div class="metric-sub" id="pct-crypto">0%</div>
+        <div class="metric-sub" id="pct-crypto">—</div>
       </div>
       <div class="metric-card">
         <div class="metric-label">Bourse / ETF</div>
         <div class="metric-value" id="total-bourse">0 €</div>
-        <div class="metric-sub" id="pct-bourse">0%</div>
+        <div class="metric-sub" id="pct-bourse">—</div>
       </div>
     </div>
-
     <div class="chart-block">
       <div class="chart-title">Répartition par plateforme</div>
       <div class="legend" id="legend-platform"></div>
-      <div style="position:relative;width:100%;height:200px;">
-        <canvas id="chartPlatform"></canvas>
-      </div>
+      <div style="position:relative;width:100%;height:200px;"><canvas id="chartPlatform"></canvas></div>
     </div>
-
     <div class="chart-block">
       <div class="chart-title">Crypto vs Bourse</div>
       <div class="legend" id="legend-type"></div>
-      <div style="position:relative;width:100%;height:160px;">
-        <canvas id="chartType"></canvas>
-      </div>
+      <div style="position:relative;width:100%;height:160px;"><canvas id="chartType"></canvas></div>
     </div>
-
     <div class="platform-list" id="platform-list"></div>
   </div>
 
-  <!-- AJOUTER -->
   <div id="tab-ajouter" class="section">
-    <div class="section-title">Ajouter un asset</div>
+    <div class="section-title">Rechercher un asset</div>
     <div class="form-group">
-      <label class="form-label">Plateforme</label>
-      <select id="input-platform">
-        <option value="Binance">Binance</option>
-        <option value="BingX">BingX</option>
-        <option value="Nexo">Nexo</option>
-        <option value="Keplr">Keplr (wallet)</option>
-        <option value="Taostat">Taostat</option>
-        <option value="Rabby">Rabby Wallet</option>
-        <option value="Degiro">Degiro</option>
-        <option value="TradeRepublic">Trade Republic</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Ticker (symbole de l'asset)</label>
-      <input type="text" id="input-ticker" placeholder="ex : BTC, ETH, AAPL, MSFT" />
-    </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Quantité</label>
-        <input type="number" id="input-qty" placeholder="0.5" step="any" min="0" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Prix moyen d'achat (€)</label>
-        <input type="number" id="input-pmp" placeholder="30000" step="any" min="0" />
+      <label class="form-label">Crypto ou action bourse</label>
+      <div class="search-wrapper">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" class="search-input" id="search-input"
+          placeholder="Bitcoin, BTC, Apple, AAPL..."
+          autocomplete="off" oninput="onSearchInput(this.value)" />
+        <div class="search-results" id="search-results"></div>
       </div>
     </div>
-    <div class="form-group">
-      <label class="form-label">Type d'asset</label>
-      <select id="input-type">
-        <option value="crypto">Crypto-monnaie</option>
-        <option value="bourse">Bourse / ETF / Action</option>
-      </select>
+    <div class="selected-asset" id="selected-asset">
+      <div id="selected-icon" class="result-logo-placeholder" style="background:#1D9E75">??</div>
+      <div style="flex:1">
+        <div class="selected-asset-name" id="selected-name">—</div>
+        <div class="selected-asset-sub" id="selected-sub">—</div>
+      </div>
+      <button class="btn-clear" onclick="clearSelection()">&#10005;</button>
     </div>
-    <button class="btn-primary" onclick="addAsset()">+ Ajouter au portefeuille</button>
-
+    <div id="form-details" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Plateforme</label>
+        <select id="input-platform">
+          <option value="Binance">Binance</option>
+          <option value="BingX">BingX</option>
+          <option value="Nexo">Nexo</option>
+          <option value="Keplr">Keplr (wallet)</option>
+          <option value="Taostat">Taostat</option>
+          <option value="Rabby">Rabby Wallet</option>
+          <option value="Degiro">Degiro</option>
+          <option value="TradeRepublic">Trade Republic</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Quantité</label>
+          <input type="number" id="input-qty" placeholder="0.5" step="any" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prix moyen d'achat (€)</label>
+          <input type="number" id="input-pmp" placeholder="30000" step="any" min="0" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="addAsset()">+ Ajouter au portefeuille</button>
+    </div>
+    <div class="divider"></div>
     <div class="demo-box">
-      <div class="strat-label">Données de démonstration</div>
-      <p style="font-size:12px;color:#888;margin-bottom:8px;">Charge un portefeuille exemple pour voir l'app en action.</p>
-      <button class="btn-secondary" onclick="loadDemo()">Charger les données exemple</button>
+      <div class="demo-label">Démonstration</div>
+      <button class="btn-secondary" onclick="loadDemo()">Charger données exemple</button>
       <button class="btn-secondary" style="margin-top:6px;color:#E24B4A;" onclick="clearAll()">Effacer toutes les données</button>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Sauvegarde</div>
+      <p style="font-size:12px;color:#888;margin-bottom:8px;">Exporte tes données pour les conserver entre sessions.</p>
+      <button class="btn-secondary" onclick="exportJSON()">Exporter (.json)</button>
+      <label class="btn-secondary" style="display:block;text-align:center;cursor:pointer;margin-top:6px;">
+        Importer (.json)
+        <input type="file" accept=".json" style="display:none;" onchange="importJSON(this)" />
+      </label>
     </div>
   </div>
 
-  <!-- ASSETS -->
   <div id="tab-assets" class="section">
     <div class="section-title">Tous les assets</div>
     <div id="asset-list-container">
-      <div class="empty-state">Aucun asset enregistré.<br>Va dans "Ajouter" pour commencer.</div>
+      <div class="empty-state">Aucun asset enregistré.<br>Va dans "+ Ajouter" pour commencer.</div>
     </div>
   </div>
 
-  <!-- STRATEGIE -->
   <div id="tab-strategie" class="section">
-    <div class="section-title">Analyse & stratégie</div>
+    <div class="section-title">Analyse &amp; stratégie</div>
     <div id="strat-content">
-      <div class="empty-state">Ajoute des assets pour voir l'analyse de ton portefeuille.</div>
+      <div class="empty-state">Ajoute des assets pour voir l'analyse.</div>
     </div>
   </div>
 </div>
-
 <div class="notif" id="notif"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-// ─── DONNÉES EN MÉMOIRE (pas de localStorage) ───────────────────────────────
+const CRYPTO_DB = [
+  {ticker:'BTC',name:'Bitcoin',cgId:'bitcoin',color:'#F7931A'},
+  {ticker:'ETH',name:'Ethereum',cgId:'ethereum',color:'#627EEA'},
+  {ticker:'BNB',name:'BNB',cgId:'binancecoin',color:'#F3BA2F'},
+  {ticker:'SOL',name:'Solana',cgId:'solana',color:'#9945FF'},
+  {ticker:'XRP',name:'XRP',cgId:'ripple',color:'#00AAE4'},
+  {ticker:'USDT',name:'Tether',cgId:'tether',color:'#26A17B'},
+  {ticker:'USDC',name:'USD Coin',cgId:'usd-coin',color:'#2775CA'},
+  {ticker:'ADA',name:'Cardano',cgId:'cardano',color:'#0D1E2D'},
+  {ticker:'AVAX',name:'Avalanche',cgId:'avalanche-2',color:'#E84142'},
+  {ticker:'DOGE',name:'Dogecoin',cgId:'dogecoin',color:'#C2A633'},
+  {ticker:'DOT',name:'Polkadot',cgId:'polkadot',color:'#E6007A'},
+  {ticker:'MATIC',name:'Polygon',cgId:'matic-network',color:'#8247E5'},
+  {ticker:'LINK',name:'Chainlink',cgId:'chainlink',color:'#2A5ADA'},
+  {ticker:'SHIB',name:'Shiba Inu',cgId:'shiba-inu',color:'#FFA409'},
+  {ticker:'LTC',name:'Litecoin',cgId:'litecoin',color:'#BFBBBB'},
+  {ticker:'UNI',name:'Uniswap',cgId:'uniswap',color:'#FF007A'},
+  {ticker:'ATOM',name:'Cosmos',cgId:'cosmos',color:'#6F7390'},
+  {ticker:'NEAR',name:'NEAR Protocol',cgId:'near',color:'#00C08B'},
+  {ticker:'BCH',name:'Bitcoin Cash',cgId:'bitcoin-cash',color:'#8DC351'},
+  {ticker:'XLM',name:'Stellar',cgId:'stellar',color:'#14B6E7'},
+  {ticker:'AAVE',name:'Aave',cgId:'aave',color:'#B6509E'},
+  {ticker:'OP',name:'Optimism',cgId:'optimism',color:'#FF0420'},
+  {ticker:'ARB',name:'Arbitrum',cgId:'arbitrum',color:'#28A0F0'},
+  {ticker:'TAO',name:'Bittensor',cgId:'bittensor',color:'#555'},
+  {ticker:'NEXO',name:'Nexo',cgId:'nexo',color:'#1A4E9F'},
+  {ticker:'OSMO',name:'Osmosis',cgId:'osmosis',color:'#750BBB'},
+  {ticker:'ATOM',name:'Cosmos Hub',cgId:'cosmos',color:'#2E3148'},
+  {ticker:'INJ',name:'Injective',cgId:'injective-protocol',color:'#00C0FC'},
+  {ticker:'TIA',name:'Celestia',cgId:'celestia',color:'#7B2BF9'},
+  {ticker:'SEI',name:'Sei',cgId:'sei-network',color:'#9C1FFF'},
+  {ticker:'APT',name:'Aptos',cgId:'aptos',color:'#00BFA5'},
+  {ticker:'SUI',name:'Sui',cgId:'sui',color:'#4DA2FF'},
+  {ticker:'FTM',name:'Fantom',cgId:'fantom',color:'#1969FF'},
+  {ticker:'HBAR',name:'Hedera',cgId:'hedera-hashgraph',color:'#222'},
+  {ticker:'FLOW',name:'Flow',cgId:'flow',color:'#00EF8B'},
+  {ticker:'CHZ',name:'Chiliz',cgId:'chiliz',color:'#CD0124'},
+  {ticker:'STX',name:'Stacks',cgId:'blockstack',color:'#5546FF'},
+  {ticker:'GALA',name:'Gala',cgId:'gala',color:'#444'},
+  {ticker:'APE',name:'ApeCoin',cgId:'apecoin',color:'#0054F9'},
+  {ticker:'IMX',name:'Immutable',cgId:'immutable-x',color:'#00BFFF'},
+  {ticker:'WLD',name:'Worldcoin',cgId:'worldcoin-wld',color:'#000'},
+  {ticker:'JUP',name:'Jupiter',cgId:'jupiter-exchange-solana',color:'#88C34A'},
+  {ticker:'RNDR',name:'Render',cgId:'render-token',color:'#FF4D00'},
+  {ticker:'FET',name:'Fetch.ai',cgId:'fetch-ai',color:'#6916E4'},
+  {ticker:'PEPE',name:'Pepe',cgId:'pepe',color:'#479F53'},
+  {ticker:'BONK',name:'Bonk',cgId:'bonk',color:'#F5841F'},
+  {ticker:'WIF',name:'dogwifhat',cgId:'dogwifcoin',color:'#C0A060'},
+  {ticker:'POL',name:'Polygon (POL)',cgId:'polygon-ecosystem-token',color:'#8247E5'},
+  {ticker:'MKR',name:'Maker',cgId:'maker',color:'#1AAB9B'},
+  {ticker:'CRV',name:'Curve DAO',cgId:'curve-dao-token',color:'#40649F'},
+  {ticker:'LRC',name:'Loopring',cgId:'loopring',color:'#2AB6F6'},
+  {ticker:'SAND',name:'The Sandbox',cgId:'the-sandbox',color:'#00ADEF'},
+  {ticker:'MANA',name:'Decentraland',cgId:'decentraland',color:'#FF2D55'},
+  {ticker:'AXS',name:'Axie Infinity',cgId:'axie-infinity',color:'#0055D5'},
+  {ticker:'GRT',name:'The Graph',cgId:'the-graph',color:'#6747ED'},
+  {ticker:'ETC',name:'Ethereum Classic',cgId:'ethereum-classic',color:'#328332'},
+  {ticker:'XMR',name:'Monero',cgId:'monero',color:'#FF6600'},
+  {ticker:'ZEC',name:'Zcash',cgId:'zcash',color:'#ECB244'},
+  {ticker:'DASH',name:'Dash',cgId:'dash',color:'#008DE4'},
+  {ticker:'BAT',name:'Basic Attention Token',cgId:'basic-attention-token',color:'#FF5000'},
+  {ticker:'CAKE',name:'PancakeSwap',cgId:'pancakeswap-token',color:'#1FC7D4'},
+  {ticker:'GMT',name:'STEPN',cgId:'green-metaverse-token',color:'#97D04A'},
+  {ticker:'KAVA',name:'Kava',cgId:'kava',color:'#FF564F'},
+  {ticker:'SCRT',name:'Secret',cgId:'secret',color:'#444'},
+  {ticker:'DYM',name:'Dymension',cgId:'dymension',color:'#6C3BF5'},
+  {ticker:'PYTH',name:'Pyth Network',cgId:'pyth-network',color:'#9B59F5'},
+  {ticker:'FLOKI',name:'FLOKI',cgId:'floki',color:'#CF7B0B'},
+  {ticker:'PENGU',name:'Pudgy Penguins',cgId:'pudgy-penguins',color:'#7BBEF7'},
+  {ticker:'ALGO',name:'Algorand',cgId:'algorand',color:'#00B4D8'},
+  {ticker:'VET',name:'VeChain',cgId:'vechain',color:'#15BDFF'},
+  {ticker:'ICP',name:'Internet Computer',cgId:'internet-computer',color:'#29ABE2'},
+  {ticker:'THETA',name:'Theta Network',cgId:'theta-token',color:'#2AB8E6'},
+  {ticker:'EOS',name:'EOS',cgId:'eos',color:'#443F54'},
+  {ticker:'NEO',name:'NEO',cgId:'neo',color:'#58BF00'},
+  {ticker:'XTZ',name:'Tezos',cgId:'tezos',color:'#2C7DF7'},
+  {ticker:'WAVES',name:'Waves',cgId:'waves',color:'#0155FF'},
+  {ticker:'CRO',name:'Cronos',cgId:'crypto-com-chain',color:'#002D74'},
+  {ticker:'EGLD',name:'MultiversX',cgId:'elrond-erd-2',color:'#23F7DD'},
+];
+
+const STOCKS_DB = [
+  {ticker:'AAPL',name:'Apple Inc.',color:'#555'},
+  {ticker:'MSFT',name:'Microsoft Corp.',color:'#00A4EF'},
+  {ticker:'GOOGL',name:'Alphabet (Google)',color:'#4285F4'},
+  {ticker:'AMZN',name:'Amazon.com',color:'#FF9900'},
+  {ticker:'NVDA',name:'NVIDIA Corp.',color:'#76B900'},
+  {ticker:'TSLA',name:'Tesla Inc.',color:'#CC0000'},
+  {ticker:'META',name:'Meta Platforms',color:'#0866FF'},
+  {ticker:'JPM',name:'JPMorgan Chase',color:'#003087'},
+  {ticker:'V',name:'Visa Inc.',color:'#1A1F71'},
+  {ticker:'MA',name:'Mastercard',color:'#EB001B'},
+  {ticker:'WMT',name:'Walmart Inc.',color:'#0071CE'},
+  {ticker:'JNJ',name:'Johnson & Johnson',color:'#CC0000'},
+  {ticker:'PG',name:'Procter & Gamble',color:'#003087'},
+  {ticker:'UNH',name:'UnitedHealth Group',color:'#002677'},
+  {ticker:'HD',name:'Home Depot',color:'#F96302'},
+  {ticker:'BAC',name:'Bank of America',color:'#E31837'},
+  {ticker:'NFLX',name:'Netflix Inc.',color:'#E50914'},
+  {ticker:'DIS',name:'Walt Disney Co.',color:'#113CCF'},
+  {ticker:'AMD',name:'Advanced Micro Devices',color:'#ED1C24'},
+  {ticker:'INTC',name:'Intel Corp.',color:'#0071C5'},
+  {ticker:'MC',name:'LVMH',color:'#8B734A'},
+  {ticker:'OR',name:"L'Oreal S.A.",color:'#AA8866'},
+  {ticker:'TTE',name:'TotalEnergies SE',color:'#E2001A'},
+  {ticker:'AIR',name:'Airbus SE',color:'#00205B'},
+  {ticker:'BNP',name:'BNP Paribas',color:'#00965E'},
+  {ticker:'SAN',name:'Sanofi S.A.',color:'#7B68EE'},
+  {ticker:'CAP',name:'Capgemini SE',color:'#0070AD'},
+  {ticker:'SAP',name:'SAP SE',color:'#0FAAFF'},
+  {ticker:'ASML',name:'ASML Holding',color:'#009FDF'},
+  {ticker:'NKE',name:'Nike Inc.',color:'#111'},
+  {ticker:'CW8',name:'Amundi MSCI World ETF',color:'#006F51'},
+  {ticker:'ESE',name:'BNP Easy S&P 500 ETF',color:'#007A33'},
+  {ticker:'WPEA',name:'iShares MSCI World ETF',color:'#000'},
+  {ticker:'PAEEM',name:'Amundi MSCI Emerging Markets ETF',color:'#006F51'},
+  {ticker:'PSP5',name:'Amundi S&P 500 ETF',color:'#006F51'},
+  {ticker:'LYYA',name:'Amundi MSCI Europe ETF',color:'#006F51'},
+  {ticker:'SGLD',name:'Invesco Physical Gold ETC',color:'#D4AF37'},
+  {ticker:'GLD',name:'SPDR Gold Shares ETF',color:'#D4AF37'},
+];
+
 let assets = [];
 let prices = {};
+let selectedAsset = null;
+let searchTimeout = null;
 let chartPlatform = null;
 let chartType = null;
 
-// ─── CONFIG PLATEFORMES ──────────────────────────────────────────────────────
 const PLATFORM_COLORS = {
-  Binance: '#EF9F27', BingX: '#378ADD', Nexo: '#7F77DD',
-  Keplr: '#1D9E75', Taostat: '#D85A30', Rabby: '#D4537E',
-  Degiro: '#639922', TradeRepublic: '#185FA5'
+  Binance:'#EF9F27', BingX:'#378ADD', Nexo:'#7F77DD',
+  Keplr:'#1D9E75', Taostat:'#D85A30', Rabby:'#D4537E',
+  Degiro:'#639922', TradeRepublic:'#185FA5'
 };
 const PLATFORM_TYPE = {
   Binance:'crypto', BingX:'crypto', Nexo:'crypto',
@@ -215,243 +364,330 @@ const PLATFORM_TYPE = {
   Degiro:'bourse', TradeRepublic:'bourse'
 };
 
-// ─── MAPPING COINGECKO ───────────────────────────────────────────────────────
-const CRYPTO_IDS = {
-  BTC:'bitcoin', ETH:'ethereum', BNB:'binancecoin', TAO:'bittensor',
-  ATOM:'cosmos', OSMO:'osmosis', AXL:'axelar', NEXO:'nexo',
-  SOL:'solana', MATIC:'matic-network', LINK:'chainlink', ADA:'cardano',
-  DOT:'polkadot', AVAX:'avalanche-2', OP:'optimism', ARB:'arbitrum',
-  USDT:'tether', USDC:'usd-coin', XRP:'ripple', LTC:'litecoin',
-  DOGE:'dogecoin', SHIB:'shiba-inu', UNI:'uniswap', AAVE:'aave'
-};
-
-// ─── NAVIGATION ONGLETS ──────────────────────────────────────────────────────
-function showTab(tab) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  const order = ['dashboard', 'ajouter', 'assets', 'strategie'];
-  document.querySelectorAll('.tab')[order.indexOf(tab)].classList.add('active');
-  if (tab === 'dashboard') refreshDashboard();
-  if (tab === 'assets') renderAssets();
-  if (tab === 'strategie') renderStrategie();
-}
-
-// ─── FORMATAGE ───────────────────────────────────────────────────────────────
 function formatEur(v) {
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
+  return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+}
+function formatEurDec(v) {
+  return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 }
 function showNotif(msg) {
   const el = document.getElementById('notif');
   el.textContent = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2500);
+  setTimeout(()=>el.classList.remove('show'), 2500);
 }
-
-// ─── VALEUR D'UN ASSET ───────────────────────────────────────────────────────
+function initials(str) { return str.substring(0,2).toUpperCase(); }
+function getMarketPrice(a) { return a.cgId ? prices[a.cgId] : undefined; }
 function getAssetValue(a) {
-  const p = prices[a.ticker.toUpperCase()];
-  return (p !== undefined ? p : a.pmp) * a.qty;
+  const p = getMarketPrice(a);
+  return (p !== undefined ? p : (a.pmp || 0)) * a.qty;
+}
+function getPnL(a) {
+  const p = getMarketPrice(a);
+  if (p === undefined || !a.pmp) return null;
+  return (p - a.pmp) * a.qty;
 }
 
-// ─── FETCH PRIX COINGECKO ────────────────────────────────────────────────────
-async function fetchPrices(tickers) {
-  const cryptos = tickers.filter(t => CRYPTO_IDS[t.toUpperCase()]);
-  if (!cryptos.length) return;
-  const ids = cryptos.map(t => CRYPTO_IDS[t.toUpperCase()]).join(',');
-  try {
-    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + ids + '&vs_currencies=eur');
-    if (!res.ok) throw new Error('API non disponible');
-    const data = await res.json();
-    cryptos.forEach(t => {
-      const id = CRYPTO_IDS[t.toUpperCase()];
-      if (data[id]) prices[t.toUpperCase()] = data[id].eur;
-    });
-    const now = new Date();
-    document.getElementById('prix-status').textContent =
-      'Prix mis à jour à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  } catch (e) {
-    document.getElementById('prix-status').textContent = 'Prix non disponibles (hors ligne ?)';
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  ['dashboard','ajouter','assets','strategie'].forEach((t,i)=>{
+    if(t===tab) document.querySelectorAll('.tab')[i].classList.add('active');
+  });
+  if(tab==='dashboard') refreshDashboard();
+  if(tab==='assets') renderAssets();
+  if(tab==='strategie') renderStrategie();
+}
+
+function onSearchInput(val) {
+  clearTimeout(searchTimeout);
+  const q = val.trim().toLowerCase();
+  if (q.length < 1) { closeResults(); return; }
+  searchTimeout = setTimeout(()=>doSearch(q), 120);
+}
+
+function doSearch(q) {
+  const seen = new Set();
+  const cryptoMatches = CRYPTO_DB.filter(c => {
+    const match = c.ticker.toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+    if (match && !seen.has(c.ticker)) { seen.add(c.ticker); return true; }
+    return false;
+  }).slice(0,6).map(c=>({...c,type:'crypto'}));
+
+  const stockMatches = STOCKS_DB.filter(s =>
+    s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)
+  ).slice(0,4).map(s=>({...s,type:'bourse',cgId:''}));
+
+  renderResults([...cryptoMatches, ...stockMatches]);
+}
+
+function closeResults() {
+  const el = document.getElementById('search-results');
+  el.classList.remove('open');
+  el._items = [];
+}
+
+function renderResults(items) {
+  const el = document.getElementById('search-results');
+  el._items = items;
+  if (!items.length) {
+    el.innerHTML = '<div class="search-empty">Aucun résultat — essaie le ticker (ex: BTC) ou le nom complet</div>';
+    el.classList.add('open');
+    return;
   }
+  el.innerHTML = items.map((item,i) => {
+    const badge = item.type==='crypto'
+      ? '<span class="badge badge-crypto">Crypto</span>'
+      : '<span class="badge badge-bourse">Bourse</span>';
+    return `<div class="search-result-item" onclick="selectAsset(${i})">
+      <div class="result-logo-placeholder" style="background:${item.color||'#888'}">${initials(item.ticker)}</div>
+      <div style="flex:1">
+        <div class="result-name">${item.name}</div>
+        <div class="result-ticker-sub">${item.ticker}</div>
+      </div>
+      ${badge}
+    </div>`;
+  }).join('');
+  el.classList.add('open');
 }
 
-// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function selectAsset(i) {
+  const items = document.getElementById('search-results')._items || [];
+  if (!items[i]) return;
+  selectedAsset = items[i];
+  closeResults();
+  document.getElementById('search-input').value = '';
+  document.getElementById('selected-icon').textContent = initials(selectedAsset.ticker);
+  document.getElementById('selected-icon').style.background = selectedAsset.color || '#888';
+  document.getElementById('selected-name').textContent = selectedAsset.name;
+  document.getElementById('selected-sub').textContent =
+    selectedAsset.ticker + ' · ' + (selectedAsset.type==='crypto' ? 'Crypto' : 'Bourse / ETF');
+  document.getElementById('selected-asset').classList.add('visible');
+  document.getElementById('form-details').style.display = 'block';
+  document.getElementById('input-platform').value = selectedAsset.type==='bourse' ? 'Degiro' : 'Binance';
+}
+
+function clearSelection() {
+  selectedAsset = null;
+  document.getElementById('selected-asset').classList.remove('visible');
+  document.getElementById('form-details').style.display = 'none';
+  document.getElementById('search-input').value = '';
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrapper')) closeResults();
+});
+
+function addAsset() {
+  if (!selectedAsset) { showNotif('Sélectionne un asset'); return; }
+  const qty = parseFloat(document.getElementById('input-qty').value);
+  const pmp = parseFloat(document.getElementById('input-pmp').value) || 0;
+  const platform = document.getElementById('input-platform').value;
+  if (!qty || isNaN(qty) || qty <= 0) { showNotif('Quantité invalide'); return; }
+  assets.push({
+    ticker: selectedAsset.ticker,
+    name: selectedAsset.name,
+    color: selectedAsset.color || '#888',
+    cgId: selectedAsset.cgId || '',
+    type: selectedAsset.type,
+    platform, qty, pmp,
+    added: new Date().toISOString()
+  });
+  showNotif(selectedAsset.name + ' ajouté !');
+  clearSelection();
+  document.getElementById('input-qty').value = '';
+  document.getElementById('input-pmp').value = '';
+  showTab('dashboard');
+}
+
+async function fetchPrices() {
+  const cryptoAssets = assets.filter(a => a.type==='crypto' && a.cgId);
+  if (!cryptoAssets.length) return false;
+  const ids = [...new Set(cryptoAssets.map(a=>a.cgId))].join(',');
+  try {
+    const ctrl = new AbortController();
+    setTimeout(()=>ctrl.abort(), 6000);
+    const res = await fetch(
+      'https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=eur',
+      {signal: ctrl.signal}
+    );
+    if (!res.ok) return false;
+    const data = await res.json();
+    let got = false;
+    cryptoAssets.forEach(a => {
+      if (data[a.cgId] && data[a.cgId].eur !== undefined) {
+        prices[a.cgId] = data[a.cgId].eur;
+        got = true;
+      }
+    });
+    return got;
+  } catch(e) { return false; }
+}
+
 async function refreshDashboard() {
   if (!assets.length) {
-    document.getElementById('total-val').textContent = '0 €';
-    document.getElementById('total-crypto').textContent = '0 €';
-    document.getElementById('total-bourse').textContent = '0 €';
-    document.getElementById('pct-crypto').textContent = '— %';
-    document.getElementById('pct-bourse').textContent = '— %';
-    document.getElementById('platform-list').innerHTML = '';
-    renderCharts({}, {});
+    ['total-val','total-crypto','total-bourse'].forEach(id=>document.getElementById(id).textContent='0 €');
+    document.getElementById('pct-crypto').textContent='—';
+    document.getElementById('pct-bourse').textContent='—';
+    document.getElementById('platform-list').innerHTML='';
+    document.getElementById('offline-banner').style.display='none';
+    document.getElementById('prix-status').textContent='Aucun asset enregistré';
+    renderCharts({},{});
     return;
   }
 
-  const tickers = [...new Set(assets.map(a => a.ticker))];
-  await fetchPrices(tickers);
+  document.getElementById('prix-status').textContent = 'Récupération des prix...';
+  const gotPrices = await fetchPrices();
 
-  let totalCrypto = 0, totalBourse = 0;
-  const byPlatform = {};
-  assets.forEach(a => {
-    const val = getAssetValue(a);
-    if (a.type === 'crypto') totalCrypto += val; else totalBourse += val;
-    byPlatform[a.platform] = (byPlatform[a.platform] || 0) + val;
+  if (!gotPrices) {
+    document.getElementById('offline-banner').style.display='block';
+    document.getElementById('prix-dot').className='offline-dot';
+    document.getElementById('prix-status').textContent='Prix marché indisponibles — valeurs sur prix d\'achat';
+  } else {
+    document.getElementById('offline-banner').style.display='none';
+    document.getElementById('prix-dot').className='live-dot';
+    const now = new Date();
+    document.getElementById('prix-status').textContent=
+      'Prix marché mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  }
+
+  let totalCrypto=0, totalBourse=0;
+  const byPlatform={};
+  assets.forEach(a=>{
+    const val=getAssetValue(a);
+    if(a.type==='crypto') totalCrypto+=val; else totalBourse+=val;
+    byPlatform[a.platform]=(byPlatform[a.platform]||0)+val;
   });
-  const total = totalCrypto + totalBourse;
+  const total=totalCrypto+totalBourse;
 
-  document.getElementById('total-val').textContent = formatEur(total);
-  document.getElementById('total-crypto').textContent = formatEur(totalCrypto);
-  document.getElementById('total-bourse').textContent = formatEur(totalBourse);
-  document.getElementById('pct-crypto').textContent = total ? ((totalCrypto / total) * 100).toFixed(1) + ' %' : '0 %';
-  document.getElementById('pct-bourse').textContent = total ? ((totalBourse / total) * 100).toFixed(1) + ' %' : '0 %';
+  document.getElementById('total-val').textContent=formatEur(total);
+  document.getElementById('total-crypto').textContent=formatEur(totalCrypto);
+  document.getElementById('total-bourse').textContent=formatEur(totalBourse);
+  document.getElementById('pct-crypto').textContent=total?((totalCrypto/total)*100).toFixed(1)+' %':'0 %';
+  document.getElementById('pct-bourse').textContent=total?((totalBourse/total)*100).toFixed(1)+' %':'0 %';
 
-  const now = new Date();
-  document.getElementById('last-update').textContent =
-    'Mis à jour le ' + now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const now=new Date();
+  document.getElementById('last-update').textContent=
+    'Mis à jour le '+now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 
-  renderCharts(byPlatform, { crypto: totalCrypto, bourse: totalBourse });
-  renderPlatformList(byPlatform, total);
+  renderCharts(byPlatform,{crypto:totalCrypto,bourse:totalBourse});
+  renderPlatformList(byPlatform,total);
 }
 
-// ─── GRAPHIQUES ──────────────────────────────────────────────────────────────
-function renderCharts(byPlatform, byType) {
-  const pLabels = Object.keys(byPlatform);
-  const pData = pLabels.map(k => Math.round(byPlatform[k]));
-  const pColors = pLabels.map(k => PLATFORM_COLORS[k] || '#888780');
+function renderCharts(byPlatform,byType) {
+  const pLabels=Object.keys(byPlatform);
+  const pData=pLabels.map(k=>Math.round(byPlatform[k]));
+  const pColors=pLabels.map(k=>PLATFORM_COLORS[k]||'#888');
 
-  if (chartPlatform) { chartPlatform.destroy(); chartPlatform = null; }
-  if (pLabels.length) {
-    document.getElementById('legend-platform').innerHTML = pLabels.map((l, i) =>
+  if(chartPlatform){chartPlatform.destroy();chartPlatform=null;}
+  if(pLabels.length){
+    document.getElementById('legend-platform').innerHTML=pLabels.map((l,i)=>
       `<div class="legend-item"><span class="legend-dot" style="background:${pColors[i]}"></span>${l}</div>`
     ).join('');
-    chartPlatform = new Chart(document.getElementById('chartPlatform'), {
-      type: 'doughnut',
-      data: { labels: pLabels, datasets: [{ data: pData, backgroundColor: pColors, borderWidth: 3, borderColor: '#fff' }] },
-      options: {
-        responsive: true, maintainAspectRatio: false, cutout: '65%',
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + formatEur(c.raw) } } }
-      }
+    chartPlatform=new Chart(document.getElementById('chartPlatform'),{
+      type:'doughnut',
+      data:{labels:pLabels,datasets:[{data:pData,backgroundColor:pColors,borderWidth:3,borderColor:'#fff'}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+formatEur(c.raw)}}}}
     });
   }
 
-  if (chartType) { chartType.destroy(); chartType = null; }
-  const tData = [Math.round(byType.crypto || 0), Math.round(byType.bourse || 0)];
-  document.getElementById('legend-type').innerHTML =
+  if(chartType){chartType.destroy();chartType=null;}
+  document.getElementById('legend-type').innerHTML=
     `<div class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Crypto</div>
      <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Bourse / ETF</div>`;
-  chartType = new Chart(document.getElementById('chartType'), {
-    type: 'doughnut',
-    data: { labels: ['Crypto', 'Bourse / ETF'], datasets: [{ data: tData, backgroundColor: ['#1D9E75', '#378ADD'], borderWidth: 3, borderColor: '#fff' }] },
-    options: {
-      responsive: true, maintainAspectRatio: false, cutout: '60%',
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + formatEur(c.raw) } } }
-    }
+  chartType=new Chart(document.getElementById('chartType'),{
+    type:'doughnut',
+    data:{labels:['Crypto','Bourse / ETF'],
+      datasets:[{data:[Math.round(byType.crypto||0),Math.round(byType.bourse||0)],
+        backgroundColor:['#1D9E75','#378ADD'],borderWidth:3,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+formatEur(c.raw)}}}}
   });
 }
 
-// ─── LISTE PLATEFORMES ───────────────────────────────────────────────────────
-function renderPlatformList(byPlatform, total) {
-  const sorted = Object.entries(byPlatform).sort((a, b) => b[1] - a[1]);
-  document.getElementById('platform-list').innerHTML = sorted.map(([p, v]) => {
-    const pct = total ? ((v / total) * 100).toFixed(1) : 0;
-    const col = PLATFORM_COLORS[p] || '#888';
-    const type = PLATFORM_TYPE[p] === 'crypto' ? 'Crypto' : 'Bourse';
-    const badge = PLATFORM_TYPE[p] === 'crypto'
-      ? '<span class="badge badge-crypto">Crypto</span>'
-      : '<span class="badge badge-bourse">Bourse</span>';
+function renderPlatformList(byPlatform,total) {
+  const sorted=Object.entries(byPlatform).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('platform-list').innerHTML=sorted.map(([p,v])=>{
+    const pct=total?((v/total)*100).toFixed(1):0;
+    const col=PLATFORM_COLORS[p]||'#888';
+    const badge=PLATFORM_TYPE[p]==='crypto'
+      ?'<span class="badge badge-crypto">Crypto</span>'
+      :'<span class="badge badge-bourse">Bourse</span>';
     return `<div class="platform-row">
-      <div class="platform-icon" style="background:${col}22;color:${col}">${p.substring(0, 2).toUpperCase()}</div>
+      <div class="platform-icon" style="background:${col}22;color:${col}">${p.substring(0,2).toUpperCase()}</div>
       <div style="flex:1">
-        <div class="platform-name">${p}</div>
-        <div class="platform-type">${badge}</div>
-        <div class="bar-fill" style="background:${col};width:${Math.min(parseFloat(pct), 100)}%"></div>
+        <div style="font-size:13px;font-weight:600;color:#111">${p}</div>
+        <div>${badge}</div>
+        <div class="bar-fill" style="background:${col};width:${Math.min(parseFloat(pct),100)}%"></div>
       </div>
       <div>
-        <div class="platform-val">${formatEur(v)}</div>
-        <div class="platform-pct">${pct} %</div>
+        <div style="font-size:13px;font-weight:600;color:#111;text-align:right">${formatEur(v)}</div>
+        <div style="font-size:11px;color:#888;text-align:right">${pct} %</div>
       </div>
     </div>`;
   }).join('');
 }
 
-// ─── AJOUTER UN ASSET ────────────────────────────────────────────────────────
-function addAsset() {
-  const platform = document.getElementById('input-platform').value;
-  const ticker = document.getElementById('input-ticker').value.trim().toUpperCase();
-  const qty = parseFloat(document.getElementById('input-qty').value);
-  const pmp = parseFloat(document.getElementById('input-pmp').value) || 0;
-  const type = document.getElementById('input-type').value;
-
-  if (!ticker) { showNotif('Saisis un ticker (ex: BTC)'); return; }
-  if (!qty || isNaN(qty) || qty <= 0) { showNotif('Quantité invalide'); return; }
-
-  assets.push({ platform, ticker, qty, pmp, type, added: new Date().toISOString() });
-  document.getElementById('input-ticker').value = '';
-  document.getElementById('input-qty').value = '';
-  document.getElementById('input-pmp').value = '';
-  showNotif(ticker + ' ajouté !');
-  showTab('dashboard');
-}
-
-// ─── LISTE ASSETS ────────────────────────────────────────────────────────────
 function renderAssets() {
-  const el = document.getElementById('asset-list-container');
-  if (!assets.length) {
-    el.innerHTML = '<div class="empty-state">Aucun asset enregistré.<br>Va dans "Ajouter" pour commencer.</div>';
+  const el=document.getElementById('asset-list-container');
+  if(!assets.length){
+    el.innerHTML='<div class="empty-state">Aucun asset enregistré.<br>Va dans "+ Ajouter" pour commencer.</div>';
     return;
   }
-  el.innerHTML = assets.map((a, i) => {
-    const val = getAssetValue(a);
-    const badge = a.type === 'crypto'
-      ? '<span class="badge badge-crypto">Crypto</span>'
-      : '<span class="badge badge-bourse">Bourse</span>';
+  el.innerHTML=assets.map((a,i)=>{
+    const mp=getMarketPrice(a);
+    const val=getAssetValue(a);
+    const pnl=getPnL(a);
+    const badge=a.type==='crypto'
+      ?'<span class="badge badge-crypto">Crypto</span>'
+      :'<span class="badge badge-bourse">Bourse</span>';
+    const priceLine=mp!==undefined
+      ?`<div class="asset-price-line">Prix marché : ${formatEurDec(mp)}</div>`
+      :`<div class="asset-price-line"><span class="badge badge-offline">Prix achat</span></div>`;
+    const pnlHtml=pnl!==null
+      ?`<div class="asset-pnl ${pnl>=0?'pos':'neg'}">${pnl>=0?'+':''}${formatEur(pnl)}</div>`:'';
     return `<div class="asset-row">
-      <div class="asset-ticker">${a.ticker}</div>
+      <div class="asset-logo-placeholder" style="background:${a.color||'#888'}">${initials(a.ticker)}</div>
       <div style="flex:1">
-        <div class="asset-platform">${a.platform}</div>
+        <div style="font-size:13px;font-weight:700;color:#111">${a.ticker}</div>
+        <div style="font-size:11px;color:#888">${a.platform} · ${a.qty} unités</div>
         <div style="margin-top:2px">${badge}</div>
       </div>
       <div style="text-align:right">
         <div class="asset-val">${formatEur(val)}</div>
-        <div style="font-size:11px;color:#aaa">${a.qty} × ${formatEur(prices[a.ticker] || a.pmp)}</div>
+        ${priceLine}
+        ${pnlHtml}
       </div>
-      <button class="btn-danger" onclick="removeAsset(${i})">✕</button>
+      <button class="btn-danger" onclick="removeAsset(${i})">&#10005;</button>
     </div>`;
   }).join('');
 }
 
-function removeAsset(i) {
-  const ticker = assets[i].ticker;
-  assets.splice(i, 1);
+function removeAsset(i){
+  const name=assets[i].name;
+  assets.splice(i,1);
   renderAssets();
-  showNotif(ticker + ' supprimé');
+  showNotif(name+' supprimé');
 }
 
-// ─── STRATÉGIE ───────────────────────────────────────────────────────────────
-function renderStrategie() {
-  const el = document.getElementById('strat-content');
-  if (!assets.length) {
-    el.innerHTML = '<div class="empty-state">Ajoute des assets pour voir l\'analyse.</div>';
-    return;
-  }
-
-  const total = assets.reduce((s, a) => s + getAssetValue(a), 0);
-  const totalCrypto = assets.filter(a => a.type === 'crypto').reduce((s, a) => s + getAssetValue(a), 0);
-  const totalBourse = total - totalCrypto;
-  const pctCrypto = total ? (totalCrypto / total * 100) : 0;
-  const pctBourse = total ? (totalBourse / total * 100) : 0;
-  const nbPlatform = new Set(assets.map(a => a.platform)).size;
-  const nbAssets = assets.length;
-  const nbTickers = new Set(assets.map(a => a.ticker)).size;
-
-  let conseil = '';
-  if (pctCrypto > 80) conseil = 'Exposition crypto très élevée (' + pctCrypto.toFixed(0) + '%). Envisage d\'augmenter la part bourse/ETF pour mieux équilibrer le risque global.';
-  else if (pctBourse > 80) conseil = 'Exposition bourse très élevée (' + pctBourse.toFixed(0) + '%). Une part crypto mesurée peut apporter de la diversification et du potentiel de croissance.';
-  else if (nbTickers < 3) conseil = 'Peu d\'assets différents (' + nbTickers + '). Diversifier sur d\'autres actifs réduirait le risque de concentration.';
-  else conseil = 'Bonne répartition générale. Continue à surveiller l\'évolution de tes positions et à rééquilibrer si une classe dépasse 80 % du total.';
-
-  el.innerHTML = `
+function renderStrategie(){
+  const el=document.getElementById('strat-content');
+  if(!assets.length){el.innerHTML='<div class="empty-state">Ajoute des assets pour voir l\'analyse.</div>';return;}
+  const total=assets.reduce((s,a)=>s+getAssetValue(a),0);
+  const totalCrypto=assets.filter(a=>a.type==='crypto').reduce((s,a)=>s+getAssetValue(a),0);
+  const totalBourse=total-totalCrypto;
+  const pctCrypto=total?totalCrypto/total*100:0;
+  const pctBourse=total?totalBourse/total*100:0;
+  const nbPlatform=new Set(assets.map(a=>a.platform)).size;
+  const nbTickers=new Set(assets.map(a=>a.ticker)).size;
+  let conseil='';
+  if(pctCrypto>80) conseil=`Exposition crypto très élevée (${pctCrypto.toFixed(0)}%). Envisage d'augmenter la part bourse/ETF pour équilibrer le risque.`;
+  else if(pctBourse>80) conseil=`Exposition bourse très élevée (${pctBourse.toFixed(0)}%). Une part crypto mesurée peut apporter de la diversification.`;
+  else if(nbTickers<3) conseil=`Peu d'assets (${nbTickers}). Diversifier réduirait le risque de concentration.`;
+  else conseil=`Bonne répartition générale. Continue à surveiller et rééquilibre si une classe dépasse 80 % du total.`;
+  el.innerHTML=`
     <div class="strat-card">
       <div class="strat-label">Exposition crypto</div>
       <div class="strat-val">${pctCrypto.toFixed(1)} %</div>
@@ -463,47 +699,64 @@ function renderStrategie() {
       <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(pctBourse,100)}%;background:#378ADD"></div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-      <div class="strat-card">
-        <div class="strat-label">Plateformes</div>
-        <div class="strat-val">${nbPlatform}</div>
-      </div>
-      <div class="strat-card">
-        <div class="strat-label">Assets distincts</div>
-        <div class="strat-val">${nbTickers}</div>
-      </div>
+      <div class="strat-card"><div class="strat-label">Plateformes</div><div class="strat-val">${nbPlatform}</div></div>
+      <div class="strat-card"><div class="strat-label">Assets distincts</div><div class="strat-val">${nbTickers}</div></div>
     </div>
     <div class="conseil-box">
       <div class="conseil-label">Analyse automatique</div>
       <div class="conseil-text">${conseil}</div>
-    </div>
-  `;
+    </div>`;
 }
 
-// ─── DÉMO ────────────────────────────────────────────────────────────────────
-function loadDemo() {
-  assets = [
-    { platform:'Binance', ticker:'BTC', qty:0.05, pmp:35000, type:'crypto', added:'2024-01-01' },
-    { platform:'Binance', ticker:'ETH', qty:0.8,  pmp:1800,  type:'crypto', added:'2024-01-01' },
-    { platform:'BingX',   ticker:'BNB', qty:2,    pmp:250,   type:'crypto', added:'2024-01-01' },
-    { platform:'Nexo',    ticker:'USDT',qty:500,  pmp:1,     type:'crypto', added:'2024-01-01' },
-    { platform:'Keplr',   ticker:'ATOM',qty:30,   pmp:12,    type:'crypto', added:'2024-01-01' },
-    { platform:'Degiro',  ticker:'AAPL',qty:5,    pmp:170,   type:'bourse', added:'2024-01-01' },
-    { platform:'TradeRepublic', ticker:'MSFT', qty:3, pmp:380, type:'bourse', added:'2024-01-01' },
+function exportJSON(){
+  if(!assets.length){showNotif('Aucune donnée à exporter');return;}
+  const blob=new Blob([JSON.stringify({assets,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='portfolio_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  showNotif('Export téléchargé !');
+}
+
+function importJSON(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(data.assets&&Array.isArray(data.assets)){
+        assets=data.assets;
+        showNotif(assets.length+' assets importés !');
+        showTab('dashboard');
+      } else showNotif('Format invalide');
+    } catch(err){showNotif('Erreur import');}
+  };
+  reader.readAsText(file);
+  input.value='';
+}
+
+function loadDemo(){
+  assets=[
+    {ticker:'BTC',name:'Bitcoin',color:'#F7931A',cgId:'bitcoin',type:'crypto',platform:'Binance',qty:0.05,pmp:35000,added:'2024-01-01'},
+    {ticker:'ETH',name:'Ethereum',color:'#627EEA',cgId:'ethereum',type:'crypto',platform:'Binance',qty:0.8,pmp:1800,added:'2024-01-01'},
+    {ticker:'BNB',name:'BNB',color:'#F3BA2F',cgId:'binancecoin',type:'crypto',platform:'BingX',qty:2,pmp:250,added:'2024-01-01'},
+    {ticker:'ATOM',name:'Cosmos',color:'#6F7390',cgId:'cosmos',type:'crypto',platform:'Keplr',qty:30,pmp:12,added:'2024-01-01'},
+    {ticker:'AAPL',name:'Apple Inc.',color:'#555',cgId:'',type:'bourse',platform:'Degiro',qty:5,pmp:170,added:'2024-01-01'},
+    {ticker:'MSFT',name:'Microsoft Corp.',color:'#00A4EF',cgId:'',type:'bourse',platform:'TradeRepublic',qty:3,pmp:380,added:'2024-01-01'},
   ];
-  prices = { AAPL: 195, MSFT: 410 };
+  prices={};
   showNotif('Données exemple chargées !');
   showTab('dashboard');
 }
 
-function clearAll() {
-  if (!confirm('Effacer toutes les données ?')) return;
-  assets = [];
-  prices = {};
+function clearAll(){
+  if(!confirm('Effacer toutes les données ?'))return;
+  assets=[];prices={};
   showNotif('Données effacées');
   showTab('dashboard');
 }
 
-// ─── INIT ────────────────────────────────────────────────────────────────────
 refreshDashboard();
 </script>
 </body>

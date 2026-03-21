@@ -5,33 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Mon Portefeuille</title>
 <style>
-:root {
-  --bg:#ffffff;--bg2:#f5f5f0;--bg3:#efefea;--bg4:#f9f9f7;
-  --text:#111111;--text2:#555555;--text3:#888888;
-  --border:#e8e8e4;--border2:#d8d8d4;
-  --green:#1D9E75;--green-bg:#E1F5EE;--green-text:#085041;
-  --blue:#378ADD;--blue-bg:#E6F1FB;--blue-text:#0C447C;
-  --orange:#EF9F27;--orange-bg:#FAEEDA;--orange-text:#633806;
-  --red:#E24B4A;--red-bg:#FCEBEB;--red-text:#501313;
-  --shadow:rgba(0,0,0,0.07);
-}
-[data-theme="dark"]{
-  --bg:#1a1a1f;--bg2:#25252c;--bg3:#2e2e38;--bg4:#222228;
-  --text:#f0f0f0;--text2:#b0b0b8;--text3:#707078;
-  --border:#35353f;--border2:#45454f;
-  --green:#25c48f;--green-bg:#0d2e22;--green-text:#5dd4a0;
-  --blue:#5a9fe0;--blue-bg:#0d1e35;--blue-text:#7bb8f0;
-  --orange:#f0a830;--orange-bg:#2e1f08;--orange-text:#f0c070;
-  --red:#f07070;--red-bg:#2e1010;--red-text:#f09090;
-  --shadow:rgba(0,0,0,0.3);
-}
+:root{--bg:#fff;--bg2:#f5f5f0;--bg3:#efefea;--bg4:#f9f9f7;--text:#111;--text2:#555;--text3:#888;--border:#e8e8e4;--border2:#d8d8d4;--green:#1D9E75;--green-bg:#E1F5EE;--green-text:#085041;--blue:#378ADD;--blue-bg:#E6F1FB;--blue-text:#0C447C;--orange:#EF9F27;--orange-bg:#FAEEDA;--orange-text:#633806;--red:#E24B4A;--red-bg:#FCEBEB;--red-text:#501313;--shadow:rgba(0,0,0,.07);}
+[data-theme="dark"]{--bg:#1a1a1f;--bg2:#25252c;--bg3:#2e2e38;--bg4:#222228;--text:#f0f0f0;--text2:#b0b0b8;--text3:#707078;--border:#35353f;--border2:#45454f;--green:#25c48f;--green-bg:#0d2e22;--green-text:#5dd4a0;--blue:#5a9fe0;--blue-bg:#0d1e35;--blue-text:#7bb8f0;--orange:#f0a830;--orange-bg:#2e1f08;--orange-text:#f0c070;--red:#f07070;--red-bg:#2e1010;--red-text:#f09090;--shadow:rgba(0,0,0,.3);}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg2);color:var(--text);}
 .app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;}
 .header{padding:16px 16px 10px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
 .header-left h1{font-size:19px;font-weight:700;color:var(--text);}
 .header-left p{font-size:11px;color:var(--text3);margin-top:2px;}
-.header-right{display:flex;gap:6px;flex-shrink:0;}
 .icon-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;cursor:pointer;color:var(--text2);font-family:inherit;}
 .icon-btn:hover{background:var(--bg3);}
 .tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:10;}
@@ -39,8 +20,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .tab.active{color:var(--text);font-weight:700;border-bottom:2px solid var(--green);}
 .section{display:none;padding:16px;}
 .section.active{display:block;}
-
-/* METRIC CARDS */
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
 .mc{background:var(--bg2);border-radius:10px;padding:12px 14px;}
 .mc.wide{grid-column:span 2;}
@@ -53,19 +32,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .ms{font-size:11px;color:var(--text3);margin-top:2px;}
 .ms.pos{color:var(--green);}
 .ms.neg{color:var(--red);}
-.price-tag{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);margin-top:5px;}
+.price-tag{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0;}
 .offline-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* REFRESH BTN */
-.refresh-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.refresh-btn{font-size:12px;padding:5px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--text2);font-family:inherit;}
+.refresh-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.refresh-btn{font-size:12px;padding:5px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--text2);font-family:inherit;transition:background .15s;}
 .refresh-btn:hover{background:var(--bg3);}
-.refresh-btn.spinning{animation:spin .7s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* CHARTS */
+.spinning{display:inline-block;animation:spin .7s linear infinite;}
 .chart-block{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;}
 .chart-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:10px;}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
@@ -75,20 +50,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .prow{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg4);border-radius:9px;}
 .picon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
 .bar-fill{height:3px;border-radius:2px;margin-top:4px;opacity:.7;}
-
-/* FORM */
 .section-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px;}
 .fg{margin-bottom:12px;position:relative;}
 .fl{font-size:12px;color:var(--text2);margin-bottom:4px;display:block;font-weight:500;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-select,input[type="text"],input[type="number"]{
-  width:100%;padding:9px 12px;font-size:14px;border:1px solid var(--border2);
-  border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;
-  -webkit-appearance:none;outline:none;transition:border-color .15s;
-}
+select,input[type="text"],input[type="number"]{width:100%;padding:9px 12px;font-size:14px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;-webkit-appearance:none;outline:none;transition:border-color .15s;}
 select:focus,input:focus{border-color:var(--green);}
-
-/* SEARCH */
 .sw{position:relative;}
 .si{padding-left:34px !important;}
 .sicon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none;}
@@ -100,26 +67,18 @@ select:focus,input:focus{border-color:var(--green);}
 .ai{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;}
 .sh{padding:5px 12px 3px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;background:var(--bg2);}
 .sempty{padding:12px;text-align:center;font-size:13px;color:var(--text3);}
-
-/* SELECTED ASSET */
 .sel-box{display:none;align-items:center;gap:9px;padding:10px 12px;background:var(--green-bg);border-radius:8px;margin-bottom:12px;}
 .sel-box.visible{display:flex;}
 .sel-name{font-size:13px;font-weight:600;color:var(--green-text);flex:1;}
 .sel-sub{font-size:11px;color:var(--green);}
-
-/* CUSTOM TICKER */
 .ctbox{margin-top:8px;padding:12px;background:var(--orange-bg);border-radius:8px;border:1px solid #EF9F2740;}
 .ctlabel{font-size:11px;color:var(--orange-text);font-weight:700;margin-bottom:4px;}
-.cthint{font-size:11px;color:var(--orange-text);margin-bottom:8px;line-height:1.5;}
+.cthint{font-size:11px;color:var(--orange-text);margin-bottom:8px;line-height:1.6;}
 .cthint code{background:rgba(0,0,0,.08);padding:1px 4px;border-radius:3px;font-family:monospace;font-size:11px;}
-
-/* PRICE STATUS BADGE */
-.price-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600;}
+.price-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600;}
 .price-badge.live{background:var(--green-bg);color:var(--green-text);}
 .price-badge.offline{background:var(--orange-bg);color:var(--orange-text);}
 .price-badge.estimated{background:var(--bg3);color:var(--text3);}
-
-/* BTNS */
 .btn-p{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;}
 .btn-p:hover{opacity:.9;}
 .btn-s{width:100%;padding:10px;background:var(--bg2);color:var(--text2);border:1px solid var(--border);border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;margin-top:7px;}
@@ -127,15 +86,11 @@ select:focus,input:focus{border-color:var(--green);}
 .btn-d{padding:4px 8px;background:none;border:1px solid var(--border);border-radius:5px;color:var(--text3);font-size:11px;cursor:pointer;font-family:inherit;}
 .btn-d:hover{border-color:var(--red);color:var(--red);}
 .btn-clr{background:none;border:none;color:var(--green);font-size:15px;cursor:pointer;padding:0 3px;}
-
-/* ASSET LIST */
 .asset-row{display:flex;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);gap:9px;}
 .ai-lg{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px;}
 .badge{display:inline-block;font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;}
 .badge-c{background:var(--green-bg);color:var(--green-text);}
 .badge-b{background:var(--blue-bg);color:var(--blue-text);}
-
-/* STRAT */
 .sc{background:var(--bg2);border-radius:10px;padding:13px;margin-bottom:9px;}
 .sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
 .sv{font-size:17px;font-weight:700;color:var(--text);}
@@ -144,8 +99,6 @@ select:focus,input:focus{border-color:var(--green);}
 .conseil{padding:12px;background:var(--green-bg);border-radius:9px;margin-top:2px;}
 .cl{font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
 .ct{font-size:13px;color:var(--green-text);line-height:1.6;}
-
-/* BOXES */
 .dbox{margin-top:12px;padding:13px;background:var(--bg2);border-radius:9px;border:1px solid var(--border);}
 .dlabel{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;}
 .divider{height:1px;background:var(--border);margin:14px 0;}
@@ -162,9 +115,7 @@ select:focus,input:focus{border-color:var(--green);}
       <h1>Mon portefeuille</h1>
       <p id="last-update">—</p>
     </div>
-    <div class="header-right">
-      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
-    </div>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
   </div>
   <div class="tabs">
     <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
@@ -175,20 +126,16 @@ select:focus,input:focus{border-color:var(--green);}
 
   <!-- DASHBOARD -->
   <div id="tab-dashboard" class="section active">
-    <div id="offline-banner" style="display:none" class="info-banner">
-      ⚠️ Prix marché indisponibles en local. Valeurs sur prix d'achat. Ouvre via GitHub Pages pour les prix en temps réel.
-    </div>
+    <div id="offline-banner" style="display:none" class="info-banner">⚠️ Prix marché indisponibles en local. Valeurs sur prix d'achat. Ouvre via GitHub Pages pour les prix en temps réel.</div>
     <div class="refresh-row">
       <div class="price-tag"><span id="prix-dot" class="live-dot"></span><span id="prix-status">En attente...</span></div>
-      <button class="refresh-btn" id="refresh-btn" onclick="manualRefresh()">↻ Actualiser</button>
+      <button class="refresh-btn" id="refresh-btn-dash" onclick="manualRefresh('dash')"><span id="refresh-icon-dash">↻</span> Actualiser</button>
     </div>
-
-    <!-- TOTAL + P/L -->
     <div class="metric-grid">
       <div class="mc wide">
         <div class="ml">Valeur totale — prix marché</div>
         <div class="mv" id="total-val">0 €</div>
-        <div class="ms" id="total-val-usd">0 $</div>
+        <div class="ms" id="total-val-usd">$0</div>
       </div>
       <div class="mc" id="mc-pnl">
         <div class="ml">P/L total</div>
@@ -198,7 +145,7 @@ select:focus,input:focus{border-color:var(--green);}
       <div class="mc">
         <div class="ml">Investi</div>
         <div class="mv" id="total-invested">0 €</div>
-        <div class="ms" id="total-invested-usd">0 $</div>
+        <div class="ms" id="total-invested-usd">$0</div>
       </div>
       <div class="mc">
         <div class="ml">Crypto</div>
@@ -211,7 +158,6 @@ select:focus,input:focus{border-color:var(--green);}
         <div class="ms" id="pct-bourse">—</div>
       </div>
     </div>
-
     <div class="chart-block">
       <div class="chart-title">Répartition par plateforme</div>
       <div class="legend" id="legend-platform"></div>
@@ -232,27 +178,28 @@ select:focus,input:focus{border-color:var(--green);}
       <label class="fl">Crypto, action ou ETF</label>
       <div class="sw">
         <span class="sicon">🔍</span>
-        <input type="text" class="si" id="search-input" placeholder="Bitcoin, BTC, AXA, Dassault..." autocomplete="off" oninput="onSearchInput(this.value)"/>
+        <input type="text" class="si" id="search-input" placeholder="Bitcoin, BTC, AXA, RIOT, Dassault..." autocomplete="off" oninput="onSearchInput(this.value)"/>
         <div class="sr" id="search-results"></div>
       </div>
     </div>
     <div id="custom-ticker-section" style="display:none" class="ctbox">
       <div class="ctlabel">Asset introuvable ? Ajoute-le manuellement</div>
       <div class="cthint">
-        Trouve le ticker Yahoo Finance sur <strong>finance.yahoo.com</strong><br>
+        Trouve le ticker exact sur <strong>finance.yahoo.com</strong> (colonne "Symbol")<br>
+        Actions US : <code>RIOT</code> <code>MARA</code> <code>NVDA</code> <code>TSLA</code><br>
         Actions FR : <code>AXA.PA</code> <code>DSY.PA</code> <code>SAF.PA</code><br>
-        Actions US : <code>NVDA</code> <code>TSLA</code> <code>COIN</code><br>
-        ETF PEA : <code>WPEA.PA</code> <code>CW8.PA</code> <code>C40.PA</code>
+        ETF PEA : <code>WPEA.PA</code> <code>CW8.PA</code><br>
+        <strong>Le nom affiché est libre</strong> — seul le ticker compte pour les prix.
       </div>
       <div class="form-row" style="margin-bottom:7px;">
-        <input type="text" id="custom-ticker" placeholder="ex: AXA.PA" style="font-family:monospace;font-size:13px;"/>
-        <input type="text" id="custom-name" placeholder="Nom affiché"/>
+        <input type="text" id="custom-ticker" placeholder="ex: RIOT" style="font-family:monospace;font-size:13px;text-transform:uppercase;"/>
+        <input type="text" id="custom-name" placeholder="Nom affiché (libre)"/>
       </div>
       <select id="custom-type" style="margin-bottom:7px;">
         <option value="bourse">Bourse / ETF</option>
         <option value="crypto">Crypto</option>
       </select>
-      <button class="btn-p" style="font-size:13px;padding:9px;" onclick="addCustomToDb()">Ajouter à ma base</button>
+      <button class="btn-p" style="font-size:13px;padding:9px;" onclick="addCustomToDb()">Ajouter à ma base &amp; sélectionner</button>
     </div>
     <div class="sel-box" id="selected-asset">
       <div id="selected-icon" class="ai" style="background:var(--green);width:30px;height:30px;">??</div>
@@ -311,7 +258,11 @@ select:focus,input:focus{border-color:var(--green);}
   <div id="tab-assets" class="section">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
       <div class="section-title" style="margin-bottom:0">Tous les assets</div>
+      <button class="refresh-btn" id="refresh-btn-assets" onclick="manualRefresh('assets')"><span id="refresh-icon-assets">↻</span> Actualiser</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div style="font-size:12px;color:var(--text3)" id="assets-summary"></div>
+      <div class="price-tag" id="assets-price-tag" style="display:none;"><span id="assets-prix-dot" class="live-dot"></span><span id="assets-prix-status"></span></div>
     </div>
     <div id="asset-list-container">
       <div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>
@@ -321,9 +272,7 @@ select:focus,input:focus{border-color:var(--green);}
   <!-- STRATEGIE -->
   <div id="tab-strategie" class="section">
     <div class="section-title">Analyse &amp; stratégie</div>
-    <div id="strat-content">
-      <div class="empty">Ajoute des assets pour voir l'analyse.</div>
-    </div>
+    <div id="strat-content"><div class="empty">Ajoute des assets pour voir l'analyse.</div></div>
   </div>
 </div>
 <div class="notif" id="notif"></div>
@@ -331,15 +280,15 @@ select:focus,input:focus{border-color:var(--green);}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 // ── THEME ─────────────────────────────────────────────────────────────────────
-let darkMode = false;
-function toggleTheme() {
-  darkMode = !darkMode;
-  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
-  document.getElementById('theme-btn').textContent = darkMode ? '☀️' : '🌙';
+let darkMode=false;
+function toggleTheme(){
+  darkMode=!darkMode;
+  document.documentElement.setAttribute('data-theme',darkMode?'dark':'light');
+  document.getElementById('theme-btn').textContent=darkMode?'☀️':'🌙';
 }
 
 // ── BASE CRYPTO ───────────────────────────────────────────────────────────────
-const CRYPTO_DB = [
+const CRYPTO_DB=[
   {ticker:'BTC',name:'Bitcoin',cgId:'bitcoin',color:'#F7931A'},
   {ticker:'ETH',name:'Ethereum',cgId:'ethereum',color:'#627EEA'},
   {ticker:'BNB',name:'BNB',cgId:'binancecoin',color:'#F3BA2F'},
@@ -402,8 +351,8 @@ const CRYPTO_DB = [
   {ticker:'AXS',name:'Axie Infinity',cgId:'axie-infinity',color:'#0055D5'},
 ];
 
-// ── BASE BOURSE (Yahoo Finance tickers) ───────────────────────────────────────
-const STOCKS_DB = [
+// ── BASE BOURSE ───────────────────────────────────────────────────────────────
+const STOCKS_DB=[
   // CAC 40
   {ticker:'AI.PA',name:'Air Liquide',color:'#00A0DC'},
   {ticker:'AIR.PA',name:'Airbus SE',color:'#00205B'},
@@ -445,10 +394,22 @@ const STOCKS_DB = [
   {ticker:'MT.AS',name:'ArcelorMittal',color:'#555'},
   {ticker:'STLAM.MI',name:'Stellantis',color:'#C8102E'},
   {ticker:'URW.AS',name:'Unibail-Rodamco',color:'#555'},
-  // Actions FR supplémentaires
+  // FR supplémentaires
   {ticker:'EDF.PA',name:'EDF',color:'#009FDB'},
-  {ticker:'FP.PA',name:'TotalEnergies (FP)',color:'#E2001A'},
-  // US grandes caps
+  // ── CRYPTO-LIÉES US (mineurs, exchanges, treasury) ──
+  {ticker:'MARA',name:'MARA Holdings, Inc.',color:'#E53935'},
+  {ticker:'RIOT',name:'Riot Platforms, Inc.',color:'#FF4500'},
+  {ticker:'MSTR',name:'MicroStrategy Inc.',color:'#FF6B00'},
+  {ticker:'CLSK',name:'CleanSpark Inc.',color:'#00A86B'},
+  {ticker:'HUT',name:'Hut 8 Corp.',color:'#6B48FF'},
+  {ticker:'BITF',name:'Bitfarms Ltd.',color:'#1DA1F2'},
+  {ticker:'CIFR',name:'Cipher Mining Inc.',color:'#5C6BC0'},
+  {ticker:'IRIS',name:'Iris Energy Ltd.',color:'#00BCD4'},
+  {ticker:'BTBT',name:'Bit Digital Inc.',color:'#FF9800'},
+  {ticker:'CORZ',name:'Core Scientific Inc.',color:'#4A4A8A'},
+  {ticker:'COIN',name:'Coinbase Global',color:'#0052FF'},
+  {ticker:'HOOD',name:'Robinhood Markets',color:'#00C805'},
+  // ── TECH US ──
   {ticker:'AAPL',name:'Apple Inc.',color:'#555'},
   {ticker:'MSFT',name:'Microsoft',color:'#00A4EF'},
   {ticker:'GOOGL',name:'Alphabet (Google)',color:'#4285F4'},
@@ -462,28 +423,41 @@ const STOCKS_DB = [
   {ticker:'NFLX',name:'Netflix',color:'#E50914'},
   {ticker:'AMD',name:'Advanced Micro Devices',color:'#ED1C24'},
   {ticker:'INTC',name:'Intel',color:'#0071C5'},
+  {ticker:'AVGO',name:'Broadcom Inc.',color:'#CC0000'},
+  {ticker:'QCOM',name:'Qualcomm',color:'#3253DC'},
+  {ticker:'TXN',name:'Texas Instruments',color:'#C8102E'},
   {ticker:'CRM',name:'Salesforce',color:'#00A1E0'},
   {ticker:'ORCL',name:'Oracle',color:'#F80000'},
   {ticker:'ADBE',name:'Adobe',color:'#FF0000'},
-  {ticker:'COIN',name:'Coinbase',color:'#0052FF'},
+  {ticker:'PLTR',name:'Palantir Technologies',color:'#1B1B2F'},
+  {ticker:'SNOW',name:'Snowflake',color:'#29B5E8'},
+  {ticker:'SHOP',name:'Shopify',color:'#96BF48'},
+  {ticker:'SQ',name:'Block Inc. (Square)',color:'#006AFF'},
+  {ticker:'SOFI',name:'SoFi Technologies',color:'#B45CFF'},
+  {ticker:'SMCI',name:'Super Micro Computer',color:'#FF6F00'},
+  {ticker:'ARM',name:'Arm Holdings',color:'#00B4D8'},
+  {ticker:'DELL',name:'Dell Technologies',color:'#007DB8'},
+  {ticker:'IBM',name:'IBM Corp.',color:'#006699'},
   {ticker:'PYPL',name:'PayPal',color:'#003087'},
-  // Europe
+  {ticker:'UBER',name:'Uber Technologies',color:'#000'},
+  {ticker:'SPOT',name:'Spotify',color:'#1DB954'},
+  // ── EUROPE ──
   {ticker:'ASML.AS',name:'ASML Holding',color:'#009FDF'},
   {ticker:'SAP.DE',name:'SAP SE',color:'#0FAAFF'},
   {ticker:'SIE.DE',name:'Siemens AG',color:'#009999'},
   {ticker:'NOVN.SW',name:'Novartis AG',color:'#0460A9'},
   {ticker:'NESN.SW',name:'Nestlé SA',color:'#8B0000'},
-  // ETF PEA
+  // ── ETF PEA ──
   {ticker:'WPEA.PA',name:'Lyxor MSCI World PEA',color:'#006F51'},
   {ticker:'CW8.PA',name:'Amundi MSCI World ETF',color:'#006F51'},
-  {ticker:'ESE.PA',name:'BNP Easy S&P 500 ETF',color:'#007A33'},
+  {ticker:'ESE.PA',name:'BNP Easy S&P 500',color:'#007A33'},
   {ticker:'C40.PA',name:'Amundi CAC 40 ETF',color:'#003087'},
-  {ticker:'PAEEM.PA',name:'Amundi Emerging Markets ETF',color:'#006F51'},
-  {ticker:'LCWD.PA',name:'Lyxor Core MSCI World ETF',color:'#006F51'},
+  {ticker:'PAEEM.PA',name:'Amundi Emerging Markets',color:'#006F51'},
+  {ticker:'LCWD.PA',name:'Lyxor Core MSCI World',color:'#006F51'},
   {ticker:'ENE.PA',name:'Lyxor Energy ETF',color:'#FF6600'},
-  {ticker:'EWLD.PA',name:'iShares MSCI World ETF PEA',color:'#000'},
+  {ticker:'EWLD.PA',name:'iShares MSCI World PEA',color:'#000'},
   {ticker:'PUST.PA',name:'Lyxor MSCI USA ETF',color:'#007A33'},
-  // ETF monde
+  // ── ETF MONDE ──
   {ticker:'IWDA.AS',name:'iShares Core MSCI World',color:'#000'},
   {ticker:'VWCE.DE',name:'Vanguard FTSE All-World',color:'#C8102E'},
   {ticker:'GLD',name:'SPDR Gold Shares',color:'#D4AF37'},
@@ -491,93 +465,54 @@ const STOCKS_DB = [
 ];
 
 // ── ÉTAT ──────────────────────────────────────────────────────────────────────
-let assets = [];
-let prices = {};   // clés: 'cg_'+cgId  ou  'yh_'+yahooTicker
-let usdEur = 0.92; // taux de change USD→EUR (mis à jour dynamiquement)
-let customDb = [];
-let selectedAsset = null;
-let searchTimeout = null;
-let chartPlatform = null, chartType = null;
+let assets=[], prices={}, usdEur=0.92, customDb=[], selectedAsset=null, searchTimeout=null;
+let chartPlatform=null, chartType=null, isRefreshing=false, currentTab='dashboard';
 
-const PLATFORM_COLORS = {
-  Binance:'#EF9F27',BingX:'#378ADD',Nexo:'#7F77DD',
-  Keplr:'#1D9E75',Taostat:'#D85A30',Rabby:'#D4537E',
-  Degiro:'#639922',TradeRepublic:'#185FA5',PEA:'#8247E5',CompteTitre:'#555'
-};
-const PLATFORM_TYPE = {
-  Binance:'crypto',BingX:'crypto',Nexo:'crypto',Keplr:'crypto',Taostat:'crypto',Rabby:'crypto',
-  Degiro:'bourse',TradeRepublic:'bourse',PEA:'bourse',CompteTitre:'bourse'
-};
+const PLATFORM_COLORS={Binance:'#EF9F27',BingX:'#378ADD',Nexo:'#7F77DD',Keplr:'#1D9E75',Taostat:'#D85A30',Rabby:'#D4537E',Degiro:'#639922',TradeRepublic:'#185FA5',PEA:'#8247E5',CompteTitre:'#555'};
+const PLATFORM_TYPE={Binance:'crypto',BingX:'crypto',Nexo:'crypto',Keplr:'crypto',Taostat:'crypto',Rabby:'crypto',Degiro:'bourse',TradeRepublic:'bourse',PEA:'bourse',CompteTitre:'bourse'};
 
 // ── UTILS ─────────────────────────────────────────────────────────────────────
-const fE = v => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
-const fE2 = v => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
-const fU = v => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
-const fU2 = v => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
-const ini = s => (s||'??').substring(0,2).toUpperCase();
-
-function showNotif(msg) {
-  const el = document.getElementById('notif');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(()=>el.classList.remove('show'), 2500);
-}
-
-function getMarketPrice(a) {
-  if (a.type==='crypto' && a.cgId) return prices['cg_'+a.cgId];
-  if (a.type==='bourse' && a.yahooTicker) return prices['yh_'+a.yahooTicker];
-  return undefined;
-}
-function getAssetValue(a) {
-  const p = getMarketPrice(a);
-  return (p !== undefined ? p : (a.pmp||0)) * a.qty;
-}
-function getInvested(a) { return (a.pmp||0) * a.qty; }
-function getPnL(a) {
-  const p = getMarketPrice(a);
-  if (p===undefined||!a.pmp) return null;
-  return (p - a.pmp) * a.qty;
-}
-function eurToUsd(eur) { return eur / usdEur; }
+const fE=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+const fE2=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const fU=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
+const fU2=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const ini=s=>(s||'??').substring(0,2).toUpperCase();
+function showNotif(msg){const el=document.getElementById('notif');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
+function getMarketPrice(a){if(a.type==='crypto'&&a.cgId) return prices['cg_'+a.cgId];if(a.type==='bourse'&&a.yahooTicker) return prices['yh_'+a.yahooTicker];return undefined;}
+function getAssetValue(a){const p=getMarketPrice(a);return(p!==undefined?p:(a.pmp||0))*a.qty;}
+function getInvested(a){return(a.pmp||0)*a.qty;}
+function getPnL(a){const p=getMarketPrice(a);if(p===undefined||!a.pmp) return null;return(p-a.pmp)*a.qty;}
+function eurToUsd(e){return e/usdEur;}
 
 // ── NAVIGATION ────────────────────────────────────────────────────────────────
-function showTab(tab) {
+function showTab(tab){
+  currentTab=tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
-  ['dashboard','ajouter','assets','strategie'].forEach((t,i)=>{
-    if(t===tab) document.querySelectorAll('.tab')[i].classList.add('active');
-  });
+  ['dashboard','ajouter','assets','strategie'].forEach((t,i)=>{if(t===tab) document.querySelectorAll('.tab')[i].classList.add('active');});
   if(tab==='dashboard') refreshDashboard();
   if(tab==='assets') renderAssets();
   if(tab==='strategie') renderStrategie();
 }
 
 // ── RECHERCHE ─────────────────────────────────────────────────────────────────
-function onSearchInput(val) {
+function onSearchInput(val){
   clearTimeout(searchTimeout);
-  const q = val.trim().toLowerCase();
+  const q=val.trim().toLowerCase();
   document.getElementById('custom-ticker-section').style.display='none';
   if(q.length<1){closeResults();return;}
-  searchTimeout = setTimeout(()=>doSearch(q), 120);
+  searchTimeout=setTimeout(()=>doSearch(q),120);
 }
 
-function doSearch(q) {
-  const seen = new Set();
-  const cryptos = CRYPTO_DB.filter(c=>{
-    const m=c.ticker.toLowerCase().includes(q)||c.name.toLowerCase().includes(q);
-    if(m&&!seen.has(c.ticker)){seen.add(c.ticker);return true;}
-    return false;
-  }).slice(0,5).map(c=>({...c,type:'crypto',yahooTicker:''}));
-
+function doSearch(q){
+  const seen=new Set();
+  const cryptos=CRYPTO_DB.filter(c=>{const m=c.ticker.toLowerCase().includes(q)||c.name.toLowerCase().includes(q);if(m&&!seen.has(c.ticker)){seen.add(c.ticker);return true;}return false;}).slice(0,5).map(c=>({...c,type:'crypto',yahooTicker:''}));
   const allStocks=[...customDb.map(c=>({...c,isCustom:true})),...STOCKS_DB];
-  const stocks=allStocks.filter(s=>
-    s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)
-  ).slice(0,6).map(s=>({...s,type:'bourse',cgId:'',yahooTicker:s.ticker}));
-
+  const stocks=allStocks.filter(s=>s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)).slice(0,8).map(s=>({...s,type:'bourse',cgId:'',yahooTicker:s.ticker}));
   const all=[...cryptos,...stocks];
   if(!all.length){
-    document.getElementById('search-results').innerHTML='<div class="sempty">Aucun résultat — essaie le ticker Yahoo Finance</div>';
+    document.getElementById('search-results').innerHTML='<div class="sempty">Aucun résultat — utilise le formulaire ci-dessous</div>';
     document.getElementById('search-results').classList.add('open');
     document.getElementById('search-results')._items=[];
     document.getElementById('custom-ticker-section').style.display='block';
@@ -586,86 +521,53 @@ function doSearch(q) {
   renderResults(all);
 }
 
-function closeResults(){
-  const el=document.getElementById('search-results');
-  el.classList.remove('open');
-  el._items=[];
-}
+function closeResults(){const el=document.getElementById('search-results');el.classList.remove('open');el._items=[];}
 
 function renderResults(items){
-  const el=document.getElementById('search-results');
-  el._items=items;
+  const el=document.getElementById('search-results');el._items=items;
   const cryptos=items.filter(i=>i.type==='crypto');
   const stocks=items.filter(i=>i.type==='bourse');
   let html='';
-  if(cryptos.length){
-    html+='<div class="sh">Cryptos</div>';
-    html+=cryptos.map((item,i)=>`
-      <div class="sri" onclick="selectAsset(${i})">
-        <div class="ai" style="background:${item.color||'#888'}">${ini(item.ticker)}</div>
-        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}</div></div>
-        <span class="badge badge-c">Crypto</span>
-      </div>`).join('');
-  }
+  if(cryptos.length){html+='<div class="sh">Cryptos</div>';html+=cryptos.map((item,i)=>`<div class="sri" onclick="selectAsset(${i})"><div class="ai" style="background:${item.color||'#888'}">${ini(item.ticker)}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}</div></div><span class="badge badge-c">Crypto</span></div>`).join('');}
   if(stocks.length){
     html+='<div class="sh">Bourse &amp; ETF</div>';
-    stocks.forEach((item,j)=>{
-      const i=cryptos.length+j;
-      html+=`<div class="sri" onclick="selectAsset(${i})">
-        <div class="ai" style="background:${item.color||'#888'}">${ini(item.name||item.ticker)}</div>
-        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}${item.isCustom?' · custom':''}</div></div>
-        <span class="badge badge-b">Bourse</span>
-      </div>`;
-    });
+    stocks.forEach((item,j)=>{const i=cryptos.length+j;html+=`<div class="sri" onclick="selectAsset(${i})"><div class="ai" style="background:${item.color||'#888'}">${ini(item.name||item.ticker)}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${item.name}</div><div style="font-size:11px;color:var(--text3)">${item.ticker}${item.isCustom?' · custom':''}</div></div><span class="badge badge-b">Bourse</span></div>`;});
   }
-  el.innerHTML=html;
-  el.classList.add('open');
+  el.innerHTML=html;el.classList.add('open');
 }
 
 function selectAsset(i){
   const items=document.getElementById('search-results')._items||[];
   if(!items[i]) return;
-  selectedAsset=items[i];
-  closeResults();
+  selectedAsset=items[i];closeResults();
   document.getElementById('search-input').value='';
   document.getElementById('selected-icon').textContent=ini(selectedAsset.ticker);
   document.getElementById('selected-icon').style.background=selectedAsset.color||'#888';
   document.getElementById('selected-name').textContent=selectedAsset.name;
-  document.getElementById('selected-sub').textContent=
-    selectedAsset.ticker+' · '+(selectedAsset.type==='crypto'?'Crypto':'Bourse / ETF');
+  document.getElementById('selected-sub').textContent=selectedAsset.ticker+' · '+(selectedAsset.type==='crypto'?'Crypto':'Bourse / ETF');
   document.getElementById('selected-asset').classList.add('visible');
   document.getElementById('form-details').style.display='block';
   document.getElementById('input-platform').value=selectedAsset.type==='bourse'?'Degiro':'Binance';
 }
 
-function clearSelection(){
-  selectedAsset=null;
-  document.getElementById('selected-asset').classList.remove('visible');
-  document.getElementById('form-details').style.display='none';
-  document.getElementById('search-input').value='';
-}
+function clearSelection(){selectedAsset=null;document.getElementById('selected-asset').classList.remove('visible');document.getElementById('form-details').style.display='none';document.getElementById('search-input').value='';}
 
-document.addEventListener('click',e=>{
-  if(!e.target.closest('.sw')) closeResults();
-});
+document.addEventListener('click',e=>{if(!e.target.closest('.sw')) closeResults();});
 
 // ── TICKER CUSTOM ─────────────────────────────────────────────────────────────
 function addCustomToDb(){
   const ticker=document.getElementById('custom-ticker').value.trim().toUpperCase();
-  const name=document.getElementById('custom-name').value.trim();
+  const name=document.getElementById('custom-name').value.trim()||ticker;
   const type=document.getElementById('custom-type').value;
-  if(!ticker||!name){showNotif('Ticker et nom requis');return;}
+  if(!ticker){showNotif('Ticker requis');return;}
   if(customDb.find(c=>c.ticker===ticker)){showNotif('Déjà dans ta base');return;}
-  const colors=['#E84142','#0054F9','#8247E5','#F7931A','#00C08B','#FF0420','#D4AF37'];
+  const colors=['#E84142','#0054F9','#8247E5','#F7931A','#00C08B','#FF0420','#D4AF37','#FF6B00'];
   const color=colors[customDb.length%colors.length];
-  // Pour les actions bourse, yahooTicker = ticker exact saisi
   const entry={ticker,name,color,type,yahooTicker:type==='bourse'?ticker:'',cgId:type==='crypto'?ticker.toLowerCase():''};
   customDb.push(entry);
-  showNotif(name+' ajouté à ta base !');
-  document.getElementById('custom-ticker').value='';
-  document.getElementById('custom-name').value='';
+  showNotif('✓ '+name+' ajouté à ta base !');
+  document.getElementById('custom-ticker').value='';document.getElementById('custom-name').value='';
   document.getElementById('custom-ticker-section').style.display='none';
-  // Auto-sélection
   selectedAsset={...entry};
   document.getElementById('selected-icon').textContent=ini(ticker);
   document.getElementById('selected-icon').style.background=color;
@@ -683,54 +585,31 @@ function addAsset(){
   const pmp=parseFloat(document.getElementById('input-pmp').value)||0;
   const platform=document.getElementById('input-platform').value;
   if(!qty||isNaN(qty)||qty<=0){showNotif('Quantité invalide');return;}
-  assets.push({
-    ticker:selectedAsset.ticker,
-    name:selectedAsset.name,
-    color:selectedAsset.color||'#888',
-    cgId:selectedAsset.cgId||'',
-    yahooTicker:selectedAsset.yahooTicker||selectedAsset.ticker,
-    type:selectedAsset.type,
-    platform,qty,pmp,
-    added:new Date().toISOString()
-  });
-  showNotif(selectedAsset.name+' ajouté !');
+  assets.push({ticker:selectedAsset.ticker,name:selectedAsset.name,color:selectedAsset.color||'#888',cgId:selectedAsset.cgId||'',yahooTicker:selectedAsset.yahooTicker||selectedAsset.ticker,type:selectedAsset.type,platform,qty,pmp,added:new Date().toISOString()});
+  showNotif('✓ '+selectedAsset.name+' ajouté !');
   clearSelection();
-  document.getElementById('input-qty').value='';
-  document.getElementById('input-pmp').value='';
+  document.getElementById('input-qty').value='';document.getElementById('input-pmp').value='';
   showTab('dashboard');
 }
 
-// ── FETCH PRIX CRYPTO (CoinGecko) ─────────────────────────────────────────────
+// ── FETCH CRYPTO ──────────────────────────────────────────────────────────────
 async function fetchCryptoPrices(){
   const ca=assets.filter(a=>a.type==='crypto'&&a.cgId);
   if(!ca.length) return false;
-  // On récupère aussi le taux USD/EUR
   const ids=[...new Set(ca.map(a=>a.cgId)),'usd'].join(',');
   try{
-    const ctrl=new AbortController();
-    setTimeout(()=>ctrl.abort(),7000);
-    const res=await fetch(
-      'https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=eur,usd',
-      {signal:ctrl.signal}
-    );
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),7000);
+    const res=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=eur,usd',{signal:ctrl.signal});
     if(!res.ok) return false;
     const data=await res.json();
-    // Taux EUR/USD depuis la réponse
-    if(data['usd']&&data['usd'].usd&&data['usd'].eur){
-      usdEur=data['usd'].eur/data['usd'].usd; // = EUR per 1 USD
-    }
+    if(data['usd']&&data['usd'].usd&&data['usd'].eur) usdEur=data['usd'].eur/data['usd'].usd;
     let got=false;
-    ca.forEach(a=>{
-      if(data[a.cgId]&&data[a.cgId].eur!==undefined){
-        prices['cg_'+a.cgId]=data[a.cgId].eur;
-        got=true;
-      }
-    });
+    ca.forEach(a=>{if(data[a.cgId]&&data[a.cgId].eur!==undefined){prices['cg_'+a.cgId]=data[a.cgId].eur;got=true;}});
     return got;
   }catch(e){return false;}
 }
 
-// ── FETCH PRIX ACTIONS (Yahoo Finance via proxy) ──────────────────────────────
+// ── FETCH ACTIONS ─────────────────────────────────────────────────────────────
 async function fetchStockPrices(){
   const sa=assets.filter(a=>a.type==='bourse'&&a.yahooTicker);
   if(!sa.length) return false;
@@ -740,83 +619,75 @@ async function fetchStockPrices(){
     try{
       const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=1d`;
       const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-      const ctrl=new AbortController();
-      setTimeout(()=>ctrl.abort(),10000);
+      const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),10000);
       const res=await fetch(proxy,{signal:ctrl.signal});
       if(!res.ok) return;
       const json=await res.json();
-      const contents=JSON.parse(json.contents);
-      const meta=contents?.chart?.result?.[0]?.meta;
+      const meta=JSON.parse(json.contents)?.chart?.result?.[0]?.meta;
       if(meta&&meta.regularMarketPrice){
         let price=meta.regularMarketPrice;
-        const currency=(meta.currency||'EUR').toUpperCase();
-        // Conversion vers EUR
-        if(currency==='USD') price=price*usdEur;
-        else if(currency==='GBP') price=price*1.16; // GBP→EUR approx
-        else if(currency==='GBX'||currency==='GBp') price=price*0.0116; // pence→EUR
-        else if(currency==='CHF') price=price*1.06; // CHF→EUR approx
-        prices['yh_'+ticker]=price;
-        got=true;
+        const cur=(meta.currency||'EUR').toUpperCase();
+        if(cur==='USD') price=price*usdEur;
+        else if(cur==='GBP') price=price*1.16;
+        else if(cur==='GBX'||cur==='GBp') price=price*0.0116;
+        else if(cur==='CHF') price=price*1.06;
+        prices['yh_'+ticker]=price;got=true;
       }
     }catch(e){}
   }));
   return got;
 }
 
-// ── REFRESH MANUEL ────────────────────────────────────────────────────────────
-let isRefreshing=false;
-async function manualRefresh(){
+// ── REFRESH ───────────────────────────────────────────────────────────────────
+async function manualRefresh(target){
   if(isRefreshing) return;
   isRefreshing=true;
-  const btn=document.getElementById('refresh-btn');
-  btn.classList.add('spinning');
-  btn.textContent='↻';
-  await refreshDashboard(true);
-  btn.classList.remove('spinning');
-  btn.textContent='↻ Actualiser';
+  const iconId='refresh-icon-'+(target==='assets'?'assets':'dash');
+  const btnId='refresh-btn-'+(target==='assets'?'assets':'dash');
+  const iconEl=document.getElementById(iconId);
+  if(iconEl) iconEl.classList.add('spinning');
+  if(target==='assets'){
+    const[c,s]=await Promise.all([fetchCryptoPrices(),fetchStockPrices()]);
+    renderAssets();
+    // Mettre à jour le statut sur Assets
+    const tag=document.getElementById('assets-price-tag');
+    const dot=document.getElementById('assets-prix-dot');
+    const status=document.getElementById('assets-prix-status');
+    if(tag&&dot&&status){
+      tag.style.display='flex';
+      dot.className=(c||s)?'live-dot':'offline-dot';
+      const now=new Date();
+      status.textContent=(c||s)?'Mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Hors ligne';
+    }
+  } else {
+    await refreshDashboard();
+  }
+  if(iconEl) iconEl.classList.remove('spinning');
   isRefreshing=false;
 }
 
 // ── DASHBOARD ─────────────────────────────────────────────────────────────────
-async function refreshDashboard(force=false){
+async function refreshDashboard(){
   if(!assets.length){
-    ['total-val','total-bourse','total-crypto','pnl-eur','total-invested'].forEach(id=>{
-      const el=document.getElementById(id);
-      if(el) el.textContent='0 €';
-    });
-    document.getElementById('pct-crypto').textContent='—';
-    document.getElementById('pct-bourse').textContent='—';
-    document.getElementById('pnl-pct').textContent='—';
+    ['total-val','total-bourse','total-crypto','pnl-eur','total-invested'].forEach(id=>{const el=document.getElementById(id);if(el) el.textContent='0 €';});
+    ['pct-crypto','pct-bourse','pnl-pct','total-val-usd','total-invested-usd'].forEach(id=>{const el=document.getElementById(id);if(el) el.textContent='—';});
     document.getElementById('platform-list').innerHTML='';
     document.getElementById('offline-banner').style.display='none';
-    document.getElementById('prix-status').textContent='Aucun asset enregistré';
-    renderCharts({},{});
-    return;
+    document.getElementById('prix-status').textContent='Aucun asset';
+    renderCharts({},{});return;
   }
+  document.getElementById('prix-status').textContent='Chargement...';
+  const[cOk,sOk]=await Promise.all([fetchCryptoPrices(),fetchStockPrices()]);
+  const ok=cOk||sOk;
+  document.getElementById('offline-banner').style.display=ok?'none':'block';
+  document.getElementById('prix-dot').className=ok?'live-dot':'offline-dot';
+  const now=new Date();
+  document.getElementById('prix-status').textContent=ok?'Mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'Hors ligne — valeurs sur prix d\'achat';
 
-  document.getElementById('prix-status').textContent='Chargement des prix...';
-  const[cryptoOk,stockOk]=await Promise.all([fetchCryptoPrices(),fetchStockPrices()]);
-  const anyPrices=cryptoOk||stockOk;
-
-  if(!anyPrices){
-    document.getElementById('offline-banner').style.display='block';
-    document.getElementById('prix-dot').className='offline-dot';
-    document.getElementById('prix-status').textContent='Hors ligne — valeurs sur prix d\'achat';
-  } else {
-    document.getElementById('offline-banner').style.display='none';
-    document.getElementById('prix-dot').className='live-dot';
-    const now=new Date();
-    document.getElementById('prix-status').textContent=
-      'Mis à jour à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  }
-
-  // Calculs globaux
   let totalCrypto=0,totalBourse=0,totalInvested=0,totalPnL=0,pnlKnown=true;
   const byPlatform={};
   assets.forEach(a=>{
-    const val=getAssetValue(a);
-    const inv=getInvested(a);
-    const pnl=getPnL(a);
+    const val=getAssetValue(a),inv=getInvested(a),pnl=getPnL(a);
     if(a.type==='crypto') totalCrypto+=val; else totalBourse+=val;
     totalInvested+=inv;
     if(pnl!==null) totalPnL+=pnl; else pnlKnown=false;
@@ -825,7 +696,6 @@ async function refreshDashboard(force=false){
   const total=totalCrypto+totalBourse;
   const pnlPct=totalInvested>0?(totalPnL/totalInvested*100):0;
 
-  // Affichage total
   document.getElementById('total-val').textContent=fE(total);
   document.getElementById('total-val-usd').textContent=fU(eurToUsd(total));
   document.getElementById('total-invested').textContent=fE(totalInvested);
@@ -835,124 +705,75 @@ async function refreshDashboard(force=false){
   document.getElementById('pct-crypto').textContent=total?((totalCrypto/total)*100).toFixed(1)+' % du total':'—';
   document.getElementById('pct-bourse').textContent=total?((totalBourse/total)*100).toFixed(1)+' % du total':'—';
 
-  // P/L global
   const pnlEl=document.getElementById('pnl-eur');
   const pnlPctEl=document.getElementById('pnl-pct');
   const mcPnl=document.getElementById('mc-pnl');
   if(pnlKnown&&totalInvested>0){
     const isPos=totalPnL>=0;
-    pnlEl.textContent=(isPos?'+':'')+fE(totalPnL);
-    pnlEl.className='mv '+(isPos?'pos':'neg');
-    pnlPctEl.textContent=(isPos?'+':'')+pnlPct.toFixed(2)+' %';
-    pnlPctEl.className='ms '+(isPos?'pos':'neg');
+    pnlEl.textContent=(isPos?'+':'')+fE(totalPnL);pnlEl.className='mv '+(isPos?'pos':'neg');
+    pnlPctEl.textContent=(isPos?'+':'')+pnlPct.toFixed(2)+' %';pnlPctEl.className='ms '+(isPos?'pos':'neg');
     mcPnl.className='mc '+(isPos?'pos':'neg');
   } else {
-    pnlEl.textContent='—';
-    pnlEl.className='mv';
-    pnlPctEl.textContent='Prix achat manquants';
-    pnlPctEl.className='ms';
+    pnlEl.textContent='—';pnlEl.className='mv';
+    pnlPctEl.textContent='Renseigne les prix d\'achat';pnlPctEl.className='ms';
     mcPnl.className='mc';
   }
 
-  const now=new Date();
-  document.getElementById('last-update').textContent=
-    now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-
+  document.getElementById('last-update').textContent=now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   renderCharts(byPlatform,{crypto:totalCrypto,bourse:totalBourse});
   renderPlatformList(byPlatform,total);
 }
 
 // ── GRAPHIQUES ────────────────────────────────────────────────────────────────
 function renderCharts(byPlatform,byType){
-  const pLabels=Object.keys(byPlatform);
-  const pData=pLabels.map(k=>Math.round(byPlatform[k]));
-  const pColors=pLabels.map(k=>PLATFORM_COLORS[k]||'#888');
+  const pLabels=Object.keys(byPlatform),pData=pLabels.map(k=>Math.round(byPlatform[k])),pColors=pLabels.map(k=>PLATFORM_COLORS[k]||'#888');
   if(chartPlatform){chartPlatform.destroy();chartPlatform=null;}
   if(pLabels.length){
-    document.getElementById('legend-platform').innerHTML=pLabels.map((l,i)=>
-      `<div class="legend-item"><span class="legend-dot" style="background:${pColors[i]}"></span>${l}</div>`
-    ).join('');
-    chartPlatform=new Chart(document.getElementById('chartPlatform'),{
-      type:'doughnut',
-      data:{labels:pLabels,datasets:[{data:pData,backgroundColor:pColors,borderWidth:3,borderColor:darkMode?'#1a1a1f':'#fff'}]},
-      options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)}}}}
-    });
+    document.getElementById('legend-platform').innerHTML=pLabels.map((l,i)=>`<div class="legend-item"><span class="legend-dot" style="background:${pColors[i]}"></span>${l}</div>`).join('');
+    chartPlatform=new Chart(document.getElementById('chartPlatform'),{type:'doughnut',data:{labels:pLabels,datasets:[{data:pData,backgroundColor:pColors,borderWidth:3,borderColor:darkMode?'#1a1a1f':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)}}}}});
   }
   if(chartType){chartType.destroy();chartType=null;}
-  document.getElementById('legend-type').innerHTML=
-    `<div class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Crypto</div>
-     <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Bourse / ETF</div>`;
-  chartType=new Chart(document.getElementById('chartType'),{
-    type:'doughnut',
-    data:{labels:['Crypto','Bourse'],datasets:[{
-      data:[Math.round(byType.crypto||0),Math.round(byType.bourse||0)],
-      backgroundColor:['#1D9E75','#378ADD'],borderWidth:3,borderColor:darkMode?'#1a1a1f':'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)}}}}
-  });
+  document.getElementById('legend-type').innerHTML=`<div class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Crypto</div><div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Bourse / ETF</div>`;
+  chartType=new Chart(document.getElementById('chartType'),{type:'doughnut',data:{labels:['Crypto','Bourse'],datasets:[{data:[Math.round(byType.crypto||0),Math.round(byType.bourse||0)],backgroundColor:['#1D9E75','#378ADD'],borderWidth:3,borderColor:darkMode?'#1a1a1f':'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fE(c.raw)}}}}});
 }
 
 function renderPlatformList(byPlatform,total){
   const sorted=Object.entries(byPlatform).sort((a,b)=>b[1]-a[1]);
   document.getElementById('platform-list').innerHTML=sorted.map(([p,v])=>{
-    const pct=total?((v/total)*100).toFixed(1):0;
-    const col=PLATFORM_COLORS[p]||'#888';
-    const badge=PLATFORM_TYPE[p]==='crypto'
-      ?'<span class="badge badge-c">Crypto</span>'
-      :'<span class="badge badge-b">Bourse</span>';
-    return `<div class="prow">
-      <div class="picon" style="background:${col}25;color:${col}">${p.substring(0,2).toUpperCase()}</div>
-      <div style="flex:1">
-        <div style="font-size:13px;font-weight:600;color:var(--text)">${p}</div>
-        <div style="margin-top:2px">${badge}</div>
-        <div class="bar-fill" style="background:${col};width:${Math.min(parseFloat(pct),100)}%"></div>
-      </div>
-      <div>
-        <div style="font-size:13px;font-weight:600;color:var(--text);text-align:right">${fE(v)}</div>
-        <div style="font-size:11px;color:var(--text3);text-align:right">${fU(eurToUsd(v))}</div>
-        <div style="font-size:11px;color:var(--text3);text-align:right">${pct} %</div>
-      </div>
-    </div>`;
+    const pct=total?((v/total)*100).toFixed(1):0,col=PLATFORM_COLORS[p]||'#888';
+    const badge=PLATFORM_TYPE[p]==='crypto'?'<span class="badge badge-c">Crypto</span>':'<span class="badge badge-b">Bourse</span>';
+    return `<div class="prow"><div class="picon" style="background:${col}25;color:${col}">${p.substring(0,2).toUpperCase()}</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text)">${p}</div><div style="margin-top:2px">${badge}</div><div class="bar-fill" style="background:${col};width:${Math.min(parseFloat(pct),100)}%"></div></div><div><div style="font-size:13px;font-weight:600;color:var(--text);text-align:right">${fE(v)}</div><div style="font-size:11px;color:var(--text3);text-align:right">${fU(eurToUsd(v))}</div><div style="font-size:11px;color:var(--text3);text-align:right">${pct} %</div></div></div>`;
   }).join('');
 }
 
-// ── ASSETS LIST ───────────────────────────────────────────────────────────────
+// ── ASSETS ────────────────────────────────────────────────────────────────────
 function renderAssets(){
   const el=document.getElementById('asset-list-container');
-  if(!assets.length){el.innerHTML='<div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>';return;}
-
+  if(!assets.length){el.innerHTML='<div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>';document.getElementById('assets-summary').textContent='';return;}
   const totalVal=assets.reduce((s,a)=>s+getAssetValue(a),0);
   document.getElementById('assets-summary').textContent=assets.length+' position'+(assets.length>1?'s':'')+' · '+fE(totalVal);
-
   el.innerHTML=assets.map((a,i)=>{
-    const mp=getMarketPrice(a);
-    const val=getAssetValue(a);
-    const pnl=getPnL(a);
-    const badge=a.type==='crypto'
-      ?'<span class="badge badge-c">Crypto</span>'
-      :'<span class="badge badge-b">Bourse</span>';
-
-    // Badge prix
+    const mp=getMarketPrice(a),val=getAssetValue(a),pnl=getPnL(a);
+    const badge=a.type==='crypto'?'<span class="badge badge-c">Crypto</span>':'<span class="badge badge-b">Bourse</span>';
+    // Badge prix avec source visible
     let priceBadge='';
     if(mp!==undefined){
-      priceBadge=`<span class="price-badge live">● LIVE ${fE2(mp)} / ${fU2(eurToUsd(mp))}</span>`;
+      const src=a.type==='crypto'?'CoinGecko':'Yahoo Finance';
+      priceBadge=`<span class="price-badge live">● LIVE ${fE2(mp)} / ${fU2(eurToUsd(mp))} · ${src}</span>`;
     } else if(a.pmp){
-      priceBadge=`<span class="price-badge estimated">estimé ${fE2(a.pmp)}</span>`;
+      priceBadge=`<span class="price-badge estimated">estimé ${fE2(a.pmp)} — actualise pour le prix marché</span>`;
     } else {
-      priceBadge=`<span class="price-badge offline">prix manquant</span>`;
+      priceBadge=`<span class="price-badge offline">prix manquant — ajoute un prix d'achat</span>`;
     }
-
+    const inv=getInvested(a);
     const pnlStr=pnl!==null
-      ?`<span style="color:${pnl>=0?'var(--green)':'var(--red)'};font-weight:600;">${pnl>=0?'+':''}${fE(pnl)} (${((pnl/getInvested(a))*100).toFixed(1)}%)</span>`
-      :'<span style="color:var(--text3)">P/L —</span>';
-
+      ?`<span style="color:${pnl>=0?'var(--green)':'var(--red)'};font-weight:600;">${pnl>=0?'+':''}${fE(pnl)} (${inv>0?((pnl/inv)*100).toFixed(1):'—'}%)</span>`
+      :'<span style="color:var(--text3)">P/L — (renseigne prix achat)</span>';
     return `<div class="asset-row">
       <div class="ai-lg" style="background:${a.color||'#888'}">${ini(a.ticker)}</div>
       <div style="flex:1;min-width:0;">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span style="font-size:13px;font-weight:700;color:var(--text)">${a.ticker}</span>
-          ${badge}
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <span style="font-size:13px;font-weight:700;color:var(--text)">${a.ticker}</span>${badge}
         </div>
         <div style="font-size:11px;color:var(--text3);margin-top:1px">${a.name}</div>
         <div style="font-size:11px;color:var(--text3)">${a.platform} · ${a.qty} unités</div>
@@ -962,103 +783,53 @@ function renderAssets(){
       <div style="text-align:right;flex-shrink:0;margin-left:8px;">
         <div style="font-size:14px;font-weight:700;color:var(--text)">${fE(val)}</div>
         <div style="font-size:11px;color:var(--text3)">${fU(eurToUsd(val))}</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:6px;">
-          <button class="btn-d" onclick="removeAsset(${i})">Suppr.</button>
-        </div>
+        <div style="margin-top:6px;"><button class="btn-d" onclick="removeAsset(${i})">Suppr.</button></div>
       </div>
     </div>`;
   }).join('');
 }
 
-function removeAsset(i){
-  const name=assets[i].name;
-  assets.splice(i,1);
-  renderAssets();
-  showNotif(name+' supprimé');
-}
+function removeAsset(i){const name=assets[i].name;assets.splice(i,1);renderAssets();showNotif(name+' supprimé');}
 
-// ── STRATEGIE ─────────────────────────────────────────────────────────────────
+// ── STRATÉGIE ─────────────────────────────────────────────────────────────────
 function renderStrategie(){
   const el=document.getElementById('strat-content');
-  if(!assets.length){el.innerHTML='<div class="empty">Ajoute des assets pour voir l\'analyse.</div>';return;}
+  if(!assets.length){el.innerHTML='<div class="empty">Ajoute des assets.</div>';return;}
   const total=assets.reduce((s,a)=>s+getAssetValue(a),0);
   const totalCrypto=assets.filter(a=>a.type==='crypto').reduce((s,a)=>s+getAssetValue(a),0);
   const totalBourse=total-totalCrypto;
-  const pctCrypto=total?totalCrypto/total*100:0;
-  const pctBourse=total?totalBourse/total*100:0;
-  const nbPlatform=new Set(assets.map(a=>a.platform)).size;
-  const nbTickers=new Set(assets.map(a=>a.ticker)).size;
-  // Top positions
-  const sorted=[...assets].sort((a,b)=>getAssetValue(b)-getAssetValue(a));
-  const topPositions=sorted.slice(0,5);
+  const pctCrypto=total?totalCrypto/total*100:0,pctBourse=total?totalBourse/total*100:0;
+  const nbPlatform=new Set(assets.map(a=>a.platform)).size,nbTickers=new Set(assets.map(a=>a.ticker)).size;
+  const sorted=[...assets].sort((a,b)=>getAssetValue(b)-getAssetValue(a)).slice(0,5);
   let conseil='';
-  if(pctCrypto>80) conseil=`Exposition crypto très élevée (${pctCrypto.toFixed(0)}%). Envisage d'augmenter la part bourse/ETF pour équilibrer le risque.`;
-  else if(pctBourse>80) conseil=`Exposition bourse élevée (${pctBourse.toFixed(0)}%). Une part crypto peut diversifier ton portefeuille.`;
+  if(pctCrypto>80) conseil=`Exposition crypto très élevée (${pctCrypto.toFixed(0)}%). Envisage d'augmenter la part bourse/ETF.`;
+  else if(pctBourse>80) conseil=`Exposition bourse élevée (${pctBourse.toFixed(0)}%). Une part crypto peut diversifier.`;
   else if(nbTickers<3) conseil=`Peu d'assets (${nbTickers}). Diversifier davantage réduirait le risque de concentration.`;
-  else conseil=`Bonne répartition générale. Continue à surveiller et rééquilibre si une classe dépasse 80 % du total.`;
-
+  else conseil=`Bonne répartition. Surveille et rééquilibre si une classe dépasse 80 % du total.`;
   el.innerHTML=`
-    <div class="sc">
-      <div class="sl">Exposition crypto</div>
-      <div class="sv">${pctCrypto.toFixed(1)} %</div>
-      <div class="pb"><div class="pf" style="width:${Math.min(pctCrypto,100)}%;background:var(--green)"></div></div>
-    </div>
-    <div class="sc">
-      <div class="sl">Exposition bourse / ETF</div>
-      <div class="sv">${pctBourse.toFixed(1)} %</div>
-      <div class="pb"><div class="pf" style="width:${Math.min(pctBourse,100)}%;background:var(--blue)"></div></div>
-    </div>
+    <div class="sc"><div class="sl">Exposition crypto</div><div class="sv">${pctCrypto.toFixed(1)} %</div><div class="pb"><div class="pf" style="width:${Math.min(pctCrypto,100)}%;background:var(--green)"></div></div></div>
+    <div class="sc"><div class="sl">Exposition bourse / ETF</div><div class="sv">${pctBourse.toFixed(1)} %</div><div class="pb"><div class="pf" style="width:${Math.min(pctBourse,100)}%;background:var(--blue)"></div></div></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;">
       <div class="sc"><div class="sl">Plateformes</div><div class="sv">${nbPlatform}</div></div>
       <div class="sc"><div class="sl">Assets distincts</div><div class="sv">${nbTickers}</div></div>
     </div>
-    <div class="sc">
-      <div class="sl" style="margin-bottom:8px;">Top positions</div>
-      ${topPositions.map(a=>{
-        const val=getAssetValue(a);
-        const pct=total?(val/total*100).toFixed(1):0;
-        return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-          <div class="ai" style="background:${a.color||'#888'};width:22px;height:22px;font-size:8px;">${ini(a.ticker)}</div>
-          <div style="flex:1;font-size:13px;color:var(--text)">${a.ticker}</div>
-          <div style="font-size:12px;color:var(--text2)">${fE(val)}</div>
-          <div style="font-size:11px;color:var(--text3);min-width:34px;text-align:right">${pct}%</div>
-        </div>`;
-      }).join('')}
+    <div class="sc"><div class="sl" style="margin-bottom:8px">Top positions</div>
+      ${sorted.map(a=>{const v=getAssetValue(a),pct=total?(v/total*100).toFixed(1):0;return`<div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;"><div class="ai" style="background:${a.color||'#888'};width:22px;height:22px;font-size:8px;">${ini(a.ticker)}</div><div style="flex:1;font-size:13px;color:var(--text)">${a.ticker} <span style="font-size:11px;color:var(--text3)">${a.name}</span></div><div style="font-size:12px;color:var(--text2)">${fE(v)}</div><div style="font-size:11px;color:var(--text3);min-width:34px;text-align:right">${pct}%</div></div>`;}).join('')}
     </div>
-    <div class="conseil">
-      <div class="cl">Analyse automatique</div>
-      <div class="ct">${conseil}</div>
-    </div>`;
+    <div class="conseil"><div class="cl">Analyse automatique</div><div class="ct">${conseil}</div></div>`;
 }
 
 // ── EXPORT / IMPORT ───────────────────────────────────────────────────────────
 function exportJSON(){
   if(!assets.length){showNotif('Aucune donnée');return;}
   const blob=new Blob([JSON.stringify({assets,customDb,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='portfolio_'+new Date().toISOString().slice(0,10)+'.json';
-  a.click();
-  showNotif('Export téléchargé !');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='portfolio_'+new Date().toISOString().slice(0,10)+'.json';a.click();showNotif('Export téléchargé !');
 }
-
 function importJSON(input){
-  const file=input.files[0];
-  if(!file) return;
+  const file=input.files[0];if(!file) return;
   const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const data=JSON.parse(e.target.result);
-      if(data.assets&&Array.isArray(data.assets)){
-        assets=data.assets;
-        if(data.customDb&&Array.isArray(data.customDb)) customDb=data.customDb;
-        showNotif(assets.length+' assets importés !');
-        showTab('dashboard');
-      } else showNotif('Format invalide');
-    }catch(err){showNotif('Erreur import');}
-  };
-  reader.readAsText(file);
-  input.value='';
+  reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(data.assets&&Array.isArray(data.assets)){assets=data.assets;if(data.customDb&&Array.isArray(data.customDb)) customDb=data.customDb;showNotif(assets.length+' assets importés !');showTab('dashboard');}else showNotif('Format invalide');}catch(err){showNotif('Erreur import');}};
+  reader.readAsText(file);input.value='';
 }
 
 // ── DEMO ──────────────────────────────────────────────────────────────────────
@@ -1067,21 +838,15 @@ function loadDemo(){
     {ticker:'BTC',name:'Bitcoin',color:'#F7931A',cgId:'bitcoin',yahooTicker:'',type:'crypto',platform:'Binance',qty:0.05,pmp:35000,added:'2024-01-01'},
     {ticker:'ETH',name:'Ethereum',color:'#627EEA',cgId:'ethereum',yahooTicker:'',type:'crypto',platform:'Binance',qty:0.8,pmp:1800,added:'2024-01-01'},
     {ticker:'TAO',name:'Bittensor',color:'#666',cgId:'bittensor',yahooTicker:'',type:'crypto',platform:'Taostat',qty:4,pmp:200,added:'2024-01-01'},
+    {ticker:'RIOT',name:'Riot Platforms',color:'#FF4500',cgId:'',yahooTicker:'RIOT',type:'bourse',platform:'Degiro',qty:10,pmp:12,added:'2024-01-01'},
     {ticker:'CS.PA',name:'AXA',color:'#FF6200',cgId:'',yahooTicker:'CS.PA',type:'bourse',platform:'PEA',qty:20,pmp:28,added:'2024-01-01'},
     {ticker:'DSY.PA',name:'Dassault Systèmes',color:'#005386',cgId:'',yahooTicker:'DSY.PA',type:'bourse',platform:'Degiro',qty:5,pmp:38,added:'2024-01-01'},
-    {ticker:'AAPL',name:'Apple Inc.',color:'#555',cgId:'',yahooTicker:'AAPL',type:'bourse',platform:'TradeRepublic',qty:3,pmp:170,added:'2024-01-01'},
   ];
   prices={};
   showNotif('Données exemple chargées !');
   showTab('dashboard');
 }
-
-function clearAll(){
-  if(!confirm('Effacer toutes les données ?')) return;
-  assets=[];prices={};customDb=[];
-  showNotif('Données effacées');
-  showTab('dashboard');
-}
+function clearAll(){if(!confirm('Effacer toutes les données ?')) return;assets=[];prices={};customDb=[];showNotif('Données effacées');showTab('dashboard');}
 
 refreshDashboard();
 </script>

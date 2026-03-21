@@ -1260,7 +1260,7 @@ function importJSON(input){
         if(!ticker) return;
 
         // Cherche couleur dans la DB connue
-        const known=[...CRYPTO_DB,...BOURSE_DB,...customDb].find(d=>d.ticker===ticker);
+        const known=[...CRYPTO_DB,...STOCKS_DB,...customDb].find(d=>d.ticker===ticker);
         const color=a.color||known?.color||'#888';
         const cgId=a.coingeckoId||a.cgId||known?.cgId||ticker.toLowerCase();
         const yahooTicker=a.yahooTicker||known?.yahooTicker||'';

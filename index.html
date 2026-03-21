@@ -1124,8 +1124,14 @@ function showExchangeInfo(i, btn){
   if(!a.exchanges||!Object.keys(a.exchanges).length) return;
   const pop=document.createElement('div');
   pop.className='exch-popover';
-  const lines=Object.entries(a.exchanges).map(([ex,d])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:12px;"><span style="color:var(--text2)">${ex}</span><span style="color:var(--text)">${d.qty?.toFixed?.(6):d.qty} · PMP ${fPrice(d.pmp_usd,'USD')}</span></div>`).join('');
-  pop.innerHTML=`<div style="font-weight:600;font-size:12px;margin-bottom:6px;color:var(--text)">Détail exchanges</div>${lines}`;
+  const exRows=Object.entries(a.exchanges).map(([ex,d])=>{
+    const pUsd=fPrice(d.pmp_usd,'USD');
+    const qtyFmt=d.qty?(+d.qty).toFixed(6):'-';
+    return '<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:12px;">'
+      +'<span style="color:var(--text2)">'+ex+'</span>'
+      +'<span style="color:var(--text)">'+qtyFmt+' · PMP '+pUsd+'</span></div>';
+  }).join('');
+  pop.innerHTML='<div style="font-weight:600;font-size:12px;margin-bottom:6px;color:var(--text)">Détail exchanges</div>'+exRows;
   btn.parentNode.appendChild(pop);
   setTimeout(()=>document.addEventListener('click',function handler(){pop.remove();document.removeEventListener('click',handler);},{once:true}),50);
 }

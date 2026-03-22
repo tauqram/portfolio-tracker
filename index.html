@@ -139,6 +139,10 @@ select:focus,input:focus{border-color:var(--green);}
 .modal-actions .btn-d{flex:0 0 auto;padding:10px 16px;}
 /* POPOVER EXCHANGES */
 .exch-popover{position:absolute;z-index:200;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 4px 20px rgba(0,0,0,.25);min-width:220px;right:0;top:calc(100% + 4px);}
+/* SORT PILLS */
+.sort-pill{padding:4px 11px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--text3);font-size:11px;cursor:pointer;transition:all .15s;}
+.sort-pill.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;}
+.sort-pill:hover:not(.active){color:var(--text2);}
 </style>
 </head>
 <body>
@@ -358,9 +362,15 @@ select:focus,input:focus{border-color:var(--green);}
       <div class="section-title" style="margin-bottom:0">Tous les assets</div>
       <button class="refresh-btn" onclick="manualRefresh('assets')"><span id="ri-assets">↻</span> Actualiser</button>
     </div>
-    <div style="margin-bottom:10px;position:relative;">
+    <div style="margin-bottom:8px;position:relative;">
       <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;">🔍</span>
       <input type="text" id="asset-search" placeholder="Rechercher un asset…" oninput="renderAssets()" style="width:100%;padding:8px 10px 8px 32px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;box-sizing:border-box;"/>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+      <button class="sort-pill active" onclick="setSort('value')" id="sort-value">💰 Valeur</button>
+      <button class="sort-pill" onclick="setSort('alpha')" id="sort-alpha">🔤 A→Z</button>
+      <button class="sort-pill" onclick="setSort('pnl')" id="sort-pnl">📈 P/L %</button>
+      <button class="sort-pill" onclick="setSort('invested')" id="sort-invested">💸 Investi</button>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div style="font-size:12px;color:var(--text3)" id="assets-summary"></div>
@@ -602,6 +612,7 @@ const STOCKS_DB=[
 // ─────────────────────────────────────────────────────────────────────────────
 let assets=[],prices={},usdEur=0.92,customDb=[],selectedAsset=null,searchTimeout=null;
 let mainChart=null,currentChartView='platforms',isRefreshing=false;
+let currentSort='value'; // valeur par défaut
 let twelveKey='';
 let inputPriceCurrency='EUR'; // devise saisie dans le formulaire
 
@@ -1158,19 +1169,44 @@ function showExchangeInfo(i, btn){
 // ─────────────────────────────────────────────────────────────────────────────
 // ASSETS LIST
 // ─────────────────────────────────────────────────────────────────────────────
+function setSort(s){
+  currentSort=s;
+  document.querySelectorAll('.sort-pill').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('sort-'+s);
+  if(el) el.classList.add('active');
+  renderAssets();
+}
+
+function sortAssets(arr){
+  const copy=[...arr];
+  switch(currentSort){
+    case 'alpha':  return copy.sort((a,b)=>a.ticker.localeCompare(b.ticker));
+    case 'pnl':    return copy.sort((a,b)=>{
+      const pa=getPnL(a),pb=getPnL(b),ia=getInvested(a),ib=getInvested(b);
+      const ra=pa!==null&&ia>0?pa/ia:-Infinity;
+      const rb=pb!==null&&ib>0?pb/ib:-Infinity;
+      return rb-ra;
+    });
+    case 'invested': return copy.sort((a,b)=>getInvested(b)-getInvested(a));
+    default:       return copy.sort((a,b)=>getAssetValue(b)-getAssetValue(a)); // value
+  }
+}
+
 function renderAssets(){
   const el=document.getElementById('asset-list-container');
   if(!assets.length){el.innerHTML='<div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>';document.getElementById('assets-summary').textContent='';return;}
   // Filtre recherche
   const q=(document.getElementById('asset-search')?.value||'').trim().toLowerCase();
-  const filtered=q?assets.filter((a,i)=>a.ticker.toLowerCase().includes(q)||a.name.toLowerCase().includes(q)):assets;
+  const filtered=q?assets.filter(a=>a.ticker.toLowerCase().includes(q)||a.name.toLowerCase().includes(q)):assets;
+  // Tri
+  const sorted=sortAssets(filtered);
   const totalVal=assets.reduce((s,a)=>s+getAssetValue(a),0);
   const filteredVal=filtered.reduce((s,a)=>s+getAssetValue(a),0);
   document.getElementById('assets-summary').textContent=
-    q?`${filtered.length}/${assets.length} assets · ${fE(filteredVal)}`
-    :assets.length+' position'+(assets.length>1?'s':'')+' · '+fE(totalVal);
-  if(!filtered.length){el.innerHTML='<div class="empty">Aucun résultat pour "'+q+'"</div>';return;}
-  el.innerHTML=filtered.map((a)=>{
+    q?`${filtered.length}/${assets.length} assets · ${fE2(filteredVal)}`
+    :assets.length+' position'+(assets.length>1?'s':'')+' · '+fE2(totalVal);
+  if(!sorted.length){el.innerHTML='<div class="empty">Aucun résultat pour "'+q+'"</div>';return;}
+  el.innerHTML=sorted.map((a)=>{
     const i=assets.indexOf(a);
     const mp=getMarketPrice(a),val=getAssetValue(a),pnl=getPnL(a),inv=getInvested(a);
     const badge=a.type==='crypto'?'<span class="badge badge-c">Crypto</span>':'<span class="badge badge-b">Bourse</span>';
@@ -1182,19 +1218,25 @@ function renderAssets(){
     else if(a.pmp) priceBadge=`<span class="price-badge estimated">estimé — actualise pour le prix marché</span>`;
     else priceBadge=`<span class="price-badge estimated">prix manquant</span>`;
     // P/L
-    const pnlStr=pnl!==null?`<span style="color:${pnl>=0?'var(--green)':'var(--red)'};font-weight:600;">${pnl>=0?'+':''}${fE(pnl)} (${inv>0?((pnl/inv)*100).toFixed(1):'—'}%)</span>`:'<span style="color:var(--text3)">P/L — (renseigne prix achat)</span>';
-    // PMP avec flags devise
+    const pnlPct=pnl!==null&&inv>0?((pnl/inv)*100).toFixed(1):null;
+    const pnlStr=pnl!==null
+      ?`<span style="color:${pnl>=0?'var(--green)':'var(--red)'};font-weight:600;">${pnl>=0?'+':''}${fE2(pnl)} (${pnlPct!==null?pnlPct:'—'}%)</span>`
+      :'<span style="color:var(--text3)">P/L — (renseigne prix d\'achat)</span>';
+    // Prix moyen d'achat avec flags devise
     const pmpEur=getPmpEur(a);
-    const pmpUsd=a.pmpCurrency==='USD'?a.pmp:a.pmp/usdEur;
-    const flagEur=a.pmpCurrency==='EUR'?'<span style="font-weight:700;color:var(--text)">':'<span style="color:var(--text2)">';
-    const flagUsd=a.pmpCurrency==='USD'?'<span style="font-weight:700;color:var(--text)">':'<span style="color:var(--text2)">';
-    const pmpStr=a.pmp?`${flagEur}🇪🇺 ${fPrice(pmpEur,'EUR')}</span> <span style="color:var(--text3)">·</span> ${flagUsd}🇺🇸 ${fPrice(pmpUsd,'USD')}</span>`:'<span style="color:var(--text3)">Prix d\'achat non renseigné</span>';
+    const pmpUsd=a.pmpCurrency==='USD'?a.pmp:(a.pmp||0)/usdEur;
+    const flagEur=a.pmpCurrency==='EUR'?'font-weight:700;color:var(--text)':'color:var(--text2)';
+    const flagUsd=a.pmpCurrency==='USD'?'font-weight:700;color:var(--text)':'color:var(--text2)';
+    const pmpStr=a.pmp
+      ?`<span style="${flagEur}">🇪🇺 ${fPrice(pmpEur,'EUR')}</span> <span style="color:var(--text3)">·</span> <span style="${flagUsd}">🇺🇸 ${fPrice(pmpUsd,'USD')}</span>`
+      :'<span style="color:var(--text3)">Prix d\'achat non renseigné</span>';
     // Montant investi
-    const invStr=inv?`<span style="color:var(--text3);font-size:11px;">Investi : ${fE(inv)} / ${fU(eurToUsd(inv))}</span>`:'';
+    const invStr=inv?`<span style="color:var(--text3);font-size:11px;">Investi : ${fE2(inv)} / ${fU2(eurToUsd(inv))}</span>`:'';
     // Bouton exchanges si multi
     const nbEx=a.exchanges?Object.keys(a.exchanges).length:0;
-    const exBtn=nbEx>1?`<button onclick="showExchangeInfo(${i},this)" style="background:none;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:10px;cursor:pointer;color:var(--text3)">ℹ️ ${nbEx} exchanges</button>`:
-      (a.platform?`<span style="font-size:10px;color:var(--text3);background:var(--bg2);padding:1px 5px;border-radius:3px;">${a.platform}</span>`:'');
+    const exBtn=nbEx>1
+      ?`<button onclick="showExchangeInfo(${i},this)" style="background:none;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:10px;cursor:pointer;color:var(--text3)">ℹ️ ${nbEx} exchanges</button>`
+      :(a.platform?`<span style="font-size:10px;color:var(--text3);background:var(--bg2);padding:1px 5px;border-radius:3px;">${a.platform}</span>`:'');
 
     return `<div class="asset-row">
       <div class="ai-lg" style="background:${a.color||'#888'}">${ini(a.ticker)}</div>
@@ -1211,8 +1253,8 @@ function renderAssets(){
         <div style="font-size:11px;margin-top:3px">${pnlStr}</div>
       </div>
       <div style="text-align:right;flex-shrink:0;margin-left:8px;">
-        <div style="font-size:14px;font-weight:700;color:var(--text)">${fE(val)}</div>
-        <div style="font-size:11px;color:var(--text3)">${fU(eurToUsd(val))}</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text)">${fE2(val)}</div>
+        <div style="font-size:11px;color:var(--text3)">${fU2(eurToUsd(val))}</div>
         <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">
           <button class="btn-p" style="padding:5px 10px;font-size:11px;" onclick="openEditModal(${i})">✏️ Modifier</button>
           <button class="btn-d" onclick="removeAsset(${i})">Suppr.</button>

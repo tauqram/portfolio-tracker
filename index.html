@@ -205,9 +205,14 @@ select:focus,input:focus{border-color:var(--green);}
         <div class="ms" id="total-val-usd">$0</div>
       </div>
       <div class="mc" id="mc-pnl">
-        <div class="ml">P/L total</div>
+        <div class="ml">P/L latent</div>
         <div class="mv" id="pnl-eur">— €</div>
         <div class="ms" id="pnl-pct">—</div>
+      </div>
+      <div class="mc" id="mc-pnl-real">
+        <div class="ml">P/L réalisé</div>
+        <div class="mv" id="pnl-real-eur">— €</div>
+        <div class="ms" id="pnl-real-pct">—</div>
       </div>
       <div class="mc">
         <div class="ml">Investi</div>
@@ -362,21 +367,33 @@ select:focus,input:focus{border-color:var(--green);}
       <div class="section-title" style="margin-bottom:0">Tous les assets</div>
       <button class="refresh-btn" onclick="manualRefresh('assets')"><span id="ri-assets">↻</span> Actualiser</button>
     </div>
-    <div style="margin-bottom:8px;position:relative;">
-      <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;">🔍</span>
-      <input type="text" id="asset-search" placeholder="Rechercher un asset…" oninput="renderAssets()" style="width:100%;padding:8px 10px 8px 32px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;box-sizing:border-box;"/>
+    <!-- Sous-onglets -->
+    <div style="display:flex;gap:0;margin-bottom:12px;border-bottom:2px solid var(--border);">
+      <button id="sub-positions" onclick="switchAssetsView('positions')" style="padding:7px 18px;background:none;border:none;border-bottom:2px solid var(--accent);margin-bottom:-2px;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;">Positions</button>
+      <button id="sub-historique" onclick="switchAssetsView('historique')" style="padding:7px 18px;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--text3);font-size:13px;cursor:pointer;">Historique P/L</button>
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
-      <button class="sort-pill active" onclick="setSort('value')" id="sort-value">💰 Valeur</button>
-      <button class="sort-pill" onclick="setSort('alpha')" id="sort-alpha">🔤 A→Z</button>
-      <button class="sort-pill" onclick="setSort('pnl')" id="sort-pnl">📈 P/L %</button>
-      <button class="sort-pill" onclick="setSort('invested')" id="sort-invested">💸 Investi</button>
+    <!-- Vue Positions -->
+    <div id="view-positions">
+      <div style="margin-bottom:8px;position:relative;">
+        <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;">🔍</span>
+        <input type="text" id="asset-search" placeholder="Rechercher un asset…" oninput="renderAssets()" style="width:100%;padding:8px 10px 8px 32px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;box-sizing:border-box;"/>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <button class="sort-pill active" onclick="setSort('value')" id="sort-value">💰 Valeur <span class="sort-arrow">↓</span></button>
+        <button class="sort-pill" onclick="setSort('alpha')" id="sort-alpha">🔤 A→Z <span class="sort-arrow">↓</span></button>
+        <button class="sort-pill" onclick="setSort('pnl')" id="sort-pnl">📈 P/L % <span class="sort-arrow">↓</span></button>
+        <button class="sort-pill" onclick="setSort('invested')" id="sort-invested">💸 Investi <span class="sort-arrow">↓</span></button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-size:12px;color:var(--text3)" id="assets-summary"></div>
+        <div class="price-tag" id="assets-price-tag" style="display:none;"><span id="assets-dot" class="live-dot"></span><span id="assets-status"></span></div>
+      </div>
+      <div id="asset-list-container"><div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div></div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-      <div style="font-size:12px;color:var(--text3)" id="assets-summary"></div>
-      <div class="price-tag" id="assets-price-tag" style="display:none;"><span id="assets-dot" class="live-dot"></span><span id="assets-status"></span></div>
+    <!-- Vue Historique P/L -->
+    <div id="view-historique" style="display:none;">
+      <div id="historique-container"><div class="empty">Aucune vente enregistrée pour l'instant.</div></div>
     </div>
-    <div id="asset-list-container"><div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div></div>
   </div>
 
   <!-- STRATEGIE -->
@@ -612,9 +629,11 @@ const STOCKS_DB=[
 // ─────────────────────────────────────────────────────────────────────────────
 let assets=[],prices={},usdEur=0.92,customDb=[],selectedAsset=null,searchTimeout=null;
 let mainChart=null,currentChartView='platforms',isRefreshing=false;
-let currentSort='value'; // valeur par défaut
+let currentSort='value',sortDir=1; // sortDir: 1=desc, -1=asc
 let twelveKey='';
-let inputPriceCurrency='EUR'; // devise saisie dans le formulaire
+let inputPriceCurrency='EUR';
+let closedTrades=[]; // historique P/L réalisé
+let assetsView='positions'; // 'positions' ou 'historique'
 
 const PLATFORM_COLORS={Binance:'#EF9F27',BingX:'#378ADD',Nexo:'#7F77DD',Keplr:'#1D9E75',Taostat:'#D85A30',Rabby:'#D4537E',Degiro:'#639922',TradeRepublic:'#185FA5',PEA:'#8247E5',CompteTitre:'#555',KuCoin:'#00A3FF',Mexc:'#2ECC71',Bitget:'#00E5B4'};
 const PLATFORM_TYPE={Binance:'crypto',BingX:'crypto',Nexo:'crypto',Keplr:'crypto',Taostat:'crypto',Rabby:'crypto',Degiro:'bourse',TradeRepublic:'bourse',PEA:'bourse',CompteTitre:'bourse',KuCoin:'crypto',Mexc:'crypto',Bitget:'crypto'};
@@ -627,6 +646,7 @@ const fE2=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',mini
 const fU=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v);
 const fU2=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
 const ini=s=>(s||'??').substring(0,2).toUpperCase();
+const round8=v=>Math.round(v*1e8)/1e8;
 const bd=darkMode?'#1a1a1f':'#fff';
 
 // Formatage prix adaptatif selon magnitude
@@ -987,6 +1007,16 @@ function updateDashboardUI(ok){
   document.getElementById('pnl-pct').textContent=pnlKnownAndValid?(isPos?'+':'')+(totalPnL/totalInvested*100).toFixed(2)+' %':'Renseigne les prix d\'achat';
   document.getElementById('pnl-pct').className='ms '+(pnlKnownAndValid?(isPos?'pos':'neg'):'');
   document.getElementById('mc-pnl').className='mc '+(pnlKnownAndValid?(isPos?'pos':'neg'):'');
+
+  // P/L réalisé (depuis closedTrades, converti USD→EUR)
+  const totalRealized=closedTrades.reduce((s,t)=>s+(t.pnl_usd||0)*usdEur,0);
+  const isRealPos=totalRealized>=0;
+  const hasRealized=closedTrades.length>0;
+  document.getElementById('pnl-real-eur').textContent=hasRealized?(isRealPos?'+':'')+fE(totalRealized):'—';
+  document.getElementById('pnl-real-eur').className='mv '+(hasRealized?(isRealPos?'pos':'neg'):'');
+  document.getElementById('pnl-real-pct').textContent=hasRealized?closedTrades.length+' trade'+(closedTrades.length>1?'s':'')+' clôturé'+(closedTrades.length>1?'s':''):'Aucune vente';
+  document.getElementById('pnl-real-pct').className='ms '+(hasRealized?(isRealPos?'pos':'neg'):'');
+  document.getElementById('mc-pnl-real').className='mc '+(hasRealized?(isRealPos?'pos':'neg'):'');
 }
 
 async function refreshDashboard(){
@@ -1123,14 +1153,27 @@ function confirmEdit(){
     a.qty=newTotalQty;
     showNotif('✓ Achat enregistré — PMP recalculé');
   } else {
+    // Calculer P/L réalisé sur cette vente
+    const pmpEur=getPmpEur(a);
+    const sellPriceEur=cur==='USD'?priceRaw*usdEur:priceRaw;
+    const pnlEur=(sellPriceEur-pmpEur)*qty;
+    closedTrades.push({
+      date: new Date().toISOString().slice(0,10),
+      token: a.ticker,
+      exchange: a.platform||'Manual',
+      qty: round8(qty),
+      sell_price_usd: round8(cur==='USD'?priceRaw:priceRaw/usdEur),
+      pmp_usd: round8(a.pmpCurrency==='USD'?a.pmp:a.pmp/usdEur),
+      pnl_usd: round8(pnlEur/usdEur),
+      source: 'manual'
+    });
     const newQty=a.qty-qty;
     if(newQty<=0.000001){
       assets.splice(editIdx,1);
-      showNotif('✓ Position clôturée et supprimée');
+      showNotif('✓ Position clôturée — P/L enregistré');
     } else {
-      // PMP ne change pas sur vente, on ajuste cost proportionnellement
       a.qty=newQty;
-      showNotif('✓ Vente enregistrée — quantité mise à jour');
+      showNotif('✓ Vente enregistrée — P/L calculé');
     }
   }
   closeEditModal();
@@ -1155,40 +1198,108 @@ function showExchangeInfo(i, btn){
       +'<span style="color:var(--text)">'+qtyFmt+' · PMP '+pUsd+'</span></div>';
   }).join('');
   pop.innerHTML='<div style="font-weight:600;font-size:12px;margin-bottom:6px;color:var(--text)">Détail exchanges</div>'+exRows;
-  // position:fixed — reste visible même en scrollant
+  // Position fixed contrainte dans le conteneur .app
   document.body.appendChild(pop);
   const rect=btn.getBoundingClientRect();
-  const popW=240;
+  const appRect=document.querySelector('.app').getBoundingClientRect();
+  const popW=Math.min(260, appRect.width-16);
   let left=rect.right-popW;
-  if(left<8) left=8;
-  if(left+popW>window.innerWidth-8) left=window.innerWidth-popW-8;
-  pop.style.cssText='position:fixed;z-index:9999;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 4px 24px rgba(0,0,0,.4);min-width:'+popW+'px;left:'+left+'px;top:'+(rect.bottom+6)+'px;';
+  if(left<appRect.left+8) left=appRect.left+8;
+  if(left+popW>appRect.right-8) left=appRect.right-popW-8;
+  pop.style.cssText='position:fixed;z-index:9999;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 4px 24px rgba(0,0,0,.4);width:'+popW+'px;left:'+left+'px;top:'+(rect.bottom+6)+'px;';
   setTimeout(()=>document.addEventListener('click',function handler(){pop.remove();document.removeEventListener('click',handler);},{once:true}),50);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ASSETS LIST
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// SOUS-ONGLETS ASSETS
+// ─────────────────────────────────────────────────────────────────────────────
+function switchAssetsView(v){
+  assetsView=v;
+  document.getElementById('view-positions').style.display=v==='positions'?'block':'none';
+  document.getElementById('view-historique').style.display=v==='historique'?'block':'none';
+  const styleActive='padding:7px 18px;background:none;border:none;border-bottom:2px solid var(--accent);margin-bottom:-2px;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;';
+  const styleInactive='padding:7px 18px;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--text3);font-size:13px;cursor:pointer;';
+  document.getElementById('sub-positions').style.cssText=v==='positions'?styleActive:styleInactive;
+  document.getElementById('sub-historique').style.cssText=v==='historique'?styleActive:styleInactive;
+  if(v==='historique') renderHistorique();
+}
+
+function renderHistorique(){
+  const el=document.getElementById('historique-container');
+  if(!closedTrades.length){el.innerHTML='<div class="empty">Aucune vente enregistrée.<br>Les ventes via le bouton ✏️ Modifier apparaîtront ici.</div>';return;}
+
+  // Grouper par token
+  const byToken={};
+  closedTrades.forEach(t=>{
+    if(!byToken[t.token]) byToken[t.token]={trades:[],totalPnlUsd:0,totalQty:0};
+    byToken[t.token].trades.push(t);
+    byToken[t.token].totalPnlUsd+=t.pnl_usd||0;
+    byToken[t.token].totalQty+=t.qty||0;
+  });
+
+  const sorted=Object.entries(byToken).sort((a,b)=>Math.abs(b[1].totalPnlUsd)-Math.abs(a[1].totalPnlUsd));
+  const totalPnlEur=closedTrades.reduce((s,t)=>s+(t.pnl_usd||0)*usdEur,0);
+
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg2);border-radius:10px;margin-bottom:12px;">
+    <span style="font-size:13px;color:var(--text2)">${closedTrades.length} trade${closedTrades.length>1?'s':''} clôturé${closedTrades.length>1?'s':''}</span>
+    <span style="font-size:15px;font-weight:700;color:${totalPnlEur>=0?'var(--green)':'var(--red)'}">${totalPnlEur>=0?'+':''}${fE2(totalPnlEur)}</span>
+  </div>`;
+
+  sorted.forEach(([token, data])=>{
+    const pnlEur=data.totalPnlUsd*usdEur;
+    const isPos=pnlEur>=0;
+    const asset=assets.find(a=>a.ticker===token);
+    const color=asset?.color||'#888';
+    html+=`<div class="asset-row" style="margin-bottom:8px;">
+      <div class="ai-lg" style="background:${color}">${ini(token)}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">${token}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px;">${data.trades.length} vente${data.trades.length>1?'s':''} · ${data.totalQty.toFixed(4)} unités vendues</div>
+        <div style="font-size:11px;margin-top:4px;">
+          ${data.trades.map(t=>`<div style="display:flex;justify-content:space-between;padding:2px 0;border-top:1px solid var(--border);">
+            <span style="color:var(--text3)">${t.date} · ${t.exchange} · ${t.qty} u.</span>
+            <span style="color:${(t.pnl_usd||0)>=0?'var(--green)':'var(--red)'};font-weight:600;">${(t.pnl_usd||0)>=0?'+':''}${fE2((t.pnl_usd||0)*usdEur)}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;margin-left:10px;">
+        <div style="font-size:14px;font-weight:700;color:${isPos?'var(--green)':'var(--red)'}">${isPos?'+':''}${fE2(pnlEur)}</div>
+        <div style="font-size:11px;color:var(--text3);">${isPos?'+':''}${fU2(data.totalPnlUsd)}</div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
 function setSort(s){
-  currentSort=s;
+  if(currentSort===s){ sortDir*=-1; }
+  else { currentSort=s; sortDir=1; }
   document.querySelectorAll('.sort-pill').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById('sort-'+s);
-  if(el) el.classList.add('active');
+  if(el){
+    el.classList.add('active');
+    const arr=el.querySelector('.sort-arrow');
+    if(arr) arr.textContent=sortDir===1?'↓':'↑';
+  }
   renderAssets();
 }
 
 function sortAssets(arr){
+  const d=sortDir;
   const copy=[...arr];
   switch(currentSort){
-    case 'alpha':  return copy.sort((a,b)=>a.ticker.localeCompare(b.ticker));
-    case 'pnl':    return copy.sort((a,b)=>{
-      const pa=getPnL(a),pb=getPnL(b),ia=getInvested(a),ib=getInvested(b);
-      const ra=pa!==null&&ia>0?pa/ia:-Infinity;
-      const rb=pb!==null&&ib>0?pb/ib:-Infinity;
-      return rb-ra;
+    case 'alpha':    return copy.sort((a,b)=>d*a.ticker.localeCompare(b.ticker));
+    case 'pnl':      return copy.sort((a,b)=>{
+      const ia=getInvested(a),ib=getInvested(b);
+      const ra=getPnL(a)!==null&&ia>0?getPnL(a)/ia:-Infinity;
+      const rb=getPnL(b)!==null&&ib>0?getPnL(b)/ib:-Infinity;
+      return d*(rb-ra);
     });
-    case 'invested': return copy.sort((a,b)=>getInvested(b)-getInvested(a));
-    default:       return copy.sort((a,b)=>getAssetValue(b)-getAssetValue(a)); // value
+    case 'invested': return copy.sort((a,b)=>d*(getInvested(b)-getInvested(a)));
+    default:         return copy.sort((a,b)=>d*(getAssetValue(b)-getAssetValue(a)));
   }
 }
 
@@ -1308,7 +1419,7 @@ function renderStrategie(){
 // ─────────────────────────────────────────────────────────────────────────────
 function exportJSON(){
   if(!assets.length){showNotif('Aucune donnée');return;}
-  const blob=new Blob([JSON.stringify({assets,customDb,twelveKey,exportedAt:new Date().toISOString(),version:2},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({assets,closedTrades,customDb,twelveKey,exportedAt:new Date().toISOString(),version:4},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='portfolio_'+new Date().toISOString().slice(0,10)+'.json';a.click();showNotif('Export téléchargé !');
 }
 
@@ -1320,15 +1431,11 @@ function importJSON(input){
       const data=JSON.parse(e.target.result);
       if(!data.assets||!Array.isArray(data.assets)){showNotif('Format invalide');return;}
 
-      // Normalise chaque asset depuis format v1 ou v2 (portfolio_import_v2)
       const normalized=[];
       const seen={};
       data.assets.forEach(a=>{
-        // Champs depuis le JSON Python (portfolio_import_v2)
         const ticker=(a.ticker||a.name||'').toUpperCase();
         if(!ticker) return;
-
-        // Cherche couleur dans la DB connue
         const known=[...CRYPTO_DB,...STOCKS_DB,...customDb].find(d=>d.ticker===ticker);
         const color=a.color||known?.color||'#888';
         const cgId=a.coingeckoId||a.cgId||CG_EXTRA[ticker]||known?.cgId||ticker.toLowerCase();
@@ -1336,15 +1443,9 @@ function importJSON(input){
         const type=a.type||'crypto';
         const sector=a.sector||known?.sector||getSector({ticker,sector:a.sector});
         const name=a.name||known?.name||ticker;
-
-        // PMP : le JSON v2 stocke avgBuyPrice en USD
         let pmp=parseFloat(a.avgBuyPrice||a.pmp||0);
         let pmpCurrency=a.buyPriceCurrency||a.pmpCurrency||'EUR';
-
-        // Exchanges depuis v2
         const exchanges=a.exchanges||{[a.platform||'Import']:{qty:parseFloat(a.quantity||a.qty||0),pmp_usd:pmpCurrency==='USD'?pmp:pmp/usdEur}};
-
-        // Merge si ticker déjà présent (ne devrait pas arriver avec v2 mais sécurité)
         if(seen[ticker]!==undefined){
           const ex=normalized[seen[ticker]];
           const oldInv=getPmpEur(ex)*ex.qty;
@@ -1356,20 +1457,20 @@ function importJSON(input){
           Object.assign(ex.exchanges||{}, exchanges);
         } else {
           seen[ticker]=normalized.length;
-          normalized.push({
-            ticker,name,color,cgId,yahooTicker,type,sector,
+          normalized.push({ticker,name,color,cgId,yahooTicker,type,sector,
             platform:Object.keys(exchanges)[0]||a.platform||'Import',
             qty:parseFloat(a.quantity||a.qty||0),
-            pmp,pmpCurrency,exchanges,
-            added:a.added||new Date().toISOString()
-          });
+            pmp,pmpCurrency,exchanges,added:a.added||new Date().toISOString()});
         }
       });
 
       assets=normalized.filter(a=>a.qty>0.000001);
+      // Charger closedTrades (v4)
+      if(data.closedTrades&&Array.isArray(data.closedTrades)) closedTrades=data.closedTrades;
       if(data.customDb) customDb=data.customDb;
       if(data.twelveKey){twelveKey=data.twelveKey;document.getElementById('twelve-key').value=twelveKey;}
-      showNotif(assets.length+' assets importés !');
+      const nTrades=closedTrades.length;
+      showNotif(assets.length+' assets + '+nTrades+' trade'+(nTrades>1?'s':'')+(nTrades?' clôturés':' clôturé')+' importés !');
       showTab('dashboard');
     }catch(err){console.error(err);showNotif('Erreur import : '+err.message);}
   };

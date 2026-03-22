@@ -178,7 +178,7 @@ select:focus,input:focus{border-color:var(--green);}
       <h1>Mon portefeuille</h1>
       <p id="last-update">—</p>
     </div>
-    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">☀️</button>
   </div>
   <div class="tabs">
     <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
@@ -358,6 +358,10 @@ select:focus,input:focus{border-color:var(--green);}
       <div class="section-title" style="margin-bottom:0">Tous les assets</div>
       <button class="refresh-btn" onclick="manualRefresh('assets')"><span id="ri-assets">↻</span> Actualiser</button>
     </div>
+    <div style="margin-bottom:10px;position:relative;">
+      <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;">🔍</span>
+      <input type="text" id="asset-search" placeholder="Rechercher un asset…" oninput="renderAssets()" style="width:100%;padding:8px 10px 8px 32px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;box-sizing:border-box;"/>
+    </div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
       <div style="font-size:12px;color:var(--text3)" id="assets-summary"></div>
       <div class="price-tag" id="assets-price-tag" style="display:none;"><span id="assets-dot" class="live-dot"></span><span id="assets-status"></span></div>
@@ -378,7 +382,8 @@ select:focus,input:focus{border-color:var(--green);}
 // ─────────────────────────────────────────────────────────────────────────────
 // THEME
 // ─────────────────────────────────────────────────────────────────────────────
-let darkMode=false;
+let darkMode=true;
+document.documentElement.setAttribute('data-theme','dark');
 function toggleTheme(){
   darkMode=!darkMode;
   document.documentElement.setAttribute('data-theme',darkMode?'dark':'light');
@@ -522,10 +527,10 @@ const CRYPTO_DB=[
   {ticker:'FLOKI',name:'FLOKI',cgId:'floki',color:'#CF7B0B'},
   {ticker:'KAVA',name:'Kava',cgId:'kava',color:'#FF564F'},
   {ticker:'DYM',name:'Dymension',cgId:'dymension',color:'#6C3BF5'},
-  {ticker:'FLOW',name:'Flow',cgId:'flow',color:'#00EF8B'},
-  {ticker:'CHZ',name:'Chiliz',cgId:'chiliz',color:'#CD0124'},
-  {ticker:'AXS',name:'Axie Infinity',cgId:'axie-infinity',color:'#0055D5'},
 ];
+
+// CoinGecko ID lookup étendu (depuis OTHER INFO utilisateur)
+const CG_EXTRA={'1000SATS':'1000sats-ordinals','AAVE':'aave','AB':'newton-project','ADA':'cardano','AERO':'aerodrome-finance','AKT':'akash-network','ALGO':'algorand','ALPH':'alephium','ANKR':'ankr','ARB':'arbitrum','ATOM':'cosmos','AVAX':'avalanche-2','AXL':'axelar','AXS':'axie-infinity','BAKE':'bakerytoken','BANANA':'banana-gun','BB':'bouncebit','BERA':'berachain-bera','BGB':'bitget-token','BLUE':'bluefin','BNB':'binancecoin','BTC':'bitcoin','BTT':'bittorrent','CAPS':'coin-capsule','CATI':'catizen','CATS':'cats-2','CELO':'celo','CFX':'conflux-token','CHATAI':'chatai','CHZ':'chiliz','CKB':'nervos-network','CLORE':'clore-ai','COLLE':'colle-ai','COMP':'compound-governance-token','CORE':'coredaoorg','CROS':'cros','DOGE':'dogecoin','DOT':'polkadot','DYDX':'dydx-chain','EGLD':'elrond-erd-2','ENA':'ethena','ETC':'ethereum-classic','ETH':'ethereum','ETHFI':'ether-fi','FET':'fetch-ai','FIL':'filecoin','GHX':'gamercoin','GMX':'gmx','HTM':'hatom','HYPE':'hyperliquid','ICP':'internet-computer','IMX':'immutable-x','INJ':'injective-protocol','IO':'io','JASMY':'jasmycoin','KAITO':'kaito','KEY':'selfkey','KHAI':'kitten-haimer','LDO':'lido-dao','LINK':'chainlink','LISTA':'lista','MANA':'decentraland','MINA':'mina-protocol','MORPHO':'morpho','MOVE':'movement','NEAR':'near','NOM':'onomy-protocol','NTRN':'neutron-3','ONDO':'ondo-finance','ORAI':'oraichain-token','OSMO':'osmosis','PAAL':'paal-ai','PACK':'hashpack','PEAQ':'peaq-2','PENDLE':'pendle','PI':'pi-network','POL':'polygon-ecosystem-token','PUFFER':'puffer-finance','PYTH':'pyth-network','QUBIC':'qubic-network','RENDER':'render-token','RON':'ronin','RSR':'reserve-rights-token','S':'sonic-3','SAGA':'saga-2','SAND':'the-sandbox','SCR':'scroll','SHIB':'shiba-inu','SOL':'solana','STRD':'stride','STRK':'starknet','STX':'blockstack','SUSHI':'sushi','SWELL':'swell-network','TADA':'ta-da','TAO':'bittensor','THE':'thena','TIA':'celestia','TOMA':'tomarket','TON':'the-open-network','UNI':'uniswap','UST':'terrausd-wormhole','VET':'vechain','WIN':'wink','XRP':'ripple','ZK':'zksync','ZRC':'zircuit'};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BASE BOURSE
@@ -623,7 +628,12 @@ function fPrice(v,currency='EUR'){
 }
 
 function showNotif(msg){const el=document.getElementById('notif');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
-function getMarketPrice(a){if(a.type==='crypto'&&a.cgId) return prices['cg_'+a.cgId];if(a.type==='bourse'&&a.yahooTicker) return prices['yh_'+a.yahooTicker];return undefined;}
+function getMarketPrice(a){
+  const cgId=a.cgId||(CG_EXTRA[a.ticker]||'');
+  if(a.type==='crypto'&&cgId) return prices['cg_'+cgId];
+  if(a.type==='bourse'&&a.yahooTicker) return prices['yh_'+a.yahooTicker];
+  return undefined;
+}
 
 // Retourne le PMP toujours en EUR pour les calculs internes
 function getPmpEur(a){
@@ -790,9 +800,12 @@ function addAsset(){
 // FETCH PRIX — CRYPTO (CoinGecko, batch)
 // ─────────────────────────────────────────────────────────────────────────────
 async function fetchCryptoPrices(){
-  const ca=assets.filter(a=>a.type==='crypto'&&a.cgId);
+  const ca=assets.filter(a=>a.type==='crypto');
   if(!ca.length) return false;
-  const ids=[...new Set(ca.map(a=>a.cgId)),'usd'].join(',');
+  // Récupère cgId depuis l'asset ou depuis CG_EXTRA
+  const idSet=new Set(['usd']);
+  ca.forEach(a=>{const id=a.cgId||(CG_EXTRA[a.ticker]||'');if(id) idSet.add(id);});
+  const ids=[...idSet].join(',');
   try{
     const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),7000);
     const res=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=eur,usd',{signal:ctrl.signal});
@@ -800,7 +813,7 @@ async function fetchCryptoPrices(){
     const data=await res.json();
     if(data['usd']&&data['usd'].usd&&data['usd'].eur) usdEur=data['usd'].eur/data['usd'].usd;
     let got=false;
-    ca.forEach(a=>{if(data[a.cgId]&&data[a.cgId].eur!==undefined){prices['cg_'+a.cgId]=data[a.cgId].eur;got=true;}});
+    ca.forEach(a=>{const id=a.cgId||(CG_EXTRA[a.ticker]||'');if(id&&data[id]&&data[id].eur!==undefined){prices['cg_'+id]=data[id].eur;got=true;}});
     return got;
   }catch(e){return false;}
 }
@@ -1118,7 +1131,6 @@ function confirmEdit(){
 // POPOVER EXCHANGES INFO
 // ─────────────────────────────────────────────────────────────────────────────
 function showExchangeInfo(i, btn){
-  // Ferme tout popover ouvert
   document.querySelectorAll('.exch-popover').forEach(p=>p.remove());
   const a=assets[i];
   if(!a.exchanges||!Object.keys(a.exchanges).length) return;
@@ -1132,7 +1144,14 @@ function showExchangeInfo(i, btn){
       +'<span style="color:var(--text)">'+qtyFmt+' · PMP '+pUsd+'</span></div>';
   }).join('');
   pop.innerHTML='<div style="font-weight:600;font-size:12px;margin-bottom:6px;color:var(--text)">Détail exchanges</div>'+exRows;
-  btn.parentNode.appendChild(pop);
+  // position:fixed — reste visible même en scrollant
+  document.body.appendChild(pop);
+  const rect=btn.getBoundingClientRect();
+  const popW=240;
+  let left=rect.right-popW;
+  if(left<8) left=8;
+  if(left+popW>window.innerWidth-8) left=window.innerWidth-popW-8;
+  pop.style.cssText='position:fixed;z-index:9999;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:0 4px 24px rgba(0,0,0,.4);min-width:'+popW+'px;left:'+left+'px;top:'+(rect.bottom+6)+'px;';
   setTimeout(()=>document.addEventListener('click',function handler(){pop.remove();document.removeEventListener('click',handler);},{once:true}),50);
 }
 
@@ -1142,9 +1161,17 @@ function showExchangeInfo(i, btn){
 function renderAssets(){
   const el=document.getElementById('asset-list-container');
   if(!assets.length){el.innerHTML='<div class="empty">Aucun asset.<br>Va dans "+ Ajouter".</div>';document.getElementById('assets-summary').textContent='';return;}
+  // Filtre recherche
+  const q=(document.getElementById('asset-search')?.value||'').trim().toLowerCase();
+  const filtered=q?assets.filter((a,i)=>a.ticker.toLowerCase().includes(q)||a.name.toLowerCase().includes(q)):assets;
   const totalVal=assets.reduce((s,a)=>s+getAssetValue(a),0);
-  document.getElementById('assets-summary').textContent=assets.length+' position'+(assets.length>1?'s':'')+' · '+fE(totalVal);
-  el.innerHTML=assets.map((a,i)=>{
+  const filteredVal=filtered.reduce((s,a)=>s+getAssetValue(a),0);
+  document.getElementById('assets-summary').textContent=
+    q?`${filtered.length}/${assets.length} assets · ${fE(filteredVal)}`
+    :assets.length+' position'+(assets.length>1?'s':'')+' · '+fE(totalVal);
+  if(!filtered.length){el.innerHTML='<div class="empty">Aucun résultat pour "'+q+'"</div>';return;}
+  el.innerHTML=filtered.map((a)=>{
+    const i=assets.indexOf(a);
     const mp=getMarketPrice(a),val=getAssetValue(a),pnl=getPnL(a),inv=getInvested(a);
     const badge=a.type==='crypto'?'<span class="badge badge-c">Crypto</span>':'<span class="badge badge-b">Bourse</span>';
     const sector=getSector(a);
@@ -1262,7 +1289,7 @@ function importJSON(input){
         // Cherche couleur dans la DB connue
         const known=[...CRYPTO_DB,...STOCKS_DB,...customDb].find(d=>d.ticker===ticker);
         const color=a.color||known?.color||'#888';
-        const cgId=a.coingeckoId||a.cgId||known?.cgId||ticker.toLowerCase();
+        const cgId=a.coingeckoId||a.cgId||CG_EXTRA[ticker]||known?.cgId||ticker.toLowerCase();
         const yahooTicker=a.yahooTicker||known?.yahooTicker||'';
         const type=a.type||'crypto';
         const sector=a.sector||known?.sector||getSector({ticker,sector:a.sector});
